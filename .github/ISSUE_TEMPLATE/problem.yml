@@ -1,0 +1,18 @@
+name: Something does not work
+description: A script stops, says something wrong or does the wrong thing
+body:
+  - type: input
+    id: version
+    attributes:
+      label: Version of these scripts, Windows and Linux
+      description: The command wsl --version shows the version of WSL and Windows.
+      placeholder: 1.0.0-rc.1, Windows 11 25H2, WSL 2.7.1, Debian 13
+    validations:
+      required: true
+  - type: textarea
+    id: steps
+    attributes:
+      label: Which command did you give, what happened, and what did you expect?
+      description: Copy the first error too, also when a second try worked. Leave out passwords, keys, your real name and other personal data, also in pictures.
+    validations:
+      required: true

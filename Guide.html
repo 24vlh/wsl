@@ -1,0 +1,873 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'unsafe-inline'; style-src 'unsafe-inline'; img-src data:; base-uri 'none'; form-action 'none'; connect-src 'none'">
+<title>Linux on Windows · Interactive guide</title>
+<style>
+/* JSY CSS 1.0.0, package SHA-256 3f9031d545589dd6e819e2fc67cdda70e6ad087b7659deb63db2245037e4c373, these parts SHA-256 829affb6afef6293eb7aea25a079b12d919f71af29ff9166ddec7a01000b2da0 */
+@layer jsy.tokens,jsy.base,jsy.layout,jsy.components,jsy.patterns,jsy.joins,jsy.utilities;@layer jsy.tokens{:where(.jsy:not(.jsy *),.jsy[data-jsy-theme=rust]){--jsy-theme-action: light-dark(#a93e11, #fea587);--jsy-theme-on-action: light-dark(#fff, #2a140c)}:where(.jsy[data-jsy-theme=blue]){--jsy-theme-action: light-dark(#2163a5, #8cbffa);--jsy-theme-on-action: light-dark(#fff, #0c1b2d)}:where(.jsy[data-jsy-theme=green]){--jsy-theme-action: light-dark(#156f47, #8ac9a4);--jsy-theme-on-action: light-dark(#fff, #072013)}:where(.jsy[data-jsy-theme=teal]){--jsy-theme-action: light-dark(#006b7b, #7dc6d5);--jsy-theme-on-action: light-dark(#fff, #001f25)}:where(.jsy[data-jsy-theme=indigo]){--jsy-theme-action: light-dark(#5852bf, #b1b6fe);--jsy-theme-on-action: light-dark(#fff, #17182d)}:where(.jsy[data-jsy-theme=violet]){--jsy-theme-action: light-dark(#8840ae, #dda6ff);--jsy-theme-on-action: light-dark(#fff, #211528)}:where(.jsy[data-jsy-theme=slate]){--jsy-theme-action: light-dark(#546272, #b0bdcb);--jsy-theme-on-action: light-dark(#fff, #0b1c2c)}:where(.jsy:not(.jsy *),.jsy[data-jsy-appearance]){color-scheme:light dark;--jsy-color-canvas: light-dark(#fff, #1b1c1a);--jsy-color-surface: light-dark(#edeeeb, #2e2f2d);--jsy-color-surface-soft: light-dark(#f6f7f5, #121311);--jsy-color-raised: light-dark(#fff, #252624);--jsy-color-text: light-dark(#1d1e1c, #f2f4f1);--jsy-color-text-muted: light-dark(#575856, #babbb8);--jsy-color-border: light-dark(#d8dad7, #434442);--jsy-color-border-strong: light-dark(#7f817e, #858784);--jsy-color-focus: light-dark(#1d1e1c, #f2f4f1);--jsy-color-info: light-dark(#1c5991, #94c8ff);--jsy-color-info-soft: light-dark(#e7f2fe, #1c2f44);--jsy-color-positive: light-dark(#006437, #87d4a3);--jsy-color-positive-soft: light-dark(#e6f5ea, #1a3424);--jsy-color-warning: light-dark(#7a5000, #ebbb79);--jsy-color-warning-soft: light-dark(#faefe1, #3b2a12);--jsy-color-negative: light-dark(#a5002c, #fe707a);--jsy-color-negative-soft: light-dark(#feecec, #422426);--jsy-color-on-negative: light-dark(#fff, #2a0f0e);--jsy-color-paper: #fff;--jsy-color-on-paper: #1d1e1c;--jsy-color-mark: light-dark(#ffe9a6, #63501a);--jsy-color-on-mark: var(--jsy-color-text);--jsy-color-data-1: light-dark(#2a6fb8, #4f94e0);--jsy-color-data-2: light-dark(#d0561b, #dd6a33);--jsy-color-data-3: light-dark(#00897b, #1a9e8e);--jsy-color-data-4: light-dark(#9a7000, #b98614);--jsy-color-data-5: light-dark(#7d55d0, #a273e0);--jsy-color-data-6: light-dark(#cc3f78, #da5a8e);--jsy-color-backdrop: light-dark(rgb(20 24 22 / 45%), rgb(0 0 0 / 60%));--jsy-state-hover: 6%;--jsy-state-pressed: 12%;--jsy-color-hover: color-mix( in srgb, var(--jsy-color-text) var(--jsy-state-hover), transparent );--jsy-color-pressed: color-mix( in srgb, var(--jsy-color-text) var(--jsy-state-pressed), transparent );--jsy-color-disabled: var(--jsy-color-text-muted);--jsy-color-disabled-border: var(--jsy-color-border);--jsy-color-track: var(--jsy-color-border);--jsy-color-ring: var(--jsy-color-border);--jsy-line-disabled: solid;--jsy-line-state: 0px;--_jsy-contrast-action: initial;--_jsy-contrast-label: initial;--_jsy-contrast-soft: initial}:where(.jsy[data-jsy-appearance=light]){color-scheme:light}:where(.jsy[data-jsy-appearance=dark]){color-scheme:dark}:where(.jsy[data-jsy-appearance=contrast]){color-scheme:dark;--jsy-color-canvas: black;--jsy-color-surface: black;--jsy-color-surface-soft: black;--jsy-color-raised: black;--jsy-color-text: white;--jsy-color-text-muted: white;--jsy-color-border: white;--jsy-color-border-strong: white;--jsy-color-focus: white;--jsy-color-info: #65e9ff;--jsy-color-info-soft: black;--jsy-color-positive: #89ffd0;--jsy-color-positive-soft: black;--jsy-color-warning: #ff0;--jsy-color-warning-soft: black;--jsy-color-negative: #ffacba;--jsy-color-negative-soft: black;--jsy-color-on-negative: black;--jsy-color-mark: #ff0;--jsy-color-on-mark: black;--jsy-color-data-1: #6fd3ff;--jsy-color-data-2: #ffb26b;--jsy-color-data-3: #63f0c9;--jsy-color-data-4: #ffe45c;--jsy-color-data-5: #cdb4ff;--jsy-color-data-6: #ff9cc8;--jsy-state-hover: 0%;--jsy-state-pressed: 0%;--jsy-color-disabled: #a8a8a8;--jsy-color-disabled-border: #a8a8a8;--jsy-color-track: black;--jsy-color-ring: #6b6b6b;--jsy-line-disabled: dashed;--jsy-line-state: 2px;--_jsy-contrast-action: #ff0;--_jsy-contrast-label: black;--_jsy-contrast-soft: black}:where(.jsy:not(.jsy *),.jsy[data-jsy-theme],.jsy[data-jsy-appearance]){--jsy-color-action: var(--_jsy-contrast-action, var(--jsy-theme-action));--jsy-color-on-action: var(--_jsy-contrast-label, var(--jsy-theme-on-action));--jsy-color-action-hover: color-mix( in srgb, light-dark(black, white) calc(2 * var(--jsy-state-hover)), var(--jsy-color-action) );--jsy-color-action-pressed: color-mix( in srgb, light-dark(black, white) calc(2 * var(--jsy-state-pressed)), var(--jsy-color-action) );--jsy-color-action-soft: var( --_jsy-contrast-soft, light-dark( color-mix(in srgb, var(--jsy-color-action) 10%, var(--jsy-color-canvas)), color-mix(in srgb, var(--jsy-color-action) 16%, var(--jsy-color-canvas)) ) )}:where(html:has(>body.jsy)){color-scheme:light dark}:where(html:has(>body.jsy[data-jsy-appearance=light])){color-scheme:light}:where(html:has(>body.jsy:is([data-jsy-appearance=dark],[data-jsy-appearance=contrast]))){color-scheme:dark}@media(prefers-contrast:more)and (forced-colors:none){:where(.jsy:not([data-jsy-appearance=contrast],[data-jsy-appearance=contrast] *)){--jsy-color-text-muted: var(--jsy-color-text);--jsy-color-border: light-dark(#7f817e, #858784);--jsy-color-border-strong: var(--jsy-color-text);--jsy-line-disabled: dashed}}@media print{:where(.jsy,.jsy[data-jsy-appearance]){color-scheme:light}:where(.jsy[data-jsy-appearance=contrast]){--jsy-color-canvas: white;--jsy-color-surface: white;--jsy-color-surface-soft: white;--jsy-color-raised: white;--jsy-color-text: black;--jsy-color-text-muted: black;--jsy-color-border: black;--jsy-color-border-strong: black;--jsy-color-info: black;--jsy-color-info-soft: white;--jsy-color-positive: black;--jsy-color-positive-soft: white;--jsy-color-warning: black;--jsy-color-warning-soft: white;--jsy-color-negative: black;--jsy-color-negative-soft: white;--jsy-color-on-negative: white;--jsy-color-track: white;--_jsy-contrast-action: black;--_jsy-contrast-label: white;--_jsy-contrast-soft: white}}@media(forced-colors:active){:where(.jsy){--jsy-color-mark: Mark;--jsy-color-on-mark: MarkText;--jsy-color-canvas: Canvas;--jsy-color-surface: Canvas;--jsy-color-surface-soft: Canvas;--jsy-color-raised: Canvas;--jsy-color-text: CanvasText;--jsy-color-text-muted: CanvasText;--jsy-color-border: CanvasText;--jsy-color-border-strong: ButtonText;--jsy-color-focus: Highlight;--jsy-state-hover: 0%;--jsy-state-pressed: 0%;--jsy-color-disabled: GrayText;--jsy-color-disabled-border: GrayText;--jsy-line-disabled: dashed;--jsy-color-action: LinkText;--jsy-color-action-hover: LinkText;--jsy-color-action-pressed: LinkText;--jsy-color-on-action: Canvas;--jsy-color-action-soft: Canvas}}}@layer jsy.tokens{:where(.jsy:not(.jsy *)){--jsy-font-body: "JSY Plex", system-ui, sans-serif;--jsy-font-mono: ui-monospace, "Cascadia Code", monospace;--jsy-line-height-small: calc(20 / 14);--jsy-line-height-body: 1.5;--jsy-line-height-lead: calc(26 / 18);--jsy-line-height-heading: calc(30 / 22);--jsy-line-height-title: calc(36 / 28);--jsy-line-height-display: 1.2;--jsy-line-height-reading: 1.75;--jsy-tracking-heading: 0;--jsy-reading-measure: 66ch;--jsy-content-measure: 70ch;--jsy-radius-small: 0.25rem;--jsy-radius-default: 0.375rem;--jsy-radius-panel: 0.625rem;--jsy-focus-width: 2px;--jsy-focus-offset: 2px;--jsy-line-selected: 3px;--jsy-gutter: clamp(1rem, 4vw, 3rem);--jsy-section-space: clamp(2rem, 6vw, 5.5rem);--jsy-container-max: 82.5rem;--jsy-panel-width: 25rem;--jsy-motion-duration: 120ms;--jsy-motion-duration-panel: 180ms;--jsy-motion-duration-page: 280ms;--jsy-motion-distance: 0.5rem;--jsy-motion-easing: ease;--jsy-motion-enter: cubic-bezier(0, 0, 0.2, 1);--jsy-motion-leave: cubic-bezier(0.4, 0, 1, 1);--jsy-layer-sticky: 10;--jsy-layer-bar: 50;--jsy-layer-toast: 100}:where(.jsy:not(.jsy *),.jsy[data-jsy-density=regular]){--jsy-gap-inline: 0.75rem;--jsy-gap: 1rem;--jsy-inset: 1.5rem;--jsy-row-padding: 0.75rem;--jsy-row-height: 4rem;--jsy-control-height: 2.75rem}:where(.jsy[data-jsy-density=compact]){--jsy-gap-inline: 0.5rem;--jsy-gap: 0.75rem;--jsy-inset: 1rem;--jsy-row-padding: 0.5rem;--jsy-row-height: 3.25rem;--jsy-control-height: 2.25rem}:where(.jsy){--jsy-control-target: max(2.25rem, var(--jsy-control-height))}@media(any-pointer:coarse){:where(.jsy){--jsy-control-target: max(44px, var(--jsy-control-height))}}:where(.jsy:not(.jsy *),.jsy[data-jsy-scale="100"]){--jsy-scale: 1}:where(.jsy:not(.jsy *),.jsy[data-jsy-scale]){--jsy-type-small: calc(0.875rem * var(--jsy-scale));--jsy-type-body: calc(1rem * var(--jsy-scale));--jsy-type-lead: calc(1.125rem * var(--jsy-scale));--jsy-type-heading: calc(1.375rem * var(--jsy-scale));--jsy-type-title: calc(1.75rem * var(--jsy-scale));--jsy-type-display: calc(clamp(1.75rem, 1.375rem + 1.75vw, 2.75rem) * var(--jsy-scale))}:where(.jsy[data-jsy-scale="125"]){--jsy-scale: 1.25}:where(.jsy[data-jsy-scale="150"]){--jsy-scale: 1.5}:where(.jsy[data-jsy-scale="200"]){--jsy-scale: 2}:where(.jsy:not(.jsy *),.jsy[data-jsy-appearance]){--jsy-shadow-raised: none;--jsy-shadow-overlay: 0 6px 20px light-dark(rgb(20 24 22 / 16%), rgb(0 0 0 / 45%))}:where(.jsy[data-jsy-appearance=contrast]){--jsy-shadow-overlay: none}@media(forced-colors:active){:where(.jsy){--jsy-shadow-overlay: none}}:where(.jsy[data-jsy-motion=reduce]){--jsy-motion-duration: 0ms;--jsy-motion-duration-panel: 0ms;--jsy-motion-duration-page: 0ms;--jsy-motion-distance: 0rem}@media(prefers-reduced-motion:reduce){:where(.jsy){--jsy-motion-duration: 0ms;--jsy-motion-duration-panel: 0ms;--jsy-motion-duration-page: 0ms;--jsy-motion-distance: 0rem}}}@layer jsy.tokens{:where(.jsy){--jsy-icon-tone: 0.16;--_jsy-fill-positive: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24'%3E%3Cpath fill-opacity='.16' d='M4 12l5 5L20 6l-1-1L9 15l-4-4Z'/%3E%3C/svg%3E");--_jsy-fill-warning: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24'%3E%3Cpath fill-opacity='.16' d='M12 3 2 21h20Z'/%3E%3C/svg%3E");--_jsy-fill-negative: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24'%3E%3Cpath fill-opacity='.16' d='M8 2h8l6 6v8l-6 6H8l-6-6V8Z'/%3E%3C/svg%3E");--_jsy-fill-information: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24'%3E%3Cpath fill-opacity='.16' d='M22 12a10 10 0 1 1-20 0 10 10 0 1 1 20 0'/%3E%3C/svg%3E");--_jsy-fill-waiting: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24'%3E%3Cpath fill-opacity='.16' d='M7 20l5-5 5 5z'/%3E%3C/svg%3E");--jsy-sign-positive: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24'%3E%3Cpath fill='none' stroke='%23000' stroke-width='1.85' stroke-linecap='round' stroke-linejoin='round' d='M4 12l5 5L20 6'/%3E%3C/svg%3E"), var(--_jsy-fill-positive);--jsy-sign-warning: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24'%3E%3Cpath fill='none' stroke='%23000' stroke-width='1.85' stroke-linecap='round' stroke-linejoin='round' d='M12 3 2 21h20ZM12 10v4m0 3.5v.1'/%3E%3C/svg%3E"), var(--_jsy-fill-warning);--jsy-sign-negative: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24'%3E%3Cpath fill='none' stroke='%23000' stroke-width='1.85' stroke-linecap='round' stroke-linejoin='round' d='M8 2h8l6 6v8l-6 6H8l-6-6V8ZM8 8l8 8m0-8-8 8'/%3E%3C/svg%3E"), var(--_jsy-fill-negative);--jsy-sign-information: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24'%3E%3Cpath fill='none' stroke='%23000' stroke-width='1.85' stroke-linecap='round' stroke-linejoin='round' d='M22 12a10 10 0 1 1-20 0 10 10 0 1 1 20 0M12 7v.25M10 11h2v6m-2 0h4'/%3E%3C/svg%3E"), var(--_jsy-fill-information);--jsy-sign-waiting: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24'%3E%3Cpath fill='none' stroke='%23000' stroke-width='1.85' stroke-linecap='round' stroke-linejoin='round' d='M5 3h14M5 21h14M7 3v3q0 3 5 6-5 3-5 6v3m10-18v3q0 3-5 6 5 3 5 6v3'/%3E%3C/svg%3E"), var(--_jsy-fill-waiting);--jsy-sign-none: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24'%3E%3Cpath fill='none' stroke='%23000' stroke-width='2.1' stroke-linecap='round' stroke-linejoin='round' d='M10.28 3.17A9 9 0 0 1 13.72 3.17M17.03 4.54A9 9 0 0 1 19.46 6.97M20.83 10.28A9 9 0 0 1 20.83 13.72M19.46 17.03A9 9 0 0 1 17.03 19.46M13.72 20.83A9 9 0 0 1 10.28 20.83M6.97 19.46A9 9 0 0 1 4.54 17.03M3.17 13.72A9 9 0 0 1 3.17 10.28M4.54 6.97A9 9 0 0 1 6.97 4.54'/%3E%3C/svg%3E")}:where(.jsy[data-jsy-appearance=contrast]){--jsy-icon-tone: 0;--_jsy-fill-positive: none;--_jsy-fill-warning: none;--_jsy-fill-negative: none;--_jsy-fill-information: none;--_jsy-fill-waiting: none}@media(forced-colors:active){:where(.jsy){--jsy-icon-tone: 0;--_jsy-fill-positive: none;--_jsy-fill-warning: none;--_jsy-fill-negative: none;--_jsy-fill-information: none;--_jsy-fill-waiting: none}}}@layer jsy.base{:where(.jsy,.jsy *),:where(.jsy,.jsy *)::before,:where(.jsy,.jsy *)::after{box-sizing:border-box}:where(.jsy){background-color:var(--jsy-color-canvas);color:var(--jsy-color-text);font-family:var(--jsy-font-body);font-size:var(--jsy-type-body);line-height:var(--jsy-line-height-body);overflow-wrap:anywhere;accent-color:var(--jsy-color-action);-webkit-text-size-adjust:100%;text-size-adjust:100%}:where(body.jsy){margin:0}:where(.jsy :is(h1,h2,h3,h4,h5,h6)){font-weight:600;line-height:var(--jsy-line-height-heading);letter-spacing:var(--jsy-tracking-heading);text-wrap:balance;margin-block:0 0.5em}:where(.jsy h1){font-size:var(--jsy-type-title);line-height:var(--jsy-line-height-title)}:where(.jsy h2){font-size:var(--jsy-type-heading)}:where(.jsy h3){font-size:var(--jsy-type-lead);line-height:var(--jsy-line-height-lead)}:where(.jsy :is(h4,h5,h6)){font-size:1em;line-height:var(--jsy-line-height-body)}:where(.jsy [id][tabindex="-1"]){scroll-margin-block-start:var(--jsy-gap)}:where(.jsy .jsy-text-title){font-size:var(--jsy-type-title);line-height:var(--jsy-line-height-title);font-weight:600}:where(.jsy .jsy-text-heading){font-size:var(--jsy-type-heading);line-height:var(--jsy-line-height-heading);font-weight:600}:where(.jsy .jsy-text-action){color:var(--jsy-color-action)}:where(.jsy .jsy-text-muted){color:var(--jsy-color-text-muted)}:where(.jsy .jsy-text-lines){white-space:pre-wrap}:where(.jsy p){max-inline-size:var(--jsy-content-measure);margin-block:0 1em;text-wrap:pretty}:where(.jsy mark){padding-inline:0.125em;border-radius:0.1875em;background-color:var(--jsy-color-mark);color:var(--jsy-color-on-mark)}:where(.jsy small){font-size:var(--jsy-type-small);line-height:var(--jsy-line-height-small)}:where(.jsy :is(pre,code,kbd,samp)){direction:ltr;unicode-bidi:isolate;font-family:var(--jsy-font-mono)}:where(.jsy pre){overflow:auto}:where(.jsy .jsy-whole,.jsy code:not(:is(pre,a,del,ins,s) *)){display:inline-block;max-inline-size:100%}:where(.jsy :is(ul,ol)){padding-inline-start:1.35em}:where(.jsy li+li){margin-block-start:0.5em}:where(.jsy picture){display:contents;border-radius:inherit}:where(.jsy :is(img,video,svg)){max-inline-size:100%}:where(.jsy :is(img,video)){block-size:auto}:where(.jsy svg.jsy-drawing){display:block;inline-size:100%;block-size:auto}:where(.jsy svg.jsy-drawing--picture){border-radius:var(--jsy-radius-panel);forced-color-adjust:none}:where(.jsy a:any-link){color:var(--jsy-color-action);text-underline-offset:0.2em;text-decoration-thickness:max(1px,0.07em)}:where(.jsy a:any-link:hover){color:var(--jsy-color-action-hover);text-decoration-thickness:0.12em}:where(.jsy :is(button,input,select,textarea)){font:inherit;max-inline-size:100%}:where(.jsy button,.jsy select,.jsy input:not([type=checkbox],[type=radio],[type=range],[type=image],[type=hidden])){min-block-size:var(--jsy-control-target)}:where(.jsy button){min-inline-size:var(--jsy-control-target)}:where(.jsy :is(button:enabled,summary)){cursor:pointer}:where(.jsy :is(button,summary,label,a,input)){touch-action:manipulation}:where(.jsy :disabled){cursor:not-allowed}:where(.jsy,.jsy *)::selection{background:var(--jsy-color-action);color:var(--jsy-color-on-action)}}@layer jsy.layout{:where(.jsy .jsy-wrap,.jsy.jsy-wrap){inline-size:min(var(--jsy-container-max),100% - 2 * var(--jsy-gutter));margin-inline:auto}:where(.jsy .jsy-section,.jsy.jsy-section){padding-block:var(--jsy-section-space)}:where(.jsy .jsy-section--tight,.jsy.jsy-section--tight){padding-block:var(--jsy-inset)}:where(.jsy .jsy-section--divided){border-block-start:1px solid var(--jsy-color-border)}:where(.jsy .jsy-band){padding-block:var(--jsy-gap-inline);border-block-end:1px solid var(--jsy-color-border);background-color:var(--jsy-color-surface-soft)}:where(.jsy .jsy-measure,.jsy.jsy-measure){max-inline-size:var(--jsy-measure, 34em)}:where(.jsy .jsy-center){margin-inline:auto}:where(.jsy .jsy-reading,.jsy.jsy-reading){max-inline-size:var(--jsy-reading-measure);line-height:var(--jsy-line-height-reading)}:where(.jsy .jsy-reading>h1,.jsy.jsy-reading>h1){font-size:var(--jsy-type-display);line-height:var(--jsy-line-height-display)}:where(.jsy .jsy-cluster,.jsy.jsy-cluster){display:flex;align-items:center;flex-wrap:wrap;gap:var(--jsy-gap-inline)}:where(.jsy,.jsy *):where(.jsy-stack,.jsy-grid){display:grid;gap:var(--jsy-gap);grid-template-columns:minmax(0,1fr);align-content:start}:where(.jsy,.jsy *):where(.jsy-stack--tight,.jsy-grid--tight){gap:var(--jsy-gap-inline)}:where(.jsy,.jsy *):where(.jsy-stack--wide,.jsy-grid--wide){gap:var(--jsy-section-space)}:where(.jsy,.jsy *):where(.jsy-stack--middle){align-content:center}:where(.jsy,.jsy *):where(.jsy-cluster--top,.jsy-grid--top){align-items:start}:where(.jsy,.jsy *):where(.jsy-grid--middle){align-items:center}:where(.jsy,.jsy *):where(.jsy-cluster--bottom){align-items:end}:where(.jsy .jsy-grow){flex:1 1 var(--jsy-grow, 12em);overflow-wrap:anywhere}:where(.jsy fieldset:is(.jsy-stack,.jsy-grid,.jsy-cluster)){margin:0;padding:0;border:0}:where(.jsy .jsy-cluster--between,.jsy.jsy-cluster--between){justify-content:space-between}:where(.jsy .jsy-box,.jsy.jsy-box){min-inline-size:0;padding:var(--jsy-inset);border:1px solid var(--jsy-color-border);border-radius:var(--jsy-radius-panel)}:where(.jsy .jsy-box--soft,.jsy.jsy-box--soft){border-color:transparent;background-color:var(--jsy-color-surface-soft);box-shadow:inset 0 0 0 min(1px,var(--jsy-line-state)) var(--jsy-color-border)}:where(.jsy .jsy-grid,.jsy.jsy-grid){grid-template-columns:repeat(auto-fit,minmax(min(100%,var(--jsy-column-min, 18em)),1fr))}:where(.jsy .jsy-grid--short,.jsy.jsy-grid--short){grid-template-columns:repeat(auto-fit,minmax(min(100%,var(--jsy-column-min, 9em)),1fr))}:where(.jsy,.jsy *):where(.jsy-stack,.jsy-grid,.jsy-cluster)>*{margin-block:0}:where(.jsy,.jsy *):where(.jsy-stack,.jsy-grid,.jsy-cluster)>:where(:not(button)){min-inline-size:0}}@layer jsy.base{@media print{:where(.jsy){--jsy-color-canvas: white;--jsy-color-text: black;background-color:transparent}:where(html:has(>body.jsy)){background:white}:where(.jsy :is(h1,h2,h3,h4,h5,h6,caption,figcaption,summary,dt)){break-after:avoid}:where(.jsy :is(img,svg,video,canvas,figure,blockquote,tr,dl>div)){break-inside:avoid}:where(.jsy :is(img,video)){max-block-size:22cm}:where(.jsy p){orphans:2;widows:2}:where(.jsy thead){display:table-header-group}:where(.jsy pre){overflow:visible;white-space:pre-wrap;overflow-wrap:anywhere}:where(.jsy .jsy-reading a[href^=http])::after{content:" (" attr(href) ")";overflow-wrap:anywhere;font-size:0.875em}}}@layer jsy.base{:where(.jsy:focus-visible,.jsy *:focus-visible){outline:var(--jsy-focus-width) solid var(--jsy-color-focus);outline-offset:var(--jsy-focus-offset)}:where(.jsy,.jsy *):where([hidden]:not([hidden=until-found i])){display:none!important}:where(.jsy .jsy-sr-only:not(:focus,:focus-within)){position:absolute;inline-size:1px;block-size:1px;overflow:hidden;white-space:nowrap;clip-path:inset(50%);padding:0;margin:-1px;border:0}:where(.jsy[data-jsy-motion=reduce],.jsy[data-jsy-motion=reduce] *),:where(.jsy[data-jsy-motion=reduce],.jsy[data-jsy-motion=reduce] *)::before,:where(.jsy[data-jsy-motion=reduce],.jsy[data-jsy-motion=reduce] *)::after{animation:none!important;transition:none!important;scroll-behavior:auto!important}@media(prefers-reduced-motion:reduce){:where(.jsy,.jsy *),:where(.jsy,.jsy *)::before,:where(.jsy,.jsy *)::after{animation:none!important;transition:none!important;scroll-behavior:auto!important}}@media(forced-colors:active){:where(.jsy :is(button,input,select,textarea)){border:1px solid ButtonText}:where(.jsy :is([aria-pressed=true],[aria-selected=true],[aria-current]:not([aria-current=false]))){text-decoration:underline double}}}
+@layer jsy.tokens,jsy.base,jsy.layout,jsy.components,jsy.patterns,jsy.joins,jsy.utilities;@layer jsy.components{:where(.jsy svg.jsy-icon){display:inline-block;flex:none;inline-size:var(--jsy-icon-size, 1.3125em);block-size:var(--jsy-icon-size, 1.3125em);vertical-align:-0.25em;fill:none;stroke:currentColor;stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round}:where(.jsy svg.jsy-icon.jsy-icon--compact){inline-size:0.75em;block-size:0.75em;vertical-align:baseline}:where(.jsy svg.jsy-icon.jsy-icon--large){inline-size:2.625em;block-size:2.625em;vertical-align:middle;stroke-width:1.45}:where(.jsy svg.jsy-icon.jsy-icon--workstation){--jsy-icon-tone: 0;stroke-linecap:square;stroke-linejoin:bevel;stroke-width:1.8}:where(.jsy svg.jsy-icon.jsy-icon--saas){--jsy-icon-tone: 0.1;stroke-width:1.6}:where(.jsy svg.jsy-icon.jsy-icon--desktop){--jsy-icon-tone: 0.36;stroke-width:1.5;stroke-linecap:square}:where(.jsy svg.jsy-icon.jsy-icon--website){--jsy-icon-tone: 0.19;stroke-width:1.95}:where(.jsy svg.jsy-icon.jsy-icon--social){--jsy-icon-tone: 0.55;stroke-width:2.15}:where(.jsy svg.jsy-icon.jsy-icon--compact:not(.jsy-icon--website,.jsy-icon--social)){stroke-width:1.9}:where(.jsy .jsy-icon__surface){fill:currentColor;stroke:none;opacity:var(--jsy-icon-tone, 0)}:where(.jsy svg.jsy-icon.jsy-icon--solid){fill:currentColor;stroke:none}:where(.jsy svg.jsy-icon.jsy-icon--directional:dir(rtl)){transform:scaleX(-1)}}
+@layer jsy.tokens,jsy.base,jsy.layout,jsy.components,jsy.patterns,jsy.joins,jsy.utilities;@layer jsy.components{:where(.jsy :is(button,a).jsy-button){--jsy-icon-size: 1.125em;--_jsy-fill: var(--jsy-color-raised);--_jsy-ink: var(--jsy-color-text);--_jsy-edge: var(--jsy-color-border-strong);--_jsy-hover: color-mix( in srgb, var(--jsy-color-text) var(--jsy-state-hover), var(--jsy-color-raised) );--_jsy-pressed: color-mix( in srgb, var(--jsy-color-text) var(--jsy-state-pressed), var(--jsy-color-raised) );--_jsy-off: var(--jsy-color-canvas);--_jsy-off-edge: var(--jsy-color-disabled-border);--_jsy-outline: var(--jsy-color-action);display:inline-flex;align-items:center;justify-content:center;gap:0.5rem;max-inline-size:100%;min-inline-size:var(--jsy-control-target);min-block-size:var(--jsy-control-target);padding:0.375em 0.875rem;border:1px solid var(--_jsy-edge);border-radius:var(--jsy-radius-default);background-color:var(--_jsy-fill);color:var(--_jsy-ink);font-weight:400;line-height:1.375;text-align:center;text-decoration:none;white-space:normal;transition:background-color var(--jsy-motion-duration) var(--jsy-motion-easing)}:where(.jsy .jsy-button.jsy-button--primary){--_jsy-fill: var(--jsy-color-action);--_jsy-ink: var(--jsy-color-on-action);--_jsy-edge: transparent;--_jsy-hover: var(--jsy-color-action-hover);--_jsy-pressed: var(--jsy-color-action-pressed);--_jsy-outline: var(--jsy-color-text);font-weight:600;print-color-adjust:exact}:where(.jsy .jsy-button.jsy-button--negative){--_jsy-fill: var(--jsy-color-negative);--_jsy-ink: var(--jsy-color-on-negative);--_jsy-edge: transparent;--_jsy-hover: color-mix( in srgb, light-dark(black, white) calc(2 * var(--jsy-state-hover)), var(--jsy-color-negative) );--_jsy-pressed: color-mix( in srgb, light-dark(black, white) calc(2 * var(--jsy-state-pressed)), var(--jsy-color-negative) );--_jsy-outline: var(--jsy-color-text);font-weight:600;print-color-adjust:exact}:where(.jsy .jsy-button.jsy-button--quiet){--_jsy-fill: transparent;--_jsy-ink: var(--jsy-color-text);--_jsy-edge: transparent;--_jsy-hover: var(--jsy-color-hover);--_jsy-pressed: var(--jsy-color-pressed);--_jsy-off: transparent;--_jsy-off-edge: transparent;font-weight:400}:where(.jsy .jsy-button.jsy-button--quiet.jsy-button--negative){--_jsy-ink: var(--jsy-color-negative)}:where(.jsy .jsy-button.jsy-button--start){justify-content:start;text-align:start}:where(.jsy .jsy-button.jsy-button--stacked){flex-direction:column;padding:var(--jsy-gap)}:where(.jsy .jsy-button.jsy-button--icon){padding:0.375em;aspect-ratio:1;flex:none}@media(hover:hover){:where(.jsy .jsy-button:hover:not(:disabled,[aria-disabled=true])){background-color:var(--_jsy-hover);box-shadow:inset 0 0 0 var(--jsy-line-state) var(--_jsy-outline)}}:where(.jsy .jsy-button:active:not(:disabled,[aria-disabled=true])){background-color:var(--_jsy-pressed);box-shadow:inset 0 0 0 var(--jsy-line-state) var(--_jsy-outline)}:where(.jsy button.jsy-button[aria-pressed=true]){background-color:var(--jsy-color-action-soft);border-color:var(--jsy-color-action);box-shadow:inset 0 0 0 1px var(--jsy-color-action);color:var(--jsy-color-text)}@media(hover:hover){:where(.jsy button.jsy-button[aria-pressed=true]:hover:not(:disabled,[aria-disabled=true])){background-image:linear-gradient(var(--jsy-color-hover) 0 0)}}:where(.jsy button.jsy-button[aria-pressed=true]:active:not(:disabled,[aria-disabled=true])){background-image:linear-gradient(var(--jsy-color-pressed) 0 0)}:where(.jsy .jsy-button:is(:disabled,[aria-disabled=true])){background-color:var(--_jsy-off);color:var(--jsy-color-disabled);border-color:var(--_jsy-off-edge);border-style:var(--jsy-line-disabled);cursor:not-allowed;box-shadow:none;text-decoration:none}:where(.jsy button.jsy-button[aria-busy=true]){cursor:progress}:where(.jsy button.jsy-button[aria-busy=true])::before{content:"";flex:none;inline-size:1.125em;block-size:1.125em;border:0.15625em solid color-mix(in srgb,currentColor 30%,transparent);border-block-start-color:currentColor;border-radius:50%;animation:jsy-button-wait 0.8s linear infinite}@keyframes jsy-button-wait{to{transform:rotate(1turn)}}@media(forced-colors:active){:where(.jsy .jsy-button){background-color:ButtonFace;color:ButtonText;border-color:ButtonText}:where(.jsy a.jsy-button){background-color:Canvas;color:LinkText;border-color:LinkText}:where(.jsy .jsy-button:is(:hover,:active):not(:focus-visible,:disabled,[aria-disabled=true])){outline:1px solid Highlight;outline-offset:0}:where(.jsy button.jsy-button[aria-pressed=true]){border:3px double ButtonText}:where(.jsy .jsy-button:is(:disabled,[aria-disabled=true])){color:GrayText;border-color:GrayText}:where(.jsy button.jsy-button[aria-busy=true])::before{forced-color-adjust:none;border-color:GrayText;border-block-start-color:ButtonText}}}@layer jsy.joins{:where(.jsy .jsy-button[aria-busy=true]>:where(svg:first-child)){display:none}}
+@layer jsy.tokens,jsy.base,jsy.layout,jsy.components,jsy.patterns,jsy.joins,jsy.utilities;@layer jsy.components{:where(.jsy .jsy-field){display:grid;align-content:start;gap:calc(var(--jsy-gap-inline) * 0.625);grid-template-columns:minmax(0,1fr);min-inline-size:0}:where(.jsy .jsy-field__label){display:flex;align-items:baseline;flex-wrap:wrap;gap:0.25em var(--jsy-gap-inline);font-weight:600}:where(.jsy fieldset.jsy-field){margin:0;padding:0;border:0}:where(.jsy fieldset.jsy-field>legend.jsy-field__label){inline-size:100%;padding:0;margin-block-end:calc(var(--jsy-gap-inline) * 0.625)}:where(.jsy .jsy-field__label small){margin-inline-start:auto;color:var(--jsy-color-text-muted);font-weight:400}:where(.jsy :is(.jsy-field__hint,.jsy-field__error)){margin:0;font-size:var(--jsy-type-small);line-height:var(--jsy-line-height-small);color:var(--jsy-color-text-muted)}:where(.jsy .jsy-field__error){position:relative;padding-inline-start:1.5rem;color:var(--jsy-color-negative)}:where(.jsy .jsy-field__error)::before{content:"";position:absolute;inset-block-start:calc((var(--jsy-line-height-small) * 1em - 1.125rem) / 2);inset-inline-start:0;inline-size:1.125rem;block-size:1.125rem;background-color:currentColor;mask-image:var(--jsy-sign-negative);mask-position:center;mask-repeat:no-repeat;mask-size:contain;print-color-adjust:exact}:where(.jsy .jsy-field__error:has(>.jsy-icon)){padding-inline-start:0}:where(.jsy .jsy-field__error:has(>.jsy-icon))::before{content:none}:where(.jsy ul.jsy-field__error){list-style:none}:where(.jsy ul.jsy-field__error>li+li){margin-block-start:0.25em}:where(.jsy .jsy-field__error:empty,.jsy .jsy-field--validate:not(:has(:user-invalid,[aria-invalid=true]))>.jsy-field__error,.jsy .jsy-field--validate:not(:has(:user-invalid,[aria-invalid=true]))>.jsy-field__foot>.jsy-field__error){display:none}:where(.jsy .jsy-field__foot){display:flex;flex-wrap:wrap;gap:0.25em var(--jsy-gap-inline)}:where(.jsy .jsy-field__count){margin-inline-start:auto;font-size:var(--jsy-type-small);line-height:var(--jsy-line-height-small);font-variant-numeric:tabular-nums;color:var(--jsy-color-text-muted)}:where(.jsy .jsy-field__count[data-jsy-over]){color:var(--jsy-color-negative);font-weight:600}:where(.jsy :is(input.jsy-text-input,textarea.jsy-textarea,select.jsy-select)){display:block;inline-size:100%;min-inline-size:0;min-block-size:var(--jsy-control-target);padding:0.3em 0.6875rem;border:1px solid var(--jsy-color-border-strong);border-radius:var(--jsy-radius-default);background-color:var(--jsy-color-raised);color:var(--jsy-color-text);font-weight:400;line-height:1.5}:where(.jsy textarea.jsy-textarea){resize:vertical;padding-block:0.375em}@supports (field-sizing: content){:where(.jsy textarea.jsy-textarea.jsy-textarea--grow){field-sizing:content;min-block-size:calc(3lh + 0.75em + 2px);max-block-size:50dvb}}:where(.jsy select.jsy-select.jsy-select--fit){inline-size:auto;max-inline-size:100%}:where(.jsy select.jsy-select:enabled){cursor:pointer}:where(.jsy select.jsy-select:not([multiple],[size])){--_jsy-arrow: transparent calc(50% - 0.053em), currentColor calc(50% - 0.034em) calc(50% + 0.034em), transparent calc(50% + 0.053em);appearance:none;padding-inline-end:2.25em;background-image:linear-gradient(45deg,var(--_jsy-arrow)),linear-gradient(-45deg,var(--_jsy-arrow));background-position:right 1.125em center,right 0.75em center;background-repeat:no-repeat;background-size:0.375em 0.375em}:where(.jsy select.jsy-select:not([multiple],[size]):dir(rtl)){background-position:left 0.75em center,left 1.125em center}:where(.jsy :is(.jsy-text-input,.jsy-textarea))::placeholder{color:var(--jsy-color-text-muted);opacity:1}@media(hover:hover){:where(.jsy :is(.jsy-text-input,.jsy-textarea,.jsy-select):hover){border-color:var(--jsy-color-text-muted)}}:where(.jsy :is(.jsy-text-input,.jsy-textarea,.jsy-select):focus-visible){border-color:var(--jsy-color-text-muted)}:where(.jsy :is(.jsy-text-input,.jsy-textarea)[readonly]){background-color:var(--jsy-color-surface-soft);color:var(--jsy-color-text-muted)}:where(.jsy :is(.jsy-text-input,.jsy-textarea,.jsy-select):is([aria-invalid=true],:user-invalid)){border-color:var(--jsy-color-negative);box-shadow:inset 0 0 0 1px var(--jsy-color-negative)}:where(.jsy :is(.jsy-text-input,.jsy-textarea,.jsy-select):disabled){background-color:var(--jsy-color-surface-soft);border:1px var(--jsy-line-disabled) var(--jsy-color-disabled-border);box-shadow:none;color:var(--jsy-color-disabled);cursor:not-allowed;opacity:1}:where(.jsy .jsy-field__group){display:flex;align-items:center;min-inline-size:0;min-block-size:var(--jsy-control-target);border:1px solid var(--jsy-color-border-strong);border-radius:var(--jsy-radius-default);background-color:var(--jsy-color-raised);color:var(--jsy-color-text)}:where(.jsy .jsy-field__group>input.jsy-text-input){flex:1 1 4em;min-block-size:calc(var(--jsy-control-target) - 2px);border:0;border-radius:calc(var(--jsy-radius-default) - 1px);outline:none;background-color:transparent;box-shadow:none}:where(.jsy :is(.jsy-field__prefix,.jsy-field__suffix)){--jsy-icon-size: 1.125em;display:flex;align-items:center;flex:none;max-inline-size:45%;color:var(--jsy-color-text-muted);line-height:1.5}:where(.jsy .jsy-field__prefix){padding-inline-start:0.6875rem}:where(.jsy .jsy-field__suffix){padding-inline-end:0.6875rem}:where(.jsy .jsy-field__prefix+.jsy-text-input){padding-inline-start:0.125rem}:where(.jsy .jsy-field__prefix:has(>svg)+.jsy-text-input){padding-inline-start:0.5rem}:where(.jsy .jsy-field__group>.jsy-text-input:not(:last-child)){padding-inline-end:0.375rem}:where(.jsy .jsy-field__group>.jsy-button){min-inline-size:calc(var(--jsy-control-target) - 0.375rem);min-block-size:calc(var(--jsy-control-target) - 0.375rem);margin-inline-end:calc(0.1875rem - 1px)}@media(hover:hover){:where(.jsy .jsy-field__group:has(>.jsy-text-input:hover)){border-color:var(--jsy-color-text-muted)}}:where(.jsy .jsy-field__group:has(>.jsy-text-input:focus-visible)){border-color:var(--jsy-color-text-muted);outline:var(--jsy-focus-width) solid var(--jsy-color-focus);outline-offset:var(--jsy-focus-offset)}:where(.jsy .jsy-field__group:has(>.jsy-text-input[readonly])){background-color:var(--jsy-color-surface-soft)}:where(.jsy .jsy-field__group:has(>.jsy-text-input:is([aria-invalid=true],:user-invalid))){border-color:var(--jsy-color-negative);box-shadow:inset 0 0 0 1px var(--jsy-color-negative)}:where(.jsy .jsy-field__group:has(>.jsy-text-input:disabled)){background-color:var(--jsy-color-surface-soft);border:1px var(--jsy-line-disabled) var(--jsy-color-disabled-border);box-shadow:none;color:var(--jsy-color-disabled)}:where(.jsy .jsy-field__group:has(>input:is(:placeholder-shown,:disabled,[readonly]))>.jsy-field__clear){visibility:hidden}:where(.jsy .jsy-field__group>input)::-ms-reveal{display:none}:where(.jsy .jsy-field__group:has(>.jsy-field__clear:not([hidden]))>input)::-webkit-search-cancel-button{display:none}:where(.jsy input.jsy-text-input--code){inline-size:9.5em;max-inline-size:100%;font-variant-numeric:tabular-nums;letter-spacing:0.2em}:where(.jsy input.jsy-range[type=range]){inline-size:100%;min-inline-size:0;min-block-size:var(--jsy-control-target);margin:0;accent-color:var(--jsy-color-action)}:where(.jsy input.jsy-range:enabled){cursor:pointer}@media(forced-colors:active){:where(.jsy .jsy-field__error)::before{forced-color-adjust:none;background-color:CanvasText}:where(.jsy select.jsy-select:not([multiple],[size])){appearance:auto;background-image:none}:where(.jsy :is(.jsy-text-input,.jsy-textarea,.jsy-select):is([aria-invalid=true],:user-invalid),.jsy .jsy-field__group:has(>.jsy-text-input:is([aria-invalid=true],:user-invalid))){border:2px dashed}:where(.jsy :is(.jsy-text-input,.jsy-textarea,.jsy-select):disabled,.jsy .jsy-field__group:has(>.jsy-text-input:disabled)){color:GrayText;border-color:GrayText}:where(.jsy .jsy-field__group>.jsy-text-input){border:0}}}
+@layer jsy.tokens,jsy.base,jsy.layout,jsy.components,jsy.patterns,jsy.joins,jsy.utilities;@layer jsy.components{:where(.jsy fieldset.jsy-choices){min-inline-size:0;padding:0;border:0;margin:0}:where(.jsy .jsy-choices>legend){max-inline-size:100%;font-weight:600;padding:0;margin-block-end:calc(var(--jsy-gap-inline) * 0.5)}:where(.jsy label.jsy-choice){display:grid;grid-template-columns:auto minmax(0,1fr);grid-auto-flow:column;align-items:start;align-content:start;gap:var(--jsy-gap-inline);min-inline-size:0;min-block-size:var(--jsy-control-target);padding-block:max(0.25rem,(var(--jsy-control-target) - 1lh) / 2) 0.25rem;font-weight:400;line-height:1.5;cursor:pointer}:where(.jsy .jsy-choice small){display:block;color:var(--jsy-color-text-muted)}:where(.jsy :is(input.jsy-checkbox[type=checkbox],input.jsy-radio[type=radio])){appearance:none;flex:none;display:inline-grid;place-content:center;margin:0;inline-size:1.25em;block-size:1.25em;vertical-align:-0.25em;border:1px solid var(--jsy-color-border-strong);border-radius:var(--jsy-radius-small);background-color:var(--jsy-color-raised);color:var(--jsy-color-on-action);cursor:pointer;print-color-adjust:exact}:where(.jsy .jsy-choice>:is(input.jsy-checkbox,input.jsy-radio)){margin-block-start:0.125em}:where(.jsy input.jsy-radio[type=radio]){border-radius:50%}@media(hover:hover){:where(.jsy :is(.jsy-checkbox,.jsy-radio):enabled:hover:not(:checked,.jsy-checkbox:indeterminate)){border-color:var(--jsy-color-text-muted);background-image:linear-gradient(var(--jsy-color-hover) 0 0)}}:where(.jsy :is(.jsy-checkbox,.jsy-radio):enabled:active:not(:checked,.jsy-checkbox:indeterminate)){border-color:var(--jsy-color-text);background-image:linear-gradient(var(--jsy-color-pressed) 0 0)}:where(.jsy .jsy-checkbox:is(:checked,:indeterminate)){border-color:var(--jsy-color-action);background-color:var(--jsy-color-action)}:where(.jsy .jsy-checkbox:is(:checked,:indeterminate))::before{content:"";inline-size:0.875em;block-size:0.875em;background-color:currentColor;clip-path:polygon(12% 50%,24% 38%,41% 55%,76% 18%,88% 30%,41% 79%)}:where(.jsy .jsy-checkbox:indeterminate)::before{clip-path:inset(43% 14%)}:where(.jsy .jsy-radio:checked){border:0.375em solid var(--jsy-color-action)}:where(.jsy label.jsy-choice.jsy-choice--card){border:1px solid var(--jsy-color-border-strong);border-radius:var(--jsy-radius-default);padding:var(--jsy-gap-inline)}@media(hover:hover){:where(.jsy .jsy-choice--card:has(input:enabled):hover){border-color:var(--jsy-color-text-muted);background-color:var(--jsy-color-hover);box-shadow:inset 0 0 0 var(--jsy-line-state) var(--jsy-color-action)}}:where(.jsy .jsy-choice--card:has(input:checked)){border-color:var(--jsy-color-action);background-color:var(--jsy-color-action-soft)}:where(.jsy .jsy-choice--card:has(input:enabled):active){background-image:linear-gradient(var(--jsy-color-pressed) 0 0);box-shadow:inset 0 0 0 var(--jsy-line-state) var(--jsy-color-action)}:where(.jsy :is(.jsy-checkbox,.jsy-radio):is([aria-invalid=true],:user-invalid):not(:focus-visible)){border-color:var(--jsy-color-negative);box-shadow:inset 0 0 0 1px var(--jsy-color-negative)}:where(.jsy .jsy-choice:has(input:disabled),.jsy :is(.jsy-checkbox,.jsy-radio):disabled){cursor:not-allowed;color:var(--jsy-color-disabled)}:where(.jsy :is(.jsy-checkbox,.jsy-radio):disabled){border-color:var(--jsy-color-disabled-border);background-color:var(--jsy-color-surface-soft)}:where(.jsy .jsy-checkbox:disabled:is(:checked,:indeterminate)){border-color:var(--jsy-color-disabled);background-color:var(--jsy-color-disabled);color:var(--jsy-color-canvas)}:where(.jsy .jsy-radio:disabled:checked){border-color:var(--jsy-color-disabled)}:where(.jsy .jsy-choice--card:has(input:disabled)){border:1px var(--jsy-line-disabled) var(--jsy-color-disabled-border);background-color:var(--jsy-color-canvas)}@media(forced-colors:active){:where(.jsy :is(.jsy-checkbox,.jsy-radio):is([aria-invalid=true],:user-invalid):not(:focus-visible)){outline:2px dashed CanvasText;outline-offset:2px}:where(.jsy :is(input.jsy-checkbox[type=checkbox],input.jsy-radio[type=radio])){appearance:auto;accent-color:auto}:where(.jsy .jsy-checkbox:is(:checked,:indeterminate))::before{content:none}:where(.jsy .jsy-choice:has(input:disabled)){color:GrayText}}}
+@layer jsy.tokens,jsy.base,jsy.layout,jsy.components,jsy.patterns,jsy.joins,jsy.utilities;@layer jsy.components{:where(.jsy .jsy-count){display:inline-grid;place-items:center;flex:none;min-inline-size:calc(1.5rem * var(--jsy-scale));min-block-size:calc(1.5rem * var(--jsy-scale));padding-inline:0.5em;border-radius:2em;background-color:var(--jsy-color-surface);color:var(--jsy-color-text);font-size:var(--jsy-type-small);font-weight:600;font-variant-numeric:tabular-nums;line-height:1;white-space:nowrap;box-shadow:inset 0 0 0 min(1px,var(--jsy-line-state)) currentColor}:where(.jsy .jsy-count--new){background-color:var(--jsy-color-action);color:var(--jsy-color-on-action);print-color-adjust:exact}:where(.jsy .jsy-count--negative){background-color:var(--jsy-color-negative);color:var(--jsy-color-on-negative);print-color-adjust:exact}:where(.jsy .jsy-dot){display:inline-block;flex:none;inline-size:calc(0.625rem * var(--jsy-scale));block-size:calc(0.625rem * var(--jsy-scale));border-radius:50%;background-color:var(--jsy-color-action);print-color-adjust:exact}:where(.jsy .jsy-dot--positive){background-color:var(--jsy-color-positive)}:where(.jsy .jsy-dot--warning){background-color:var(--jsy-color-warning)}:where(.jsy .jsy-dot--negative){background-color:var(--jsy-color-negative)}:where(.jsy .jsy-dot--none){border:2px solid var(--jsy-color-text-muted);background-color:var(--jsy-color-canvas)}:where(.jsy .jsy-key){display:inline-block;min-inline-size:1.75em;padding:0.125em 0.4375em;border:1px solid var(--jsy-color-border-strong);border-block-end-width:2px;border-radius:var(--jsy-radius-small);background-color:var(--jsy-color-raised);color:var(--jsy-color-text);font-family:inherit;font-size:var(--jsy-type-small);line-height:1.25;text-align:center;white-space:nowrap}:where(.jsy .jsy-button>.jsy-key){margin-inline-end:-0.25rem;border-color:color-mix(in srgb,currentColor 55%,transparent);background-color:transparent;color:inherit;font-weight:400}@media(hover:none)and (pointer:coarse){:where(.jsy .jsy-button>.jsy-key){display:none}}:where(.jsy .jsy-keys){display:inline-flex;align-items:center;flex-wrap:wrap;gap:0.25rem}:where(.jsy .jsy-clip){min-inline-size:0;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}:where(.jsy .jsy-clip code){display:inline}:where(.jsy .jsy-clip--lines){display:-webkit-box;-webkit-box-orient:vertical;-webkit-line-clamp:var(--jsy-lines, 2);line-clamp:var(--jsy-lines, 2);white-space:normal}:where(.jsy .jsy-separator){inline-size:100%;margin:0;border:0;border-block-start:1px solid var(--jsy-color-border)}:where(.jsy .jsy-separator--upright){align-self:stretch;flex:none;inline-size:0;min-block-size:1.25em;border-block-start:0;border-inline-start:1px solid var(--jsy-color-border)}:where(.jsy .jsy-separator--words){display:flex;align-items:center;gap:var(--jsy-gap-inline);max-inline-size:none;border:0;color:var(--jsy-color-text-muted);font-size:var(--jsy-type-small);line-height:var(--jsy-line-height-small)}:where(.jsy .jsy-separator--words)::before,:where(.jsy .jsy-separator--words)::after{content:"";flex:1;border-block-start:1px solid var(--jsy-color-border)}@media(forced-colors:active){:where(.jsy .jsy-count){border:1px solid CanvasText;background-color:Canvas;color:CanvasText;box-shadow:none}:where(.jsy .jsy-dot){forced-color-adjust:none;background-color:CanvasText}:where(.jsy .jsy-dot--none){border-color:CanvasText;background-color:Canvas}}}
+@layer jsy.tokens,jsy.base,jsy.layout,jsy.components,jsy.patterns,jsy.joins,jsy.utilities;@layer jsy.components{:where(.jsy .jsy-points){display:grid;grid-template-columns:minmax(0,1fr);align-content:start;gap:0.5em;margin:0;padding:0;list-style-type:""}:where(.jsy .jsy-points>*){display:block;position:relative;margin:0;padding-inline-start:1.75em}:where(.jsy .jsy-points>*)::before,:where(.jsy .jsy-points>*>.jsy-icon:first-child){position:absolute;inset-block-start:calc((1lh - 1.125em) / 2);inset-inline-start:0;inline-size:1.125em;block-size:1.125em;color:var(--jsy-color-action)}:where(.jsy .jsy-points>*)::before{content:"";background-color:currentColor;mask-image:var(--jsy-sign-positive);mask-position:center;mask-repeat:no-repeat;mask-size:contain;print-color-adjust:exact}:where(.jsy .jsy-choice .jsy-points){gap:0.25em;margin-block-start:0.375em}:where(.jsy .jsy-points>:has(>.jsy-icon:first-child))::before{content:none}@media(forced-colors:active){:where(.jsy .jsy-points>*)::before{forced-color-adjust:none;background-color:CanvasText}}}
+@layer jsy.tokens,jsy.base,jsy.layout,jsy.components,jsy.patterns,jsy.joins,jsy.utilities;@layer jsy.components{:where(.jsy :is(.jsy-status,.jsy-badge)){display:inline-flex;align-items:baseline;gap:0.45em;max-inline-size:100%;min-inline-size:0;overflow-wrap:break-word;font-size:var(--jsy-type-small);font-weight:600;line-height:var(--jsy-line-height-small);color:var(--jsy-color-text-muted);font-variant-numeric:tabular-nums}:where(.jsy .jsy-status){--jsy-icon-size: calc(1.125rem * var(--jsy-scale));--_jsy-sign: var(--jsy-color-text-muted);gap:0.5rem;color:var(--jsy-color-text);font-weight:400}:where(.jsy :is(.jsy-status,.jsy-badge)>:is(.jsy-icon,.jsy-spinner,svg):not(.jsy-icon--compact)){position:relative;inset-block-start:0.25em;margin-block-start:-0.25em}:where(.jsy .jsy-status>:is(.jsy-icon,.jsy-spinner)){flex:none;color:var(--_jsy-sign)}:where(.jsy :is(.jsy-status--positive,.jsy-status--warning,.jsy-status--negative,.jsy-status--waiting,.jsy-status--none,.jsy-status--running))::before{content:"";flex:none;position:relative;inset-block-start:0.25em;margin-block-start:-0.25em;inline-size:var(--jsy-icon-size);block-size:var(--jsy-icon-size);background-color:var(--_jsy-sign);mask-image:var(--_jsy-sign-picture);mask-position:center;mask-repeat:no-repeat;mask-size:contain;print-color-adjust:exact}:where(.jsy .jsy-status--positive){--_jsy-sign-picture: var(--jsy-sign-positive)}:where(.jsy .jsy-status--warning){--_jsy-sign-picture: var(--jsy-sign-warning)}:where(.jsy .jsy-status--negative){--_jsy-sign-picture: var(--jsy-sign-negative)}:where(.jsy .jsy-status--waiting){--_jsy-sign-picture: var(--jsy-sign-waiting)}:where(.jsy .jsy-status--none){--_jsy-sign-picture: var(--jsy-sign-none)}:where(.jsy .jsy-status--running){--_jsy-sign: var(--jsy-color-action)}:where(.jsy .jsy-status--running)::before{border:calc(var(--jsy-icon-size) * 0.14) solid var(--jsy-color-ring);border-block-start-color:var(--_jsy-sign);border-radius:50%;background:none;mask:none;animation:jsy-status-turn 0.9s linear infinite}@keyframes jsy-status-turn{to{transform:rotate(1turn)}}:where(.jsy .jsy-status:has(>:is(.jsy-icon,.jsy-spinner)))::before{content:none}:where(.jsy .jsy-badge){padding:0.125em 0.6em;border-radius:var(--jsy-radius-default);border:1px solid transparent;background:var(--jsy-color-action);color:var(--jsy-color-on-action);print-color-adjust:exact}:where(.jsy .jsy-badge--outlined){border-color:var(--jsy-color-border-strong);background:transparent;color:var(--jsy-color-text)}:where(.jsy .jsy-badge--subtle){background:var(--jsy-color-surface);color:var(--jsy-color-text-muted)}:where(.jsy :is(.jsy-badge--subtle,.jsy-badge--positive,.jsy-badge--warning,.jsy-badge--negative)){box-shadow:inset 0 0 0 min(1px,var(--jsy-line-state)) currentColor}:where(.jsy .jsy-badge--positive){background:var(--jsy-color-positive-soft)}:where(.jsy .jsy-badge--warning){background:var(--jsy-color-warning-soft)}:where(.jsy .jsy-badge--negative){background:var(--jsy-color-negative-soft)}:where(.jsy :is(.jsy-status--positive,.jsy-badge--positive)){--_jsy-sign: var(--jsy-color-positive)}:where(.jsy :is(.jsy-status--warning,.jsy-badge--warning)){--_jsy-sign: var(--jsy-color-warning)}:where(.jsy :is(.jsy-status--negative,.jsy-badge--negative)){--_jsy-sign: var(--jsy-color-negative)}:where(.jsy :is(.jsy-status--warning,.jsy-status--negative,.jsy-badge--positive,.jsy-badge--warning,.jsy-badge--negative)){color:var(--_jsy-sign)}:where(.jsy .jsy-health){--jsy-icon-size: 1.5rem;--_jsy-sign: var(--jsy-color-text-muted);--_jsy-disc: var(--jsy-color-surface);container:jsy-health / inline-size;display:flex;flex-wrap:wrap;gap:0.75rem 0.875rem;align-items:start;min-inline-size:0}:where(.jsy .jsy-health__sign>.jsy-icon){stroke-width:1.5}:where(.jsy .jsy-health__sign){flex:none;display:grid;place-items:center;inline-size:2.75rem;block-size:2.75rem;border-radius:50%;background-color:var(--_jsy-disc);color:var(--_jsy-sign)}:where(.jsy .jsy-health__sign:not(:has(*)))::before{content:"";inline-size:var(--jsy-icon-size);block-size:var(--jsy-icon-size);background-color:var(--_jsy-sign);mask-image:var(--_jsy-sign-picture, var(--jsy-sign-none));mask-position:center;mask-repeat:no-repeat;mask-size:contain;print-color-adjust:exact}:where(.jsy .jsy-health__text){flex:1 1 calc(100% - 4rem);min-inline-size:0;overflow-wrap:anywhere}:where(.jsy .jsy-health__text>*){margin:0}:where(.jsy .jsy-health__text>:is(h1,h2,h3,h4)){font-size:var(--jsy-type-heading);line-height:var(--jsy-line-height-heading)}:where(.jsy .jsy-health__text>p){color:var(--jsy-color-text-muted)}:where(.jsy .jsy-health>.jsy-button){flex:1 1 100%}@container jsy-health (inline-size >= 34em){:where(.jsy .jsy-health__text){flex-basis:0}:where(.jsy .jsy-health>.jsy-button){flex:none}}:where(.jsy .jsy-health--positive){--_jsy-sign: var(--jsy-color-positive);--_jsy-disc: var(--jsy-color-positive-soft);--_jsy-sign-picture: var(--jsy-sign-positive)}:where(.jsy .jsy-health--warning){--_jsy-sign: var(--jsy-color-warning);--_jsy-disc: var(--jsy-color-warning-soft);--_jsy-sign-picture: var(--jsy-sign-warning)}:where(.jsy .jsy-health--negative){--_jsy-sign: var(--jsy-color-negative);--_jsy-disc: var(--jsy-color-negative-soft);--_jsy-sign-picture: var(--jsy-sign-negative)}:where(.jsy .jsy-health--waiting){--_jsy-sign-picture: var(--jsy-sign-waiting)}:where(.jsy .jsy-health--running){--_jsy-sign: var(--jsy-color-action);--_jsy-disc: var(--jsy-color-action-soft)}:where(.jsy .jsy-health--running>.jsy-health__sign:not(:has(*)))::before{border:calc(var(--jsy-icon-size) * 0.14) solid var(--jsy-color-ring);border-block-start-color:var(--_jsy-sign);border-radius:50%;background:none;mask:none;animation:jsy-status-turn 0.9s linear infinite}@media(forced-colors:active){:where(.jsy .jsy-health__sign){border:1px solid CanvasText}:where(.jsy :is(.jsy-status,.jsy-health__sign))::before{forced-color-adjust:none;background-color:CanvasText}:where(.jsy :is(.jsy-status--running,.jsy-health--running>.jsy-health__sign))::before{border-color:GrayText;border-block-start-color:CanvasText;background:none;animation:none}:where(.jsy .jsy-badge){background:Canvas;color:CanvasText;border-color:CanvasText}}}
+@layer jsy.tokens,jsy.base,jsy.layout,jsy.components,jsy.patterns,jsy.joins,jsy.utilities;@layer jsy.components{:where(.jsy .jsy-notice){--_jsy-notice-size: calc(1.25rem * var(--jsy-scale));--_jsy-notice-ink: var(--jsy-color-info);--_jsy-notice-fill: var(--jsy-color-info-soft);--_jsy-notice-sign: var(--jsy-sign-information);display:flex;align-items:flex-start;gap:0.625rem;min-inline-size:0;border:var(--jsy-line-state) solid var(--_jsy-notice-ink);padding:0.75rem 0.875rem;background:var(--_jsy-notice-fill);color:var(--jsy-color-text);border-radius:var(--jsy-radius-default)}:where(.jsy .jsy-notice--success){--_jsy-notice-ink: var(--jsy-color-positive);--_jsy-notice-fill: var(--jsy-color-positive-soft);--_jsy-notice-sign: var(--jsy-sign-positive)}:where(.jsy .jsy-notice--warning){--_jsy-notice-ink: var(--jsy-color-warning);--_jsy-notice-fill: var(--jsy-color-warning-soft);--_jsy-notice-sign: var(--jsy-sign-warning)}:where(.jsy .jsy-notice--error){--_jsy-notice-ink: var(--jsy-color-negative);--_jsy-notice-fill: var(--jsy-color-negative-soft);--_jsy-notice-sign: var(--jsy-sign-negative)}:where(.jsy .jsy-notice)::before{content:"";flex:none;inline-size:var(--_jsy-notice-size);block-size:var(--_jsy-notice-size);background-color:var(--_jsy-notice-ink);mask-image:var(--_jsy-notice-sign);mask-position:center;mask-repeat:no-repeat;mask-size:contain;print-color-adjust:exact}:where(.jsy .jsy-notice:has(>:is(.jsy-notice__icon,.jsy-icon,.jsy-spinner)))::before{content:none}:where(.jsy .jsy-notice__icon){--jsy-icon-size: var(--_jsy-notice-size);color:var(--_jsy-notice-ink);flex:none}:where(.jsy .jsy-notice>:is(.jsy-notice__icon,.jsy-icon,.jsy-spinner):first-child),:where(.jsy .jsy-notice)::before{align-self:baseline;position:relative;inset-block-start:0.25em;margin-block-start:-0.25em}:where(.jsy .jsy-notice__content){align-self:baseline;min-inline-size:0;flex:1;overflow-wrap:anywhere}:where(.jsy .jsy-notice__title){display:block;font-weight:600}:where(.jsy .jsy-notice__message){margin-block:0}:where(.jsy .jsy-notice__actions){display:flex;align-items:center;flex-wrap:wrap;gap:var(--jsy-gap-inline);margin-block-start:var(--jsy-gap-inline)}:where(.jsy .jsy-notice__content>:is(ul,ol)){margin-block:0.25rem 0}:where(.jsy .jsy-notice__content>:is(ul,ol)>li+li){margin-block-start:0.125rem}:where(.jsy .jsy-notice__close){flex:none;margin-block:calc((1.5em - max(var(--jsy-control-target),1.875em)) / 2);margin-inline-end:-0.5rem}:where(.jsy .jsy-notice--row){container:jsy-notice / inline-size}@container jsy-notice (inline-size >= 34rem){:where(.jsy .jsy-notice--row>.jsy-notice__content){display:grid;grid-template-columns:minmax(0,1fr) auto;column-gap:var(--jsy-gap);align-items:center}:where(.jsy .jsy-notice--row>.jsy-notice__content>*){grid-column:1}:where(.jsy .jsy-notice--row>.jsy-notice__content>.jsy-notice__actions){grid-column:2;grid-row:1 / span 2;margin:0}}@media(forced-colors:active){:where(.jsy .jsy-notice){border:2px solid CanvasText}:where(.jsy .jsy-notice)::before{forced-color-adjust:none;background-color:CanvasText}}}
+@layer jsy.tokens,jsy.base,jsy.layout,jsy.components,jsy.patterns,jsy.joins,jsy.utilities;@layer jsy.components{:where(.jsy details.jsy-disclosure,.jsy .jsy-accordion){min-inline-size:0;border-block:1px solid var(--jsy-color-border)}:where(.jsy .jsy-disclosure:has(+.jsy-disclosure:not([hidden]))){border-block-end:0}:where(.jsy .jsy-table-scroll:not([hidden])+.jsy-disclosure){border-block-start:0}:where(.jsy .jsy-disclosure>summary){display:flex;align-items:center;gap:var(--jsy-gap-inline);list-style:none;min-block-size:var(--jsy-control-target);padding-block:var(--jsy-row-padding);font-weight:600}:where(.jsy .jsy-disclosure>summary)::-webkit-details-marker{display:none}:where(.jsy .jsy-disclosure>summary)::after{content:"";margin-inline:auto 0.25em;inline-size:0.55em;block-size:0.55em;flex:none;border-right:0.125em solid currentColor;border-bottom:0.125em solid currentColor;transform:translateY(-0.15em) rotate(45deg);transition:transform var(--jsy-motion-duration) var(--jsy-motion-easing)}:where(.jsy .jsy-disclosure[open]>summary)::after{transform:translateY(0.15em) rotate(225deg)}@media(hover:hover){:where(.jsy .jsy-disclosure>summary:hover){text-decoration:underline;text-underline-offset:0.2em}}:where(.jsy .jsy-disclosure>summary:active){color:var(--jsy-color-action-pressed);text-decoration:underline;text-underline-offset:0.2em}:where(.jsy .jsy-disclosure__body){min-inline-size:0;padding-block-end:var(--jsy-gap)}:where(.jsy details.jsy-disclosure--quiet){border:0}:where(.jsy .jsy-disclosure--quiet>summary){padding-block:0}:where(.jsy .jsy-disclosure--quiet>summary)::after{margin-inline:0.125em}:where(.jsy .jsy-accordion:not(:has(>:not([hidden])))){border:0}:where(.jsy .jsy-accordion--contained){border:1px solid var(--jsy-color-border);border-radius:var(--jsy-radius-panel);padding-inline:var(--jsy-gap)}:where(.jsy .jsy-accordion>.jsy-disclosure){border-block:0}:where(.jsy .jsy-accordion>.jsy-disclosure+.jsy-disclosure){border-block-start:1px solid var(--jsy-color-border)}@media(forced-colors:active){:where(.jsy .jsy-disclosure>summary){color:ButtonText}}}
+@layer jsy.tokens,jsy.base,jsy.layout,jsy.components,jsy.patterns,jsy.joins,jsy.utilities;@layer jsy.components{:where(.jsy .jsy-skip:focus){position:absolute;inset-block-start:var(--jsy-gap-inline);inset-inline-start:var(--jsy-gap-inline);z-index:var(--jsy-layer-sticky);max-inline-size:calc(100% - 2 * var(--jsy-gap-inline))}:where(.jsy .jsy-navigation){display:flex;flex-wrap:wrap;gap:0.25rem}:where(.jsy .jsy-navigation__item){display:flex;position:relative;flex:1 1 11em;min-inline-size:0;align-items:center;gap:var(--jsy-gap-inline);min-block-size:var(--jsy-control-target);padding:0.4em var(--jsy-gap-inline);color:var(--jsy-color-text);border:1px solid transparent;border-radius:var(--jsy-radius-default);text-decoration:none;font-weight:600}:where(.jsy .jsy-navigation__item:any-link:hover){background-color:var(--jsy-color-hover);box-shadow:inset 0 0 0 var(--jsy-line-state) var(--jsy-color-action);color:var(--jsy-color-text)}:where(.jsy .jsy-navigation__item[aria-current]:not([aria-current=false])){background-color:var(--jsy-color-action-soft);box-shadow:inset 0 0 0 var(--jsy-line-state) var(--jsy-color-action)}:where(.jsy .jsy-navigation__item[aria-current]:not([aria-current=false]))::before{content:"";position:absolute;inset-block:0;inset-inline-start:0;inline-size:var(--jsy-line-selected);border-radius:calc(var(--jsy-line-selected) / 2);background-color:var(--jsy-color-action)}:where(.jsy .jsy-navigation__item[aria-current]:not([aria-current=false])>.jsy-icon){color:var(--jsy-color-action)}:where(.jsy .jsy-navigation--rail>.jsy-navigation__item){flex-basis:5em;flex-direction:column;justify-content:flex-start;gap:0.25em;text-align:center;padding:0.625em 0.25em;font-size:var(--jsy-type-small);line-height:var(--jsy-line-height-small)}:where(.jsy :is(.jsy-navigation--top,.jsy-navigation--bottom)){flex-wrap:nowrap;gap:0;overflow-x:auto;scroll-snap-type:inline mandatory;scrollbar-width:thin;border-block-end:1px solid var(--jsy-color-border)}:where(.jsy :is(.jsy-navigation--top,.jsy-navigation--bottom)>[aria-current]:not([aria-current=false])){animation:jsy-navigation-start 0.1s}@keyframes jsy-navigation-start{from,to{scroll-snap-align:center}}@property --_jsy-edge-start{syntax: "<length>"; inherits: false; initial-value: 0px;}@property --_jsy-edge-end{syntax: "<length>"; inherits: false; initial-value: 0px;}@supports (animation-timeline: scroll()){:where(.jsy :is(.jsy-navigation--top,.jsy-navigation--bottom)){--_jsy-edge-to: right;mask:linear-gradient(to var(--_jsy-edge-to),transparent,black var(--_jsy-edge-start),black calc(100% - var(--_jsy-edge-end)),transparent);animation:jsy-edge-start linear both,jsy-edge-end linear both;animation-timeline:scroll(self inline);animation-range:0 3rem,calc(100% - 3rem) 100%}:where(.jsy :is(.jsy-navigation--top,.jsy-navigation--bottom):dir(rtl)){--_jsy-edge-to: left}}@keyframes jsy-edge-start{to{--_jsy-edge-start: 2.5rem}}@keyframes jsy-edge-end{from{--_jsy-edge-end: 2.5rem}}:where(.jsy :is(.jsy-navigation--top,.jsy-navigation--bottom)>.jsy-navigation__item){flex:none;gap:0.5rem;min-block-size:calc(var(--jsy-control-target) + 0.5rem);padding:0.375em 0.75rem;border:0;border-end-start-radius:0;border-end-end-radius:0;color:var(--jsy-color-text-muted)}:where(.jsy :is(.jsy-navigation--top,.jsy-navigation--bottom)>.jsy-navigation__item:focus-visible){outline-offset:calc(-1 * var(--jsy-focus-width))}:where(.jsy :is(.jsy-navigation--top,.jsy-navigation--bottom)>.jsy-navigation__item[aria-current]:not([aria-current=false])){background-color:transparent;box-shadow:none;color:var(--jsy-color-text)}:where(.jsy :is(.jsy-navigation--top,.jsy-navigation--bottom)>.jsy-navigation__item[aria-current]:not([aria-current=false]))::before{inset:auto 0.75rem 0;inline-size:auto;block-size:var(--jsy-line-selected)}:where(.jsy,.jsy *):where(:has(>.jsy-navigation--bottom,>:not([class])>.jsy-navigation--bottom:only-child)){container:jsy-shell / inline-size;display:flex;flex-direction:column;min-inline-size:0}:where(.jsy,.jsy *):where(:has(>.jsy-navigation--bottom,>:not([class])>.jsy-navigation--bottom:only-child)):where(:not(.jsy-shell)){min-block-size:100dvh}:where(.jsy :not([class]):has(>:is(.jsy-navigation--top,.jsy-navigation--bottom):only-child)){container:none;display:contents}:where(.jsy .jsy-navigation--bottom){flex:none}@container jsy-shell (inline-size < 44em){:where(.jsy .jsy-navigation--bottom){position:sticky;z-index:var(--jsy-layer-bar);inset-block-end:0;order:1;flex-wrap:wrap;margin-block-start:auto;padding-inline:env(safe-area-inset-left) env(safe-area-inset-right);padding-block-end:env(safe-area-inset-bottom);overflow:visible;scroll-snap-type:none;border-block:1px solid var(--jsy-color-border);border-block-end:0;background-color:var(--jsy-color-canvas);mask:none;animation:none}:where(.jsy .jsy-navigation--bottom>.jsy-navigation__item){flex:1 1 0;flex-direction:column;justify-content:flex-start;gap:0.125rem;min-inline-size:min-content;max-inline-size:100%;min-block-size:calc(var(--jsy-control-target) + 0.75rem);padding:0.375rem 0.25rem;border-radius:0;font-size:var(--jsy-type-small);line-height:var(--jsy-line-height-small);text-align:center;overflow-wrap:break-word}:where(.jsy .jsy-navigation--bottom>.jsy-navigation__item[aria-current]:not([aria-current=false]))::before{inset:0 0.75rem auto}:where(.jsy .jsy-navigation--bottom>.jsy-navigation__item>.jsy-count){position:absolute;inset-block-start:0.125rem;inset-inline-end:max(0px,50% - 0.375rem - 1.5rem * var(--jsy-scale))}:where(.jsy :is(.jsy-navigation--bottom,:not([class]):has(>.jsy-navigation--bottom:only-child))~* :is(a,button,input,select,textarea,summary,[tabindex])){scroll-margin-block-end:calc(6em + env(safe-area-inset-bottom))}}:where(.jsy .jsy-breadcrumbs>ol){display:flex;flex-wrap:wrap;align-items:center;gap:0 var(--jsy-gap-inline);list-style:none;margin:0;padding:0}:where(.jsy .jsy-breadcrumbs>ol>li){display:flex;gap:var(--jsy-gap-inline);align-items:center;margin:0;min-inline-size:0;min-block-size:var(--jsy-control-target)}:where(.jsy .jsy-breadcrumbs>ol>li>a){display:inline-flex;align-items:center;min-inline-size:0;min-block-size:var(--jsy-control-target)}:where(.jsy .jsy-breadcrumbs>ol>li+li)::before{content:"";inline-size:0.45em;block-size:0.45em;flex:none;border-block-start:0.12em solid var(--jsy-color-text-muted);border-inline-end:0.12em solid var(--jsy-color-text-muted);transform:rotate(45deg)}:where(.jsy .jsy-breadcrumbs>ol>li:dir(rtl))::before{transform:rotate(-45deg)}:where(.jsy .jsy-breadcrumbs [aria-current]:not([aria-current=false])){font-weight:600}:where(.jsy .jsy-breadcrumbs:has(>ol>li:nth-child(3)):has(>ol>li:nth-last-child(2)>a)){container:jsy-breadcrumbs / inline-size;flex:1 1 14em;min-inline-size:0}@container jsy-breadcrumbs (inline-size < 26em){:where(.jsy .jsy-breadcrumbs>ol>li)::before{margin-inline-start:0.125em;transform:rotate(-135deg)}:where(.jsy .jsy-breadcrumbs>ol>li:dir(rtl))::before{transform:rotate(135deg)}}@media print{:where(.jsy .jsy-navigation--top){mask:none}}@media(forced-colors:active){:where(.jsy .jsy-navigation__item[aria-current]:not([aria-current=false])){text-decoration:underline double}:where(.jsy .jsy-navigation__item[aria-current]:not([aria-current=false]))::before{background-color:Highlight}}}@layer jsy.joins{@container jsy-breadcrumbs (inline-size < 26em){:where(.jsy .jsy-breadcrumbs>ol>li:not(:nth-last-child(2))){display:none}}@media print{:where(.jsy .jsy-navigation--bottom){display:none}}}
+@layer jsy.tokens,jsy.base,jsy.layout,jsy.components,jsy.patterns,jsy.joins,jsy.utilities;@layer jsy.components{:where(.jsy .jsy-steps){display:flex;flex-wrap:wrap;margin:0;padding:0;list-style-type:"";gap:var(--jsy-gap-inline);font-weight:600}:where(.jsy .jsy-steps>li){display:flex;flex:1 1 6em;align-items:center;gap:0.5em;padding-block:var(--jsy-row-padding);margin:0;min-inline-size:0;border-block-end:var(--jsy-line-selected) solid var(--jsy-color-border);color:var(--jsy-color-text-muted)}:where(.jsy .jsy-steps__number){display:inline-grid;place-items:center;flex:none;min-inline-size:1.75em;block-size:1.75em;border-radius:1em;border:1px solid currentColor;font-variant-numeric:tabular-nums}:where(.jsy .jsy-steps:not(.jsy-steps--list)>li:has(~[aria-current=step])){color:var(--jsy-color-text);border-color:var(--jsy-color-action)}:where(.jsy .jsy-steps>li[aria-current=step]){color:var(--jsy-color-text);border-color:var(--jsy-color-action)}:where(.jsy .jsy-steps>li[aria-current=step]>.jsy-steps__number){background:var(--jsy-color-action);color:var(--jsy-color-on-action);border-color:transparent;print-color-adjust:exact}:where(.jsy .jsy-steps--compact>li){flex:0 1 auto;padding-block:0.125em;border-block-end-width:2px;gap:0.25em}:where(.jsy .jsy-steps--compact .jsy-steps__number){min-inline-size:1.5em;block-size:1.5em}:where(.jsy .jsy-steps--list){display:grid;grid-template-columns:minmax(0,1fr);gap:0.75rem;font-weight:400}:where(.jsy .jsy-steps--list>li){--jsy-icon-size: calc(1.25rem * var(--jsy-scale));display:grid;grid-template-columns:calc(1.5rem * var(--jsy-scale)) minmax(0,1fr);align-items:baseline;gap:0 0.5rem;padding:0;border:0;color:var(--jsy-color-text);--_jsy-sign: var(--jsy-color-text-muted)}:where(.jsy .jsy-steps--list>li>*){grid-column:2;min-inline-size:0}:where(.jsy .jsy-steps--list>li>:is(.jsy-icon,.jsy-spinner,.jsy-steps__number):first-child){grid-column:1;justify-self:center;color:var(--_jsy-sign)}:where(.jsy .jsy-steps--list>li>.jsy-steps__number){min-inline-size:calc(1.5rem * var(--jsy-scale));block-size:calc(1.5rem * var(--jsy-scale));margin:0;font-size:var(--jsy-type-small);font-weight:600}:where(.jsy .jsy-steps--list>[class*=jsy-step--])::before{content:"";grid-column:1;justify-self:center;inline-size:var(--jsy-icon-size);block-size:var(--jsy-icon-size);background-color:var(--_jsy-sign);mask-image:var(--_jsy-sign-picture);mask-position:center;mask-repeat:no-repeat;mask-size:contain;print-color-adjust:exact}:where(.jsy .jsy-steps--list>li>:is(.jsy-icon,.jsy-spinner):first-child),:where(.jsy .jsy-steps--list>[class*=jsy-step--])::before{position:relative;inset-block-start:0.25em;margin-block-start:-0.25em}:where(.jsy .jsy-steps--list>li:has(>:is(.jsy-icon,.jsy-spinner,.jsy-steps__number):first-child))::before{content:none}:where(.jsy .jsy-steps--list>li>.jsy-progress){margin-block:0.375rem}:where(.jsy .jsy-steps--list small){display:block;color:var(--jsy-color-text-muted);font-weight:400}:where(.jsy .jsy-steps--list>:is([aria-current=step],.jsy-step--running,.jsy-step--warning,.jsy-step--negative)){font-weight:600}:where(.jsy .jsy-steps--list>.jsy-step--positive){--_jsy-sign: var(--jsy-color-positive);--_jsy-sign-picture: var(--jsy-sign-positive)}:where(.jsy .jsy-steps--list>.jsy-step--warning){--_jsy-sign: var(--jsy-color-warning);--_jsy-sign-picture: var(--jsy-sign-warning)}:where(.jsy .jsy-steps--list>.jsy-step--negative){--_jsy-sign: var(--jsy-color-negative);--_jsy-sign-picture: var(--jsy-sign-negative)}:where(.jsy .jsy-steps--list>.jsy-step--waiting){--_jsy-sign-picture: var(--jsy-sign-waiting);color:var(--jsy-color-text-muted)}:where(.jsy .jsy-steps--list>.jsy-step--none){--_jsy-sign-picture: var(--jsy-sign-none);color:var(--jsy-color-text-muted)}:where(.jsy .jsy-steps--list>.jsy-step--running){--_jsy-sign: var(--jsy-color-action)}:where(.jsy .jsy-steps--list>.jsy-step--running)::before{border:calc(var(--jsy-icon-size) * 0.14) solid var(--jsy-color-ring);border-block-start-color:var(--_jsy-sign);border-radius:50%;background:none;mask:none;animation:jsy-step-turn 0.9s linear infinite}@keyframes jsy-step-turn{to{transform:rotate(1turn)}}@media(forced-colors:active){:where(.jsy .jsy-steps>li[aria-current=step]>.jsy-steps__number){background:Canvas;color:CanvasText;border-color:Highlight}:where(.jsy .jsy-steps--list>[class*=jsy-step--])::before{forced-color-adjust:none;background-color:CanvasText}:where(.jsy .jsy-steps--list>.jsy-step--running)::before{border-color:GrayText;border-block-start-color:CanvasText;background:none;animation:none}}}
+@layer jsy.tokens,jsy.base,jsy.layout,jsy.components,jsy.patterns,jsy.joins,jsy.utilities;@layer jsy.components{:where(.jsy .jsy-code){min-inline-size:0;margin:0;background:var(--jsy-color-surface-soft);border:1px solid var(--jsy-color-border);border-radius:var(--jsy-radius-panel);line-height:var(--jsy-line-height-body)}:where(.jsy .jsy-code__header,.jsy .jsy-code__tools){display:flex;align-items:center;flex-wrap:wrap;gap:var(--jsy-gap-inline)}:where(.jsy .jsy-code__header){justify-content:space-between;padding:var(--jsy-gap-inline);border-block-end:1px solid var(--jsy-color-border)}:where(.jsy .jsy-code__tools){min-inline-size:0;font-size:var(--jsy-type-small);line-height:var(--jsy-line-height-small)}:where(.jsy .jsy-code__tools>*){max-inline-size:100%}:where(.jsy .jsy-code__filename){display:block;padding:var(--jsy-gap) var(--jsy-gap) 0}:where(.jsy .jsy-code__source){margin:0;min-inline-size:0;padding:var(--jsy-gap);overflow:auto;font-size:var(--jsy-type-small);white-space:pre-wrap;overflow-wrap:anywhere;tab-size:2}:where(.jsy :is(.jsy-code__source,.jsy-copy__value)){direction:ltr;unicode-bidi:isolate}:where(.jsy .jsy-code__source--scroll){white-space:pre;overflow-wrap:normal;overscroll-behavior-inline:contain}:where(.jsy .jsy-copy){display:flex;align-items:center;gap:0.5rem;min-inline-size:0;padding:0.1875rem;padding-inline-start:0.875rem;border:1px solid var(--jsy-color-border);border-radius:var(--jsy-radius-default);background-color:var(--jsy-color-surface-soft)}:where(.jsy .jsy-copy__value){flex:1 1 0;min-inline-size:0;white-space:pre-wrap;overflow-wrap:anywhere}:where(.jsy .jsy-button.jsy-button--copied){--_jsy-ink: var(--jsy-color-positive);aspect-ratio:auto;font-size:var(--jsy-type-small)}@media print{:where(.jsy .jsy-copy>.jsy-button){display:none}:where(.jsy .jsy-code__tools){display:none}:where(.jsy .jsy-code__source--scroll){white-space:pre-wrap;overflow-wrap:anywhere}}:where(.jsy .jsy-code__source--numbered){counter-reset:source-line;padding:0.85em 0;line-height:1.65;font-variant-ligatures:none}:where(.jsy .jsy-code__source--numbered>code){white-space:normal}:where(.jsy .jsy-code__line){white-space:pre-wrap;display:block;--_jsy-number: 3em;padding-inline:calc(var(--_jsy-number) + 1.25em) 1em;position:relative;min-block-size:1lh;counter-increment:source-line}:where(.jsy .jsy-code__line)::before{content:counter(source-line);position:absolute;inset-inline-start:0;inline-size:var(--_jsy-number);text-align:end;color:var(--jsy-color-text-muted);user-select:none}:where(.jsy .jsy-code__line--added){--_jsy-line-tone: var(--jsy-color-positive);--_jsy-line-fill: var(--jsy-color-positive-soft);--_jsy-line-sign: "+"}:where(.jsy .jsy-code__line--removed){--_jsy-line-tone: var(--jsy-color-negative);--_jsy-line-fill: var(--jsy-color-negative-soft);--_jsy-line-sign: "\2212"}:where(.jsy .jsy-code__line--marked){--_jsy-line-tone: var(--jsy-color-action);--_jsy-line-fill: var(--jsy-color-action-soft);--_jsy-line-sign: "\203a"}:where(.jsy .jsy-code__line[class*=jsy-code__line--]){border:0;border-radius:0;background-color:var(--_jsy-line-fill);box-shadow:inset var(--jsy-line-selected) 0 var(--_jsy-line-tone);color:inherit;text-decoration:none;print-color-adjust:exact}:where(.jsy .jsy-code__line[class*=jsy-code__line--])::after{content:var(--_jsy-line-sign);position:absolute;inset-block-start:0;inset-inline-start:calc(var(--_jsy-number) + 0.3em);color:var(--_jsy-line-tone);font-weight:600;user-select:none}:where(.jsy .jsy-code__line--removed){counter-increment:none}:where(.jsy .jsy-code__line--removed)::before{content:none}:where(.jsy .jsy-code__keyword){color:var(--jsy-color-action);font-weight:600}:where(.jsy .jsy-code__literal){color:var(--jsy-color-positive)}:where(.jsy .jsy-code__comment){color:var(--jsy-color-text-muted)}}
+@layer jsy.tokens,jsy.base,jsy.layout,jsy.components,jsy.patterns,jsy.joins,jsy.utilities;@layer jsy.patterns{:where(.jsy .jsy-project){container:jsy-project / inline-size;min-inline-size:0;overflow-wrap:anywhere}:where(.jsy .jsy-project__header,.jsy .jsy-project__tabs){display:flex;flex-wrap:wrap;align-items:center;gap:0.25em var(--jsy-gap-inline)}:where(.jsy .jsy-project__header){justify-content:space-between;padding-block-end:var(--jsy-gap-inline)}:where(.jsy .jsy-project__tabs){border-block-end:1px solid var(--jsy-color-border)}:where(.jsy .jsy-project__tabs>a,.jsy .jsy-project__tree :is(a,summary)){display:flex;min-inline-size:0;align-items:center;gap:0.5em;min-block-size:var(--jsy-control-target);padding:var(--jsy-row-padding) var(--jsy-gap-inline);text-decoration:none;color:var(--jsy-color-text);line-height:1.4;border-radius:var(--jsy-radius-default)}:where(.jsy .jsy-project__tabs>a){position:relative;color:var(--jsy-color-text-muted);font-weight:600}:where(.jsy .jsy-project__tabs>a[aria-current=page]){color:var(--jsy-color-text)}:where(.jsy .jsy-project__tabs>a[aria-current=page])::after{content:"";position:absolute;inset-inline:var(--jsy-gap-inline);inset-block-end:0;block-size:var(--jsy-line-selected);background:var(--jsy-color-action);border-radius:calc(var(--jsy-line-selected) / 2)}:where(.jsy .jsy-project__layout){display:grid;grid-template-columns:minmax(0,1fr);gap:var(--jsy-gap);padding-block-start:var(--jsy-gap)}:where(.jsy .jsy-project__layout>*){min-inline-size:0}:where(.jsy .jsy-project__tree){font-size:var(--jsy-type-small);line-height:var(--jsy-line-height-small)}:where(.jsy .jsy-project__tree summary){list-style:none;font-weight:600}:where(.jsy .jsy-project__tree summary)::-webkit-details-marker{display:none}:where(.jsy .jsy-project__tree summary)::before{content:"";flex:none;inline-size:0.43em;block-size:0.43em;margin-inline-end:0.25em;border-inline-end:0.12em solid currentColor;border-block-end:0.12em solid currentColor;transform:rotate(-45deg)}:where(.jsy .jsy-project__tree summary:dir(rtl))::before{transform:rotate(45deg)}:where(.jsy .jsy-project__tree details[open]>summary)::before{transform:rotate(45deg)}:where(.jsy .jsy-project__tree details[open]>summary:dir(rtl))::before{transform:rotate(-45deg)}:where(.jsy .jsy-project__tree details>div){margin-inline-start:calc(var(--jsy-gap-inline) + 0.25em);padding-inline-start:var(--jsy-gap-inline);border-inline-start:1px solid var(--jsy-color-border)}:where(.jsy .jsy-project__tabs>a:hover,.jsy .jsy-project__tree :is(a,summary):hover){background-color:var(--jsy-color-hover);box-shadow:inset 0 0 0 var(--jsy-line-state) var(--jsy-color-action);color:var(--jsy-color-text)}:where(.jsy .jsy-project__tree a:is([aria-current=page],[aria-current=step])){position:relative;background-color:var(--jsy-color-action-soft);box-shadow:inset 0 0 0 var(--jsy-line-state) var(--jsy-color-action)}:where(.jsy .jsy-project__tree a:is([aria-current=page],[aria-current=step]))::before{content:"";position:absolute;inset-block:0;inset-inline-start:0;inline-size:var(--jsy-line-selected);border-radius:calc(var(--jsy-line-selected) / 2);background-color:var(--jsy-color-action)}:where(.jsy .jsy-project__diff :is(del,ins)){display:block;padding-inline:var(--jsy-gap-inline)}:where(.jsy .jsy-project__diff del){background:var(--jsy-color-negative-soft);color:var(--jsy-color-negative)}:where(.jsy .jsy-project__diff ins){background:var(--jsy-color-positive-soft);color:var(--jsy-color-positive);text-decoration:none}@container jsy-table (inline-size < 32em){:where(.jsy .jsy-project__files>thead){position:absolute;clip-path:inset(50%);inline-size:1px;block-size:1px;overflow:hidden}:where(.jsy .jsy-project__files>tbody>tr){display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,8em),1fr));gap:0.25em var(--jsy-gap-inline);align-items:center;padding:var(--jsy-row-padding) var(--jsy-gap-inline)}:where(.jsy .jsy-project__files>tbody>tr:not([hidden])~tr){border-block-start:1px solid var(--jsy-color-border)}:where(.jsy .jsy-project__files>tbody>tr>:is(th,td)){min-inline-size:0;border-block-end:0;padding:0}:where(.jsy .jsy-project__files>tbody>tr>td:first-of-type){grid-column:1 / -1;order:1;font-size:var(--jsy-type-small);line-height:var(--jsy-line-height-small);color:var(--jsy-color-text-muted)}}@container jsy-project (inline-size < 48em){:where(.jsy .jsy-project__toggle[aria-expanded=false]:not([hidden])+*){display:none}}@container jsy-project (inline-size >= 48em){:where(.jsy .jsy-project__layout){grid-template-columns:var(--jsy-project-rail, 15em) minmax(0,1fr)}:where(.jsy .jsy-project__rail){border-inline-end:1px solid var(--jsy-color-border);padding-inline-end:var(--jsy-gap)}:where(.jsy .jsy-project__toggle){display:none}}}
+@layer jsy.tokens,jsy.base,jsy.layout,jsy.components,jsy.patterns,jsy.joins,jsy.utilities;@layer jsy.patterns{:where(.jsy .jsy-developer){--jsy-project-rail: 16em;--_jsy-doc-space: calc(var(--jsy-gap) * 0.75);color:var(--jsy-color-text);background-color:var(--jsy-color-canvas);min-inline-size:0}:where(.jsy .jsy-developer.jsy-project){border:1px solid var(--jsy-color-border);border-radius:var(--jsy-radius-panel)}:where(.jsy .jsy-developer--page){display:flex;flex-direction:column;min-block-size:100dvh;border:0;border-radius:0}:where(.jsy .jsy-developer--page>.jsy-project__layout){flex-grow:1}:where(.jsy .jsy-developer .jsy-project__header,.jsy .jsy-developer .jsy-project__tabs){background:var(--jsy-color-surface-soft);padding-inline:var(--_jsy-doc-space)}:where(.jsy .jsy-developer .jsy-project__header){padding-block:var(--jsy-gap-inline);border-start-start-radius:var(--jsy-radius-panel);border-start-end-radius:var(--jsy-radius-panel)}:where(.jsy .jsy-developer--page>.jsy-project__header){border-radius:0}:where(.jsy .jsy-developer .jsy-project__header>.jsy-cluster){gap:0.55em}:where(.jsy .jsy-developer .jsy-project__header>.jsy-cluster>.jsy-icon){font-size:1.4em}:where(.jsy .jsy-developer .jsy-project__tabs){gap:0.25em}:where(.jsy .jsy-developer .jsy-project__tabs>a){padding-block:0.35em;font-weight:600}:where(.jsy .jsy-developer .jsy-project__tabs>a[aria-current]){font-weight:600}:where(.jsy .jsy-developer .jsy-project__tabs>a:hover){background:var(--jsy-color-surface)}:where(.jsy .jsy-developer .jsy-project__layout){padding:0;gap:0}:where(.jsy .jsy-developer .jsy-project__rail){padding:var(--_jsy-doc-space);gap:var(--jsy-gap-inline)}:where(.jsy .jsy-developer .jsy-project__tree){font-size:var(--jsy-type-small);line-height:var(--jsy-line-height-small)}:where(.jsy .jsy-developer .jsy-project__tree :is(a,summary)){padding-block:0.35em}:where(.jsy .jsy-developer .jsy-project__tree details>div){margin-inline-start:var(--jsy-gap-inline);padding-inline-start:0.45em}:where(.jsy .jsy-developer .jsy-project__layout>:last-child,.jsy .jsy-developer__panel){padding:var(--jsy-inset)}:where(.jsy .jsy-developer .jsy-stack){gap:var(--_jsy-doc-space)}:where(.jsy .jsy-developer__title){font-size:var(--jsy-type-title);line-height:var(--jsy-line-height-title);padding-block-end:0.35em;border-block-end:1px solid var(--jsy-color-border)}:where(.jsy .jsy-developer__subtitle){margin-block-start:0.4em;font-size:var(--jsy-type-lead);line-height:var(--jsy-line-height-lead)}:where(.jsy .jsy-developer :is(.jsy-code__tools,.jsy-project__header) .jsy-button){font-size:var(--jsy-type-small);padding:0.35em 0.75em;gap:0.4em}:where(.jsy .jsy-developer .jsy-table-scroll){--jsy-row-padding: calc(var(--jsy-gap-inline) * 0.85);--jsy-gap: var(--_jsy-doc-space)}:where(.jsy .jsy-developer .jsy-code__tools){font-size:1em;gap:0.4em}:where(.jsy .jsy-developer .jsy-code__tools output:empty){display:none}:where(.jsy .jsy-developer .jsy-code__source){padding:var(--_jsy-doc-space)}:where(.jsy .jsy-developer .jsy-code__header){background:var(--jsy-color-canvas);border-start-start-radius:var(--jsy-radius-panel);border-start-end-radius:var(--jsy-radius-panel);padding-block:0.5em}:where(.jsy .jsy-developer__tasks){display:grid;grid-template-columns:minmax(0,1fr);border-radius:var(--jsy-radius-panel);border:1px solid var(--jsy-color-border)}:where(.jsy .jsy-developer__tasks>a){display:flex;align-items:center;gap:var(--jsy-gap-inline);color:var(--jsy-color-text);min-block-size:var(--jsy-control-target);padding:var(--_jsy-doc-space);text-decoration:none}:where(.jsy .jsy-developer__tasks>a+a){border-block-start:1px solid var(--jsy-color-border)}:where(.jsy .jsy-developer__tasks>a:first-child){border-start-start-radius:inherit;border-start-end-radius:inherit}:where(.jsy .jsy-developer__tasks>a:last-child){border-end-start-radius:inherit;border-end-end-radius:inherit}:where(.jsy .jsy-developer__tasks>a>span){flex:1;min-inline-size:0}:where(.jsy .jsy-developer__tasks small){display:block;margin-block-start:0.15em;color:var(--jsy-color-text-muted)}:where(.jsy .jsy-developer__tasks>a>.jsy-icon:first-child){color:var(--jsy-color-action);background:var(--jsy-color-action-soft);border-radius:var(--jsy-radius-panel);padding:0.55em;inline-size:2.45em;block-size:2.45em}:where(.jsy .jsy-developer__tasks>a:is(:hover,:focus-visible)){background:var(--jsy-color-surface-soft)}:where(.jsy .jsy-developer__tasks>a:is(:hover,:focus-visible) strong){color:var(--jsy-color-action);text-decoration:underline}:where(.jsy .jsy-developer__progress){inline-size:100%;block-size:0.5em;accent-color:var(--jsy-color-action)}@container jsy-project (inline-size < 34em){:where(.jsy .jsy-developer .jsy-project__tabs:has(>a:nth-child(4))>a>.jsy-icon){display:none}:where(.jsy .jsy-developer .jsy-project__header){padding:0.4em 0.65em;column-gap:0.35em}:where(.jsy .jsy-developer .jsy-project__header>.jsy-cluster){gap:0.4em}}@container jsy-project (inline-size < 48em){:where(.jsy .jsy-developer .jsy-project__rail){border-block-end:1px solid var(--jsy-color-border);padding:var(--jsy-gap-inline)}:where(.jsy .jsy-developer .jsy-project__layout>:last-child,.jsy .jsy-developer__panel){padding:var(--_jsy-doc-space)}:where(.jsy .jsy-developer .jsy-project__tabs){padding-inline:0.35em}:where(.jsy .jsy-developer .jsy-project__tabs>a){padding-inline:0.35em;gap:0.25em}:where(.jsy .jsy-developer .jsy-project__tabs>a[aria-current=page])::after{inset-inline:0.35em}}}
+</style>
+</head>
+<body class="jsy" data-jsy-theme="blue">
+<div class="jsy-wrap jsy-section jsy-section--tight">
+<noscript>Open <a href="MANUAL.md">the manual</a> or enable JavaScript to use this guide. It works offline.</noscript>
+<div id="wsGuide" class="jsy-project jsy-developer">
+ <header class="jsy-project__header">
+  <div class="jsy-cluster" id="wBrand"><strong>Linux on Windows</strong><span class="jsy-badge jsy-badge--outlined" id="wVersion">v1.0.0</span></div>
+  <div class="jsy-cluster">
+   <a href="MANUAL.md" rel="noopener noreferrer" target="_blank">Manual as text</a>
+   <a class="jsy-button" href="https://github.com/24vlh/wsl/releases/latest" target="_blank" rel="noopener noreferrer">Latest release</a>
+  </div>
+ </header>
+ <nav class="jsy-project__tabs" id="wTabs" aria-label="Parts of the guide"></nav>
+ <div class="jsy-project__layout">
+  <div class="jsy-project__rail jsy-stack">
+   <button type="button" class="jsy-project__toggle jsy-button" id="wBrowse" data-do="browse" aria-expanded="false" aria-controls="wNav"></button>
+   <div id="wNav" class="jsy-stack"></div>
+  </div>
+  <main class="jsy-stack">
+   <div id="wPanel" class="jsy-stack"></div>
+   <div id="wActions" class="jsy-stack"></div>
+  </main>
+ </div>
+</div>
+</div>
+<template id="wArticles">
+<article data-path="setup.ps1" data-title="Install Linux and save the tools" data-summary="Shows your choices, copies the tools to a folder on your PC and installs Linux. Start opens it.">
+<ol class="jsy-steps jsy-steps--list">
+<li><span class="jsy-steps__number">1</span><div class="jsy-stack"><h2 class="jsy-developer__subtitle">Choose on one screen</h2>
+<p>Without an option it shows what you chose the last time. Nothing changes until you press Enter.</p>
+<pre data-lang="powershell">&amp; 'D:\Downloads\wsl-v1.0.0\Start.cmd'</pre>
+</div></li>
+<li><span class="jsy-steps__number">2</span><div class="jsy-stack"><h2 class="jsy-developer__subtitle">Or do it without questions</h2>
+<p><code>-Install</code> installs at once. <code>-DryRun</code> only shows what would happen, with every file that would be copied. <code>-SaveOnly</code> saves the tools and the choices, so that you can install later.</p>
+<pre data-lang="powershell">&amp; 'D:\Downloads\wsl-v1.0.0\Start.cmd' -System centos -Workspace 'D:\WSL' -Access Core -DryRun</pre>
+</div></li>
+<li><span class="jsy-steps__number">3</span><div class="jsy-stack"><h2 class="jsy-developer__subtitle">Options</h2>
+<ul><li><code>-System</code> is <code>centos</code>, <code>ubuntu</code> or <code>debian</code>.</li><li><code>-Workspace</code> is the folder for everything. <code>-ToolsDirectory</code>, <code>-InstallDirectory</code> and <code>-ImageDirectory</code> replace single folders in it.</li><li><code>-Distribution</code> is the name in WSL, <code>-LinuxUser</code> your Linux login and <code>-Access</code> is <code>Core</code> or <code>Full</code>.</li><li><code>-KeepDefault</code> leaves your default distribution as it is.</li><li><code>-ConfigFile</code> reads the choices from a <code>setup.json</code>. Options on the command line win over it. A <code>setup.json</code> beside Start is used without this option, unless you name a system, a distribution or a folder.</li><li>After installing WSL itself it ends with code 3010. Restart Windows, then run the same command again.</li></ul>
+</div></li>
+</ol>
+</article>
+<article data-path="scripts/linux/&lt;system&gt;/wsl-setup.ps1" data-title="Install, update and check Linux" data-summary="Installs one system in WSL and keeps it in order. Each system has its own folder with this script.">
+<ol class="jsy-steps jsy-steps--list">
+<li><span class="jsy-steps__number">1</span><div class="jsy-stack"><h2 class="jsy-developer__subtitle">Install or continue</h2>
+<p><code>Install</code> does everything, also after a restart or an interruption. Run it again to continue. While Linux is being set up, Ctrl+C ends it after the current step, so that nothing is left half done.</p>
+<pre data-lang="powershell">pwsh -NoProfile -ExecutionPolicy Bypass -File 'D:\WSL\tools\scripts\linux\centos\wsl-setup.ps1' -Action Install</pre>
+</div></li>
+<li><span class="jsy-steps__number">2</span><div class="jsy-stack"><h2 class="jsy-developer__subtitle">Update and verify</h2>
+<pre data-lang="powershell">pwsh -NoProfile -ExecutionPolicy Bypass -File 'D:\WSL\tools\scripts\linux\centos\wsl-setup.ps1' -Action Update
+pwsh -NoProfile -ExecutionPolicy Bypass -File 'D:\WSL\tools\scripts\linux\centos\wsl-setup.ps1' -Action Verify</pre>
+</div></li>
+<li><span class="jsy-steps__number">3</span><div class="jsy-stack"><h2 class="jsy-developer__subtitle">Options</h2>
+<ul><li><code>Check</code> shows whether WSL is ready, and <code>Prepare</code> only installs or updates WSL itself. WSL 2.4.4 or newer is needed.</li><li><code>Download</code> only loads the installation file and checks it. If the publisher's server does not answer later, <code>Install</code> uses this file after checking it again.</li><li><code>Configure</code> repairs an installed system, and <code>Move</code> moves it to the folder in <code>-InstallDirectory</code>.</li><li>The choices come from <code>setup.json</code> in the same folder. Without that file, add <code>-Distribution</code>, <code>-LinuxUser</code>, <code>-Access</code>, <code>-InstallDirectory</code> and <code>-ImageDirectory</code>.</li><li><code>-SourceImage</code> uses a <code>.wsl</code> file you already have. Add the SHA-256 from its publisher with <code>-SourceSha256</code>.</li><li>A new system becomes your default distribution. <code>-KeepDefault</code> leaves the default as it is. A repair never changes it.</li><li>Your own programs can run the Linux part directly. <code>bash bootstrap-wsl.sh --help</code> explains its events and exit codes, and how to install only Linux itself without the developer tools.</li><li>To add single tools without the rest, run <code>bash bootstrap-wsl.sh --user=NAME --tools=git,node</code> as root in the folder of your system. You can name <code>git</code>, <code>node</code>, <code>python</code>, <code>podman</code> and <code>build</code>. Tools that are there already and your settings stay as they are. <code>--have</code> shows which of the five are there.</li><li>On a very busy computer, WSL can answer too late. The script then says so and asks again for up to five minutes.</li><li>Before Configure changes <code>/etc/wsl.conf</code>, it saves the old file beside it.</li><li><code>Configure</code> also sets up a supported system that you installed yourself. Add <code>-Distribution</code>, <code>-LinuxUser</code> and <code>-InstallDirectory</code> with its name, your login and its folder. If the folder is wrong, the message names the right one. Your files, your password and your package sources stay. Your login can then use <code>sudo</code> without the password.</li></ul>
+</div></li>
+</ol>
+</article>
+<article data-path="scripts/recovery/wsl-backup.ps1" data-title="Back up or restore Linux" data-summary="Saves a whole distribution in one file, restores it under a new name, prepares a reinstall or removes it.">
+<ol class="jsy-steps jsy-steps--list">
+<li><span class="jsy-steps__number">1</span><div class="jsy-stack"><h2 class="jsy-developer__subtitle">Back up</h2>
+<p>Save your work and close your Linux programs first. The command stops the distribution at once. Every backup gets its own folder with the date and time.</p>
+<p>The script computes the SHA-256 of what WSL gives out before the drive gets it. Then it reads the finished file from the drive and compares. If the drive has something else, you get an error, and the folder keeps the ending <code>.partial</code>.</p>
+<pre data-lang="powershell">pwsh -NoProfile -ExecutionPolicy Bypass -File 'D:\WSL\tools\scripts\recovery\wsl-backup.ps1' -Action Backup -Distribution CentOS10 -BackupDirectory 'E:\Backups'</pre>
+</div></li>
+<li><span class="jsy-steps__number">2</span><div class="jsy-stack"><h2 class="jsy-developer__subtitle">Check a backup</h2>
+<pre data-lang="powershell">pwsh -NoProfile -ExecutionPolicy Bypass -File 'D:\WSL\tools\scripts\recovery\wsl-backup.ps1' -Action Verify -Backup 'E:\Backups\CentOS10-20270101-120000'</pre>
+</div></li>
+<li><span class="jsy-steps__number">3</span><div class="jsy-stack"><h2 class="jsy-developer__subtitle">Restore as a copy</h2>
+<p>The name and folder have to be new. Nothing is replaced. The copy starts with the same login as the original. Add <code>-DryRun</code> to only check the backup and the space.</p>
+<pre data-lang="powershell">pwsh -NoProfile -ExecutionPolicy Bypass -File 'D:\WSL\tools\scripts\recovery\wsl-backup.ps1' -Action Restore -Backup 'E:\Backups\CentOS10-20270101-120000' -Distribution CentOS10-copy -InstallDirectory 'D:\WSL\CentOS10-copy'</pre>
+<p>If you use external disks in the copy, connect them again and turn Auto-mount on again.</p>
+</div></li>
+<li><span class="jsy-steps__number">4</span><div class="jsy-stack"><h2 class="jsy-developer__subtitle">Prepare a reinstall</h2>
+<p>First this loads the installation file of the new Linux and checks it. If that does not work, nothing is stopped or deleted. Then it lists what comes back later, stops Linux, makes a backup and checks it. It asks you to type the name and deletes the system. Press Enter alone to keep both, the system and the backup. Keep this Linux closed until you have answered. If you open it after the backup, it is not deleted, because newer work would be missing from the backup. Other Linux systems can keep running. Add <code>-DryRun</code> to only see the list.</p>
+<p>External disks are not touched. The connected ones are listed, so that you can connect them again later. If a disk file lies in the folder of the distribution, move it to another folder first. The script stops until you do.</p>
+<pre data-lang="powershell">pwsh -NoProfile -ExecutionPolicy Bypass -File 'D:\WSL\tools\scripts\recovery\wsl-backup.ps1' -Action Rebuild -Distribution CentOS10 -BackupDirectory 'E:\Backups' -SetupFolder 'D:\WSL\tools\scripts\linux\centos' -Include 'projects,.npmrc'</pre>
+<p><code>-SetupFolder</code> is the folder of the script that installs this Linux again. For a Linux from elsewhere, use <code>-Image</code> with its installation file. It needs a file beside it with the same name and the ending <code>.sha256</code>, which holds the SHA-256 from the publisher.</p>
+<p>The commands that come next also stand in <code>next steps.txt</code> in the backup folder, in case the window closes or the computer restarts. The last ones bring everything back as it was, without internet.</p>
+<p>These come back by themselves: <code>.ssh</code>, <code>.gitconfig</code>, <code>.config/git</code>, <code>.config/gh</code>, <code>.config/systemd/user</code>, <code>.codex</code>, <code>.claude</code>, <code>.claude.json</code> and Podman volumes. Name anything else in your home folder with <code>-Include</code>, separated by commas.</p>
+</div></li>
+<li><span class="jsy-steps__number">5</span><div class="jsy-stack"><h2 class="jsy-developer__subtitle">Bring your files back</h2>
+<p>Install Linux again with the same login first. A file that is different now stays, and the saved one goes to a folder named <code>recovered-</code> and the date in your home folder.</p>
+<pre data-lang="powershell">pwsh -NoProfile -ExecutionPolicy Bypass -File 'D:\WSL\tools\scripts\recovery\wsl-backup.ps1' -Action BringBack -Distribution CentOS10 -Backup 'E:\Backups\CentOS10-20270101-120000' -Include 'projects,.npmrc'</pre>
+</div></li>
+<li><span class="jsy-steps__number">6</span><div class="jsy-stack"><h2 class="jsy-developer__subtitle">Remove</h2>
+<p>This deletes the distribution with everything in it, for good. It makes no backup and asks you to type the name first. External disks stay. To remove a restored copy, use the name of the copy.</p>
+<pre data-lang="powershell">pwsh -NoProfile -ExecutionPolicy Bypass -File 'D:\WSL\tools\scripts\recovery\wsl-backup.ps1' -Action Remove -Distribution CentOS10</pre>
+</div></li>
+</ol>
+</article>
+<article data-path="scripts/recovery/wsl-disk-backup.ps1" data-title="Back up or restore an external disk" data-summary="Copies one VHDX file, compares the copy with the original and restores it to a new file.">
+<ol class="jsy-steps jsy-steps--list">
+<li><span class="jsy-steps__number">1</span><div class="jsy-stack"><h2 class="jsy-developer__subtitle">Back up</h2>
+<p><a href="MANUAL.md#scriptsdiskwsl-diskps1" target="_blank" rel="noopener noreferrer">Disconnect the disk</a> first. A disk in use cannot be copied.</p>
+<pre data-lang="powershell">pwsh -NoProfile -ExecutionPolicy Bypass -File 'D:\WSL\tools\scripts\recovery\wsl-disk-backup.ps1' -Action Backup -Path 'D:\WSL\disks\projects.vhdx' -BackupDirectory 'E:\Backups'</pre>
+</div></li>
+<li><span class="jsy-steps__number">2</span><div class="jsy-stack"><h2 class="jsy-developer__subtitle">Check a backup</h2>
+<pre data-lang="powershell">pwsh -NoProfile -ExecutionPolicy Bypass -File 'D:\WSL\tools\scripts\recovery\wsl-disk-backup.ps1' -Action Verify -Path 'E:\Backups\projects-20270101-120000'</pre>
+</div></li>
+<li><span class="jsy-steps__number">3</span><div class="jsy-stack"><h2 class="jsy-developer__subtitle">Restore</h2>
+<p>The destination is a new file. An existing one is never replaced. The original and the copy have the same identity, so never connect both at the same time.</p>
+<pre data-lang="powershell">pwsh -NoProfile -ExecutionPolicy Bypass -File 'D:\WSL\tools\scripts\recovery\wsl-disk-backup.ps1' -Action Restore -Path 'E:\Backups\projects-20270101-120000' -Destination 'D:\WSL\disks\projects-restored.vhdx'</pre>
+</div></li>
+</ol>
+</article>
+<article data-path="scripts/disk/wsl-disk.ps1" data-title="Use an external disk" data-summary="Creates, connects and disconnects a disk file on Windows that keeps your projects apart from the Linux system.">
+<ol class="jsy-steps jsy-steps--list">
+<li><span class="jsy-steps__number">1</span><div class="jsy-stack"><h2 class="jsy-developer__subtitle">Create a new disk</h2>
+<p>It makes a new file and never touches an existing one. The file starts small and grows up to the size you give. If other people have an account on this computer, put the file into your own user folder. In a folder such as <code>D:\WSL</code>, Windows usually lets every account change it.</p>
+<pre data-lang="powershell">pwsh -NoProfile -ExecutionPolicy Bypass -File 'D:\WSL\tools\scripts\disk\wsl-disk.ps1' create 'D:\WSL\disks\projects.vhdx' -Folder /projects -SizeGB 50 -Distribution CentOS10 -AutoMount on</pre>
+</div></li>
+<li><span class="jsy-steps__number">2</span><div class="jsy-stack"><h2 class="jsy-developer__subtitle">Connect a disk you have</h2>
+<p>The disk stays connected until you disconnect it or restart WSL or Windows. With <code>-AutoMount on</code> it also comes back after a restart.</p>
+<pre data-lang="powershell">pwsh -NoProfile -ExecutionPolicy Bypass -File 'D:\WSL\tools\scripts\disk\wsl-disk.ps1' connect 'D:\WSL\disks\projects.vhdx' -Folder /projects -Distribution CentOS10 -AutoMount on</pre>
+<p>After you reinstall Linux, connect the disk again and turn Auto-mount on again. The setting is part of the Linux system, not of the disk.</p>
+<p>A disk file grows and does not get smaller when you delete files. These scripts cannot compact it. The separate app WSL Disk Manager can.</p>
+</div></li>
+<li><span class="jsy-steps__number">3</span><div class="jsy-stack"><h2 class="jsy-developer__subtitle">See your disks</h2>
+<p>This lists the disks that this tool connected and says if Linux found errors on one. For any other disk, add the path of its file.</p>
+<pre data-lang="powershell">pwsh -NoProfile -ExecutionPolicy Bypass -File 'D:\WSL\tools\scripts\disk\wsl-disk.ps1' status -Distribution CentOS10</pre>
+</div></li>
+<li><span class="jsy-steps__number">4</span><div class="jsy-stack"><h2 class="jsy-developer__subtitle">Change Auto-mount or disconnect</h2>
+<p>If a program or a container still uses the disk, disconnect names it and leaves the disk connected. With Auto-mount on, a disconnected disk is back at the next start of Linux.</p>
+<p>Podman can still hold the disk with its helper <code>catatonit</code>, also after its last container. Disconnect then says so and changes nothing. Run <code>podman system migrate</code> in Linux, with the account that it names, then disconnect again. This stops the running containers of that account. Disconnect names them, or says that none runs, so nothing is lost. If one of them belongs to a service, stop that service first. Otherwise the service starts the helper again at once, and its container within two minutes. Run the command also if a new container does not see a disk that you connected later.</p>
+<pre data-lang="powershell">pwsh -NoProfile -ExecutionPolicy Bypass -File 'D:\WSL\tools\scripts\disk\wsl-disk.ps1' set 'D:\WSL\disks\projects.vhdx' -Distribution CentOS10 -AutoMount off
+pwsh -NoProfile -ExecutionPolicy Bypass -File 'D:\WSL\tools\scripts\disk\wsl-disk.ps1' disconnect 'D:\WSL\disks\projects.vhdx' -Distribution CentOS10</pre>
+</div></li>
+<li><span class="jsy-steps__number">5</span><div class="jsy-stack"><h2 class="jsy-developer__subtitle">If Linux finds errors on a disk</h2>
+<p>A power cut or a failing drive can damage the filesystem of a disk. At the first error the disk becomes read-only, so that nothing gets worse, and <code>status</code> and <code>connect</code> tell you. Your files can still be read. Don't go on working on the disk before it is repaired:</p>
+<ul><li>Copy the files that matter to another place.</li><li>Note the UUID that <code>status</code> shows.</li><li>Turn Auto-mount off and disconnect the disk with the commands above, then <a href="MANUAL.md#scriptsrecoverywsl-disk-backupps1" target="_blank" rel="noopener noreferrer">back it up</a>. A repair can remove damaged parts for good.</li><li>Repair it with these commands and your UUID.</li></ul>
+<pre data-lang="powershell">wsl --mount 'D:\WSL\disks\projects.vhdx' --vhd --bare
+wsl -d CentOS10 -u root --exec bash -c 'e2fsck -fy $(blkid -U 01234567-89ab-cdef-0123-456789abcdef)'</pre>
+<p>Then connect the disk again and turn Auto-mount on again. If a file is missing, look in the folder <code>lost+found</code> on the disk.</p>
+</div></li>
+<li><span class="jsy-steps__number">6</span><div class="jsy-stack"><h2 class="jsy-developer__subtitle">If the name of a folder is still taken</h2>
+<p>While a disk is connected, the empty folder under it is locked, so that nothing is saved in the wrong place. Disconnect removes the folder and gives the name back. If Linux or Windows stopped in the middle, the next start of Linux ends the work by itself. <code>finish</code> does the same at once.</p>
+<p><code>names</code> lists every folder that a disk uses or probably left behind, with its age, owner and content. It changes nothing. You choose what goes: <code>free</code> gives back one name. It never removes files.</p>
+<pre data-lang="powershell">pwsh -NoProfile -ExecutionPolicy Bypass -File 'D:\WSL\tools\scripts\disk\wsl-disk.ps1' names -Distribution CentOS10
+pwsh -NoProfile -ExecutionPolicy Bypass -File 'D:\WSL\tools\scripts\disk\wsl-disk.ps1' finish -Distribution CentOS10
+pwsh -NoProfile -ExecutionPolicy Bypass -File 'D:\WSL\tools\scripts\disk\wsl-disk.ps1' free /projects -Distribution CentOS10</pre>
+</div></li>
+</ol>
+</article>
+<article data-path="scripts/idle/wsl-idle.ps1" data-title="Keep WSL running when idle" data-summary="Without this, Linux stops shortly after its last program ends. Turn it on for servers and long tasks.">
+<ol class="jsy-steps jsy-steps--list">
+<li><span class="jsy-steps__number">1</span><div class="jsy-stack"><h2 class="jsy-developer__subtitle">See the setting</h2>
+<pre data-lang="powershell">pwsh -NoProfile -ExecutionPolicy Bypass -File 'D:\WSL\tools\scripts\idle\wsl-idle.ps1' status</pre>
+</div></li>
+<li><span class="jsy-steps__number">2</span><div class="jsy-stack"><h2 class="jsy-developer__subtitle">Turn it on or off</h2>
+<p>It counts for every distribution of your Windows account and keeps their memory in use. Your other settings stay, and the old file is saved beside it first.</p>
+<pre data-lang="powershell">pwsh -NoProfile -ExecutionPolicy Bypass -File 'D:\WSL\tools\scripts\idle\wsl-idle.ps1' on
+pwsh -NoProfile -ExecutionPolicy Bypass -File 'D:\WSL\tools\scripts\idle\wsl-idle.ps1' off</pre>
+</div></li>
+<li><span class="jsy-steps__number">3</span><div class="jsy-stack"><h2 class="jsy-developer__subtitle">Restart WSL</h2>
+<p>The setting counts from the next start of WSL. This stops all distributions, so save your work first.</p>
+<pre data-lang="powershell">wsl --shutdown</pre>
+</div></li>
+<li><span class="jsy-steps__number">4</span><div class="jsy-stack"><h2 class="jsy-developer__subtitle">Or do it by hand</h2>
+<p>Open <code>.wslconfig</code> in your Windows user folder with Notepad and add these lines. If <code>[general]</code> or <code>[wsl2]</code> is already there, put the line under it. Remove both lines again to turn it off.</p>
+<pre data-lang="text">[general]
+instanceIdleTimeout=-1
+
+[wsl2]
+vmIdleTimeout=-1</pre>
+<p>External disks stay connected without this setting.</p>
+</div></li>
+</ol>
+</article>
+<article data-path="scripts/ssh/ssh-setup.sh" data-title="Set up an SSH key" data-summary="Creates a key or uses the one you have, keeps a copy for the next installation and loads it whenever you open Linux.">
+<ol class="jsy-steps jsy-steps--list">
+<li><span class="jsy-steps__number">1</span><div class="jsy-stack"><h2 class="jsy-developer__subtitle">Set up</h2>
+<p>It asks for the key, the server and a short name. Press Enter for the suggestion. An existing key is never replaced, and nothing is sent anywhere.</p>
+<pre data-lang="bash">bash scripts/ssh/ssh-setup.sh --assets="$PWD"</pre>
+</div></li>
+<li><span class="jsy-steps__number">2</span><div class="jsy-stack"><h2 class="jsy-developer__subtitle">Give the public key to the server</h2>
+<p>At the end it shows your public key. On GitHub add it under Settings, SSH and GPG keys. The other file, without <code>.pub</code>, is private. Never share it.</p>
+</div></li>
+<li><span class="jsy-steps__number">3</span><div class="jsy-stack"><h2 class="jsy-developer__subtitle">Another key, another server or a new installation</h2>
+<p>Run it again. After a reinstall it suggests the key you saved, and Enter brings all saved keys back. For more keys on the same server give each its own short name. <code>--key</code> names the key, for example <code>--key=id_ed25519_work</code>. The scripts below do the single steps.</p>
+</div></li>
+<li><span class="jsy-steps__number">4</span><div class="jsy-stack"><h2 class="jsy-developer__subtitle">Only create a key</h2>
+<p>This creates a key and nothing else. No copy is saved, and it is not registered or loaded. Leave out <code>--folder</code> to put it into <code>~/.ssh</code>.</p>
+<pre data-lang="bash">bash scripts/ssh/ssh-setup.sh --key-only --key=id_ed25519_work --folder="$HOME/keys"</pre>
+</div></li>
+</ol>
+</article>
+<article data-path="scripts/ssh/ssh-key-register.sh" data-title="Register an SSH key" data-summary="Saves a copy of a key in the tools folder on Windows and notes which server it belongs to.">
+<ol class="jsy-steps jsy-steps--list">
+<li><span class="jsy-steps__number">1</span><div class="jsy-stack"><h2 class="jsy-developer__subtitle">Register</h2>
+<p>Run it in Linux, in the tools folder. <code>--id</code> is a short name that you use in place of the server, for example <code>git@github:owner/project.git</code>. Add <code>--dry-run</code> to only look.</p>
+<pre data-lang="bash">bash scripts/ssh/ssh-key-register.sh --assets="$PWD" --key="$HOME/.ssh/id_ed25519" --host=github.com --id=github</pre>
+</div></li>
+<li><span class="jsy-steps__number">2</span><div class="jsy-stack"><h2 class="jsy-developer__subtitle">Restore a missing public key</h2>
+<p>If a <code>.pub</code> file is missing beside a registered key, this creates it again from the private key.</p>
+<pre data-lang="bash">bash scripts/ssh/ssh-key-register.sh --assets="$PWD" --repair-public</pre>
+<p>The tools folder now holds copies of your private keys in <code>.ssh</code>. Keep it private.</p>
+</div></li>
+</ol>
+</article>
+<article data-path="scripts/ssh/wsl-prep-ssh.sh" data-title="Copy saved SSH keys into Linux" data-summary="Copies the registered keys from the tools folder into your Linux home folder, also after a reinstall.">
+<ol class="jsy-steps jsy-steps--list">
+<li><span class="jsy-steps__number">1</span><div class="jsy-stack"><h2 class="jsy-developer__subtitle">Copy</h2>
+<p>Run it in Linux, in the tools folder, as your own user. A different key with the same name in Linux is never replaced.</p>
+<pre data-lang="bash">bash scripts/ssh/wsl-prep-ssh.sh --src="$PWD"</pre>
+</div></li>
+<li><span class="jsy-steps__number">2</span><div class="jsy-stack"><h2 class="jsy-developer__subtitle">Then load them</h2>
+<p>Continue with <a href="MANUAL.md#scriptssshssh-installsh" target="_blank" rel="noopener noreferrer">loading the keys</a>.</p>
+</div></li>
+</ol>
+</article>
+<article data-path="scripts/ssh/ssh-install.sh" data-title="Load SSH keys at login" data-summary="Loads all registered keys whenever you open Linux, so that you type each passphrase only once.">
+<ol class="jsy-steps jsy-steps--list">
+<li><span class="jsy-steps__number">1</span><div class="jsy-stack"><h2 class="jsy-developer__subtitle">Install</h2>
+<p>It asks for the passphrase of each key and saves it encrypted in Linux, together with the file that opens it. So whoever has this Linux or a backup of it can use the keys. The passphrase still protects the copies in the tools folder. Add <code>--allow-empty</code> if a key has none.</p>
+<pre data-lang="bash">bash scripts/ssh/ssh-install.sh --install</pre>
+</div></li>
+<li><span class="jsy-steps__number">2</span><div class="jsy-stack"><h2 class="jsy-developer__subtitle">Check</h2>
+<p>Open a new Linux window first. The check names every key that is loaded.</p>
+<pre data-lang="bash">bash scripts/ssh/ssh-install.sh --verify --require-loaded</pre>
+</div></li>
+<li><span class="jsy-steps__number">3</span><div class="jsy-stack"><h2 class="jsy-developer__subtitle">Start again</h2>
+<p>If a passphrase changed, this removes what the script made and sets it up again. Your keys stay. Add <code>--allow-empty</code> if a key has no passphrase.</p>
+<pre data-lang="bash">bash scripts/ssh/ssh-install.sh --reinstall --yes</pre>
+</div></li>
+</ol>
+</article>
+<article data-path="scripts/git/git-config-defaults.sh" data-title="Set up Git" data-summary="Sets your name and email for commits and three common defaults: a new repository starts with the branch `main`, `git pull` puts your commits after the new ones without a merge, and it sets unfinished changes aside meanwhile.">
+<ol class="jsy-steps jsy-steps--list">
+<li><span class="jsy-steps__number">1</span><div class="jsy-stack"><h2 class="jsy-developer__subtitle">Look first</h2>
+<pre data-lang="bash">bash scripts/git/git-config-defaults.sh --print</pre>
+</div></li>
+<li><span class="jsy-steps__number">2</span><div class="jsy-stack"><h2 class="jsy-developer__subtitle">Apply</h2>
+<p>Use <code>--advanced-defaults</code> for more settings, or no option at all to be asked.</p>
+<pre data-lang="bash">bash scripts/git/git-config-defaults.sh --defaults --name='Alex Example' --email='alex@example.com'</pre>
+</div></li>
+</ol>
+</article>
+<article data-path="scripts/git/git-signing-setup.sh" data-title="Sign Git commits" data-summary="Makes Git sign every commit with one of your keys, so that others can check it is yours.">
+<ol class="jsy-steps jsy-steps--list">
+<li><span class="jsy-steps__number">1</span><div class="jsy-stack"><h2 class="jsy-developer__subtitle">Use an SSH key</h2>
+<pre data-lang="bash">bash scripts/git/git-signing-setup.sh --ssh-key="$HOME/.ssh/id_ed25519"</pre>
+<p>On GitHub, add the same public key a second time, as a Signing Key.</p>
+</div></li>
+<li><span class="jsy-steps__number">2</span><div class="jsy-stack"><h2 class="jsy-developer__subtitle">Other choices</h2>
+<ul><li><code>--gpg-key=</code> and an ID uses a GPG key.</li><li><code>--none</code> turns signing off.</li><li><code>--report</code> shows the current setting, and <code>--dry-run</code> shows what would change.</li></ul>
+</div></li>
+</ol>
+</article>
+<article data-path="scripts/git/git-config-verify.sh" data-title="Check the Git setup" data-summary="Checks that your name and email are set, commits are signed and a pull uses rebase.">
+<ol class="jsy-steps jsy-steps--list">
+<li><span class="jsy-steps__number">1</span><div class="jsy-stack"><h2 class="jsy-developer__subtitle">Check</h2>
+<p>It changes nothing. <code>--report</code> shows the settings without judging them, and <code>--json</code> is for other programs.</p>
+<pre data-lang="bash">bash scripts/git/git-config-verify.sh</pre>
+</div></li>
+</ol>
+</article>
+<article data-path="scripts/tooling/wsl-android-sdk.sh" data-title="Install the Android tools" data-summary="Installs the Android SDK, build tools and Java 21 for building Android apps in Linux.">
+<ol class="jsy-steps jsy-steps--list">
+<li><span class="jsy-steps__number">1</span><div class="jsy-stack"><h2 class="jsy-developer__subtitle">Look first</h2>
+<pre data-lang="bash">bash scripts/tooling/wsl-android-sdk.sh --dry-run</pre>
+</div></li>
+<li><span class="jsy-steps__number">2</span><div class="jsy-stack"><h2 class="jsy-developer__subtitle">Install</h2>
+<p>The Android SDK has its own licence, which this accepts for you. Each release of these scripts installs versions that were tested together. <code>--update</code> installs those again and updates the tools for connected phones.</p>
+<pre data-lang="bash">sudo bash scripts/tooling/wsl-android-sdk.sh --install</pre>
+</div></li>
+<li><span class="jsy-steps__number">3</span><div class="jsy-stack"><h2 class="jsy-developer__subtitle">Check</h2>
+<pre data-lang="bash">bash scripts/tooling/wsl-android-sdk.sh --verify</pre>
+<p>Android Studio, the emulator and the NDK are not included.</p>
+</div></li>
+</ol>
+</article>
+<article data-path="scripts/tooling/wsl-test-tooling.sh" data-title="Prepare browser tests" data-summary="Installs what browser tests with Playwright need in Linux and checks a project.">
+<ol class="jsy-steps jsy-steps--list">
+<li><span class="jsy-steps__number">1</span><div class="jsy-stack"><h2 class="jsy-developer__subtitle">Install</h2>
+<p>Go to your project first and give the full path of the tools folder, for example <code>/mnt/d/WSL/tools</code>.</p>
+<pre data-lang="bash">sudo bash /mnt/d/WSL/tools/scripts/tooling/wsl-test-tooling.sh --install --project-dir="$PWD"</pre>
+</div></li>
+<li><span class="jsy-steps__number">2</span><div class="jsy-stack"><h2 class="jsy-developer__subtitle">Check</h2>
+<pre data-lang="bash">bash /mnt/d/WSL/tools/scripts/tooling/wsl-test-tooling.sh --verify --project-dir="$PWD"</pre>
+<p>The test tools themselves stay part of your project.</p>
+</div></li>
+</ol>
+</article>
+<article data-path="scripts/tooling/codex-sandbox-prereqs.sh" data-title="Prepare the Codex sandbox" data-summary="Installs Bubblewrap, which Codex uses to keep commands apart from the rest of the system.">
+<ol class="jsy-steps jsy-steps--list">
+<li><span class="jsy-steps__number">1</span><div class="jsy-stack"><h2 class="jsy-developer__subtitle">Install</h2>
+<p>Full already has it.</p>
+<pre data-lang="bash">sudo bash scripts/tooling/codex-sandbox-prereqs.sh --install</pre>
+</div></li>
+<li><span class="jsy-steps__number">2</span><div class="jsy-stack"><h2 class="jsy-developer__subtitle">Check</h2>
+<pre data-lang="bash">bash scripts/tooling/codex-sandbox-prereqs.sh --verify</pre>
+</div></li>
+</ol>
+</article>
+<article data-path="scripts/tooling/codex-wsl-doctor.sh" data-title="Check Codex in Linux" data-summary="Shows the state of the Codex CLI and updates it when you ask.">
+<ol class="jsy-steps jsy-steps--list">
+<li><span class="jsy-steps__number">1</span><div class="jsy-stack"><h2 class="jsy-developer__subtitle">Look and check</h2>
+<pre data-lang="bash">bash scripts/tooling/codex-wsl-doctor.sh --report
+bash scripts/tooling/codex-wsl-doctor.sh --verify</pre>
+<p><code>--verify</code> tests the sandbox first and then asks Codex to check itself. As long as you have not signed in with <code>codex login</code>, Codex names that and ends with an error.</p>
+</div></li>
+<li><span class="jsy-steps__number">2</span><div class="jsy-stack"><h2 class="jsy-developer__subtitle">Update</h2>
+<p>It never changes your Codex settings or the Codex app on Windows.</p>
+<pre data-lang="bash">bash scripts/tooling/codex-wsl-doctor.sh --update</pre>
+</div></li>
+</ol>
+</article>
+<article data-path="scripts/certificates/ades-certgen.ps1" data-title="Create test certificates" data-summary="Makes certificates for testing document signatures. They have no legal value.">
+<ol class="jsy-steps jsy-steps--list">
+<li><span class="jsy-steps__number">1</span><div class="jsy-stack"><h2 class="jsy-developer__subtitle">Open the menu</h2>
+<p>It uses the OpenSSL in your Linux system. Nothing is added to the Windows certificate store.</p>
+<pre data-lang="powershell">pwsh -NoProfile -ExecutionPolicy Bypass -File 'D:\WSL\tools\scripts\certificates\ades-certgen.ps1' -Distribution CentOS10</pre>
+</div></li>
+<li><span class="jsy-steps__number">2</span><div class="jsy-stack"><h2 class="jsy-developer__subtitle">Choose a task directly</h2>
+<p><code>generate</code> creates a test authority and a signer, <code>convert</code> makes a PFX file from a certificate and its key, and <code>inspect</code> shows what is in a certificate. Add <code>-DryRun</code> to only look.</p>
+<pre data-lang="powershell">pwsh -NoProfile -ExecutionPolicy Bypass -File 'D:\WSL\tools\scripts\certificates\ades-certgen.ps1' -Mode inspect -Distribution CentOS10</pre>
+</div></li>
+</ol>
+</article>
+</template>
+<script>
+(()=>{
+'use strict'
+const guideVersion='v1.0.0'
+// Written by tests/guide.py from scripts/linux/*/system.psd1.
+const systems={"centos": {"name": "CentOS Stream 10", "distribution": "CentOS10"}, "ubuntu": {"name": "Ubuntu 26.04 LTS", "distribution": "Ubuntu-26.04"}, "debian": {"name": "Debian 13", "distribution": "Debian"}}
+// End of written facts
+
+// Your choices. They stay in this browser until you clear them.
+const store='wsl-guide-1.0'
+const sharedKeys=['project','newer','gitName','gitEmail','keyFile']
+const fresh=()=>({system:'',page:'access',shared:{},systems:{}})
+const isMap=v=>!!v&&typeof v==='object'&&!Array.isArray(v)
+function readState(text){
+ let saved
+ try{saved=JSON.parse(text)}catch{}
+ const state=fresh()
+ if(!isMap(saved))return state
+ if(Object.hasOwn(systems,saved.system))state.system=saved.system
+ if(typeof saved.page==='string')state.page=saved.page
+ if(isMap(saved.shared))state.shared=saved.shared
+ if(isMap(saved.systems))for(const id of Object.keys(systems))if(isMap(saved.systems[id]))state.systems[id]=saved.systems[id]
+ return state
+}
+let state=fresh(),asked=''
+const sys=()=>systems[state.system]||systems.centos
+const mine=()=>state.systems[state.system||'centos']??={}
+const box=k=>sharedKeys.includes(k)?state.shared:mine()
+const raw=k=>box(k)[k]
+const val=k=>typeof raw(k)==='string'?raw(k).trim().replace(/^"(.*)"$/,'$1'):''
+const done=page=>!!mine().done?.[page]
+
+// Commands. Each one works by itself in a new window.
+const folder=k=>val(k).replaceAll('/','\\').replace(/\\+$/,'')
+const home='%USERPROFILE%\\'
+const leaves={tools:'tools',install:'linux',image:'images'}
+const workspace=()=>folder('parent')||home+'WSL\\'+distro()
+// The folder this page was opened from. Nobody has to type it, unless the page is read somewhere else.
+const opened=()=>{
+ if(typeof location==='undefined'||location.protocol!=='file:')return ''
+ const path=decodeURIComponent(location.pathname).slice(1).replaceAll('/','\\').replace(/\\[^\\]*$/,'')
+ return /^[A-Za-z]:\\/.test(path)?path:''
+}
+const inZip=()=>/\.zip[.\\]/i.test(opened()+'\\')
+const project=()=>inZip()?'':opened()||folder('project')
+const place=k=>folder(k)||workspace()+'\\'+leaves[k]
+const distro=()=>val('name')||sys().distribution
+const ps=t=>"'"+t.replaceAll("'","''")+"'"
+const sh=t=>"'"+t.replaceAll("'","'\\''")+"'"
+const quoted=path=>path.startsWith(home)?'(Join-Path $env:USERPROFILE '+ps(path.slice(home.length))+')':ps(path)
+const run=(path,options)=>'pwsh -NoProfile -ExecutionPolicy Bypass -File '+quoted(path)+' '+options
+const tool=(script,options)=>run(place('tools')+'\\'+script,options)
+const saveOptions=()=>['-System '+(state.system||'centos'),
+ ...[['parent','-Workspace'],['tools','-ToolsDirectory'],['install','-InstallDirectory'],['image','-ImageDirectory'],['name','-Distribution'],['login','-LinuxUser']]
+  .filter(([k])=>val(k)).map(([k,name])=>name+' '+ps(folder(k))),
+ '-Access '+(val('access')||'Core')].join(' ')
+const settings=()=>JSON.stringify(Object.fromEntries([['System',state.system||'centos'],['Workspace',folder('parent')],['ToolsDirectory',folder('tools')],
+ ['InstallDirectory',folder('install')],['ImageDirectory',folder('image')],['Distribution',val('name')],['LinuxUser',val('login')],['Access',val('access')||'Core']]
+ .filter(([,v])=>v)),null,2)+'\n'
+const setup=action=>tool('scripts\\linux\\'+(state.system||'centos')+'\\wsl-setup.ps1','-Action '+action)
+const recover=options=>tool('scripts\\recovery\\wsl-backup.ps1',options)
+const disk=options=>tool('scripts\\disk\\wsl-disk.ps1',options)
+const idle=action=>tool('scripts\\idle\\wsl-idle.ps1',action)
+const include=()=>val('include')?' -Include '+ps(val('include').split(',').map(v=>v.trim()).join(',')):''
+const keepDefault=()=>raw('keepDefault')===true?' -KeepDefault':''
+const start=(where,options)=>'& '+quoted(where+'\\Start.cmd')+' '+options
+const commands={
+ install:()=>start(project(),saveOptions()+' -Install'+keepDefault()),
+ newer:()=>start(folder('newer'),'-System '+(state.system||'centos')+' -ToolsDirectory '+quoted(place('tools'))),
+ configure:()=>setup('Configure'),
+ update:()=>setup('Update'),
+ verify:()=>setup('Verify'),
+ prepare:()=>setup('Prepare'),
+ saveTools:()=>start(project(),saveOptions()+' -SaveOnly'),
+ move:()=>setup('Move')+' -InstallDirectory '+ps(folder('moveTo')),
+ remove:()=>recover('-Action Remove -Distribution '+distro()),
+ open:()=>'wsl -d '+distro(),
+ openTools:()=>'wsl -d '+distro()+' --cd '+quoted(place('tools')),
+ keySetup:()=>'bash scripts/ssh/ssh-setup.sh --assets="$PWD"',
+ keyVerify:()=>'bash scripts/ssh/ssh-install.sh --verify --require-loaded',
+ gitName:()=>'bash scripts/git/git-config-defaults.sh --defaults --name='+sh(val('gitName'))+' --email='+sh(val('gitEmail')),
+ gitSign:()=>'bash scripts/git/git-signing-setup.sh --ssh-key="$HOME/.ssh/'+val('keyFile')+'"',
+ gitVerify:()=>'bash scripts/git/git-config-verify.sh',
+ idleStatus:()=>idle('status'),
+ idleOn:()=>idle('on'),
+ idleOff:()=>idle('off'),
+ diskStatus:()=>disk('status -Distribution '+distro()),
+ diskCreate:()=>disk('create '+ps(folder('disk'))+' -Folder '+ps(val('diskFolder'))+' -SizeGB '+val('diskSize')+' -Distribution '+distro()+' -AutoMount '+(raw('diskAuto')===true?'on':'off')),
+ diskConnect:()=>disk('connect '+ps(folder('disk'))+' -Folder '+ps(val('diskFolder'))+' -Distribution '+distro()+' -AutoMount '+(raw('diskAuto')===true?'on':'off')),
+ diskNames:()=>disk('names -Distribution '+distro()),
+ diskFree:()=>disk('free '+val('diskFolder')+' -Distribution '+distro()),
+ diskAutoOff:()=>disk('set '+ps(folder('disk'))+' -Distribution '+distro()+' -AutoMount off'),
+ diskDisconnect:()=>disk('disconnect '+ps(folder('disk'))+' -Distribution '+distro()),
+ diskBackup:()=>tool('scripts\\recovery\\wsl-disk-backup.ps1','-Action Backup -Path '+ps(folder('disk'))+' -BackupDirectory '+ps(folder('backupTo'))),
+ diskRestore:()=>tool('scripts\\recovery\\wsl-disk-backup.ps1','-Action Restore -Path '+ps(folder('diskCopy'))+' -Destination '+ps(folder('diskNew'))),
+ backup:()=>recover('-Action Backup -Distribution '+distro()+' -BackupDirectory '+ps(folder('backupTo'))),
+ backupVerify:()=>recover('-Action Verify -Backup '+ps(folder('backup'))),
+ restorePreview:()=>commands.restore()+' -DryRun',
+ restore:()=>recover('-Action Restore -Backup '+ps(folder('backup'))+' -Distribution '+val('copyName')+' -InstallDirectory '+ps(folder('copyTo'))),
+ restoreOpen:()=>'wsl -d '+val('copyName'),
+ removeCopy:()=>recover('-Action Remove -Distribution '+val('copyName')),
+ restoreOld:()=>recover('-Action Restore -Backup '+ps(folder('backup'))+' -Distribution '+distro()+' -InstallDirectory '+quoted(place('install'))),
+ rebuild:()=>recover('-Action Rebuild -Distribution '+distro()+' -BackupDirectory '+ps(folder('backupTo'))+' -SetupFolder '+quoted(place('tools')+'\\scripts\\linux\\'+(state.system||'centos'))+include()),
+ bringBack:()=>recover('-Action BringBack -Distribution '+distro()+' -Backup '+ps(folder('backup'))+include())
+}
+
+// What each field may contain. The scripts check the same things again.
+function pathProblem(t){
+ if(!/^[A-Za-z]:[\\/]/.test(t))return 'Enter the full path with its drive letter, for example D:\\WSL.'
+ const rest=t.slice(3).replace(/[\\/]+$/,'')
+ if(!rest)return 'Choose a folder, not a whole drive.'
+ if(/[<>:"|?*\x00-\x1f\u2018-\u201b]/.test(rest)||/[. ]([\\/]|$)/.test(rest)||/[\\/]{2}/.test(rest))return 'This path has a character that does not work here.'
+ if(rest.split(/[\\/]/).some(v=>/^(con|nul|prn|aux|com[1-9]|lpt[1-9])([.]|$)/i.test(v)))return 'Windows reserves one of the names in this path.'
+}
+const inside=(a,b)=>(a+'\\').toLowerCase().startsWith((b+'\\').toLowerCase())
+const needPath=text=>k=>val(k)?pathProblem(val(k)):text
+// Start.cmd passes these on, and there these characters have a meaning of their own.
+const startProblem=t=>pathProblem(t)||(/[&%^!]/.test(t)?'Choose a folder without & % ^ or ! in its name.':undefined)
+const distroName=t=>/^[A-Za-z0-9][A-Za-z0-9._-]{0,62}$/.test(t)
+const rules={
+ system:()=>state.system?undefined:'Choose a system first.',
+ access:k=>val(k)?undefined:'Choose Core or Full.',
+ project:k=>inZip()?'This page was opened inside the ZIP. Right-click the ZIP, choose Extract All, and open Guide.html in the new folder.':
+  !project()?'Enter the path of the extracted folder.':/\.(zip|cmd|ps1|html)$/i.test(project())?'Enter the folder that contains Start.cmd, not a file.':
+  startProblem(project())||(project().toLowerCase()!==place('tools').toLowerCase()&&(inside(place('tools'),project())||inside(project(),place('tools')))?'Choose a folder for Linux outside the extracted one.':undefined),
+ newer:k=>val(k)?startProblem(val(k))||(folder(k).toLowerCase()===place('tools').toLowerCase()?'This is the installed copy. Enter the newly extracted folder.':undefined):'Enter the folder you extracted from the newer ZIP.',
+ parent:k=>val(k)?startProblem(val(k)):undefined,
+ ...Object.fromEntries(Object.keys(leaves).map(k=>[k,()=>{
+  const wrong=val(k)?startProblem(val(k)):undefined
+  if(wrong)return wrong
+  const other=Object.keys(leaves).find(o=>o!==k&&(inside(place(k),place(o))||inside(place(o),place(k))))
+  return other?'Choose a folder that is separate from the others.':undefined
+ }])),
+ name:k=>!val(k)||distroName(val(k))?undefined:'Use letters, digits, dots, hyphens and underscores. Start with a letter or digit.',
+ login:k=>!val(k)||(/^[a-z_][a-z0-9_-]{0,31}$/.test(val(k))&&val(k)!=='root')?undefined:'Use 1 to 32 lowercase letters, digits, underscores or hyphens. Start with a letter. root is not allowed.',
+ keyFile:k=>!val(k)?'Enter the file name of the private key.':/\.pub$/i.test(val(k))?'This is the public key. Enter the name without .pub.':/^[A-Za-z0-9_][A-Za-z0-9._-]*$/.test(val(k))?undefined:'Enter only the file name, without a folder.',
+ gitName:k=>val(k)?undefined:'Enter the name for your commits.',
+ gitEmail:k=>/^[^\s@]+@[^\s@]+$/.test(val(k))?undefined:'Enter the email address for your commits.',
+ disk:k=>!val(k)?'Enter the path of the disk file.':pathProblem(val(k))||(/\.vhdx$/i.test(val(k))?undefined:'The disk file ends in .vhdx.'),
+ diskFolder:k=>/^(\/[A-Za-z0-9_][A-Za-z0-9_.-]*)+$/.test(val(k))&&!/^\/((bin|boot|dev|etc|home|lib(32|64|x32)?|proc|root|run|sbin|sys|tmp|usr|var|wsl)(\/|$)|(mnt|media|opt|srv)$|mnt\/(.(\/|$)|wsl))/.test(val(k))?undefined:'Enter a new folder of your own, for example /data.',
+ diskSize:k=>/^[1-9]\d{0,4}$/.test(val(k))&&Number(val(k))<=65536?undefined:'Enter whole gigabytes, from 1 to 65536.',
+ diskCopy:needPath('Enter the backup folder or its .vhdx file.'),
+ diskNew:k=>!val(k)?'Enter a new file name for the restored disk.':pathProblem(val(k))||(/\.vhdx$/i.test(val(k))?undefined:'The new file ends in .vhdx.'),
+ backupTo:k=>!val(k)?'Enter the folder for your backups.':pathProblem(val(k))||(inside(folder(k),place('install'))?'Choose a folder outside the folder of the distribution.':undefined),
+ backup:needPath('Enter the backup folder that the backup command printed.'),
+ copyName:k=>!distroName(val(k))?'Enter a name that WSL does not use yet, for example '+distro()+'-copy.':val(k).toLowerCase()===distro().toLowerCase()?'Choose another name. This one belongs to the installed system.':undefined,
+ moveTo:k=>!val(k)?'Enter the new folder for Linux.':pathProblem(val(k))||(folder(k).toLowerCase()===place('install').toLowerCase()?'Linux is there already.':undefined),
+ copyTo:k=>!val(k)?'Enter a new folder for the restored copy.':pathProblem(val(k))||(inside(folder(k),place('install'))||inside(place('install'),folder(k))?'Choose a folder outside the installed system.':undefined),
+ include:k=>!val(k)||val(k).split(',').every(v=>/^[A-Za-z0-9_.][^:"'\\<>|?*\x00-\x1f\u2018-\u201b]*$/.test(v.trim())&&!v.trim().split('/').includes('..'))?undefined:'Enter names inside your home folder, separated by commas, for example projects, .npmrc.'
+}
+const firstProblem=keys=>{for(const k of keys){const text=rules[k](k);if(text)return text}}
+const layout=['system','parent','tools','install','image','name','login']
+
+// Page parts
+const root=document.getElementById('wsGuide'),find=s=>root.querySelector(s)
+const panel=find('#wPanel'),nav=find('#wNav'),actions=find('#wActions')
+const esc=s=>String(s).replaceAll('&','&amp;').replaceAll('<','&lt;').replaceAll('>','&gt;').replaceAll('"','&quot;').replaceAll("'",'&#39;')
+const shapes={"folder":"M2 6a2 2 0 0 1 2-2h5l3 3h8a2 2 0 0 1 2 2v9a2 2 0 0 1-2 2H4a2 2 0 0 1-2-2zM2 10h20","key":"M12 9a6 6 0 1 0 3 3l7-7V2h-5l-2 2v3h-3zM7 16h.25","check":"M4 12l5 5L20 6","disk":"M3 14 6 4h12l3 10v6H3zM3 14h18M6 17h1m3 0h1","backup":"M19 8l-1-4H5L2 14v5q0 1 1 1h6M2 14h7M6 17h1M22 16a5.5 5.5 0 1 1-11 0 5.5 5.5 0 1 1 11 0M16.5 13v3l2 1","download":"M12 3v12m-5-5 5 5 5-5M3 16v5h18v-5","pending":"M5 3h14M5 21h14M7 3v3q0 3 5 6-5 3-5 6v3m10-18v3q0 3-5 6 5 3 5 6v3","revision":"M7 2h8l5 5v11H7zM14 2v6h6M3 6v16h13M10 13h6","lock":"M5 10h14v11H5zM8 10V7a4 4 0 0 1 8 0v3M12 14v3","arrowRight":"M3 12h18m-7-7 7 7-7 7","arrowLeft":"M21 12H3m7-7-7 7 7 7","copy":"M9 9h12v12H9zM15 5V3H3v12h2","file":"M5 2h9l5 5v15H5zM14 2v6h5","terminal":"M2 4h20v16H2zM6 8.5 9.5 12 6 15.5M13 15.5h5","contents":"M9 5h12M9 12h12M9 19h12M3 5h1M3 12h1M3 19h1"}
+const icon=(name,more='')=>'<svg class="jsy-icon '+more+'" viewBox="0 0 24 24" aria-hidden="true"><path d="'+shapes[name]+'"/></svg>'
+const btn=(id,label,classes='jsy-button')=>'<button type="button" class="'+classes+'" data-do="'+id+'">'+label+'</button>'
+const to=(page,label)=>'<a href="#'+page+'">'+label+'</a>'
+const lead=t=>'<p>'+t+'</p>'
+const message=(classes,t,extra='')=>'<aside class="'+classes+'" '+extra+'><div class="jsy-notice__content">'+t+'</div></aside>'
+const hint=t=>message('jsy-notice',t)
+const notice=t=>message('jsy-notice jsy-notice--warning',t)
+const danger=t=>message('jsy-notice jsy-notice--error',t)
+const look=t=>'<p><strong>Look for:</strong> '+t+'</p>'
+const small=t=>'<p><small>'+t+'</small></p>'
+const list=items=>'<ul>'+items.map(t=>'<li>'+t+'</li>').join('')+'</ul>'
+const part=(title,body)=>'<section class="jsy-stack"><h2 class="jsy-developer__subtitle">'+title+'</h2>'+body+'</section>'
+const fields=(...items)=>'<div class="jsy-stack">'+items.join('')+'</div>'
+const pair=(...items)=>'<div class="jsy-grid">'+items.join('')+'</div>'
+const step=(title,body)=>'<h2 class="jsy-developer__subtitle">'+title+'</h2>'+body
+const steps=(...items)=>'<ol class="jsy-steps jsy-steps--list">'+items.map((body,i)=>'<li><span class="jsy-steps__number">'+(i+1)+'</span><div class="jsy-stack">'+body+'</div></li>').join('')+'</ol>'
+const expect=(time,items)=>'<section class="jsy-box jsy-box--soft jsy-stack jsy-stack--tight"><strong>'+icon('pending')+' What to expect: '+time+'</strong>'+list(items)+'</section>'
+const field=(k,label,example,note='')=>'<label class="jsy-field"><span class="jsy-field__label">'+label+'</span><input class="jsy-text-input" type="text" autocomplete="off" spellcheck="false" data-key="'+k+'" value="'+esc(typeof raw(k)==='string'?raw(k):'')+'" placeholder="'+(layout.includes(k)?'':'Example: ')+esc(example)+'" aria-describedby="wProblem-'+k+'">'+
+ (note?'<span class="jsy-field__hint">'+note+'</span>':'')+'<span class="jsy-field__error" id="wProblem-'+k+'" data-problem="'+k+'"></span></label>'
+const tick=(k,label)=>'<label class="jsy-choice"><input class="jsy-checkbox" type="checkbox" data-key="'+k+'" '+(raw(k)===true?'checked':'')+'><span>'+label+'</span></label>'
+const live=(name,...args)=>'<div data-live="'+name+'" data-args="'+args.join(' ')+'"></div>'
+const where={windows:'PowerShell on Windows',file:'Text to paste'}
+// A line of a command breaks between words, never inside an option such as -Action.
+const source=text=>'<pre class="jsy-code__source" dir="ltr"><code>'+esc(text).replace(/\S*-\S*/g,'<span class="jsy-whole">$&</span>')+'</code></pre>'
+const code=(text,kind='windows')=>'<figure class="jsy-code"><figcaption class="jsy-code__header"><strong>'+icon(kind==='file'?'file':'terminal')+' <span>'+esc(kind==='linux'?'Linux terminal in '+distro():where[kind])+'</span></strong><div class="jsy-code__tools">'+btn('copy',icon('copy')+' Copy')+'</div></figcaption>'+source(text)+'</figure>'
+// A command that depends on fields. Until they are right it says what is missing.
+const lives={
+ command(name,kind,...keys){
+  const wrong=firstProblem([...layout,...keys])
+  return wrong?'<div class="jsy-notice" data-locked>'+icon('lock','jsy-notice__icon')+'<div class="jsy-notice__content">'+esc(wrong)+'</div></div>':code(commands[name](),kind)
+ },
+ workspacePath:()=>esc(workspace())
+}
+const command=(name,kind='windows',...keys)=>live('command',name,kind,...keys)
+const cards=(k,label,items)=>'<fieldset class="jsy-choices jsy-grid jsy-grid--tight"><legend class="jsy-sr-only">'+label+'</legend>'+items.map(([value,title,badge,text,points])=>{
+ const chosen=(k==='system'?state.system:val(k))===value
+ return '<label class="jsy-choice jsy-choice--card"><input class="jsy-radio" type="radio" name="'+k+'" data-key="'+k+'" value="'+value+'" '+(chosen?'checked':'')+'><span><strong>'+title+'</strong>'+(badge?' <span class="jsy-badge jsy-badge--subtle">'+badge+'</span>':'')+
+  '<br>'+text+'<small class="jsy-points">'+points.map(p=>'<span>'+p+'</span>').join('')+'</small></span></label>'
+}).join('')+'</fieldset>'
+const latest='<a href="https://github.com/24vlh/wsl/releases/latest" target="_blank" rel="noopener noreferrer">latest release</a>'
+const openInTools=()=>step('Open Linux in the tools folder','<p>The Linux commands below only work there.</p>'+command('openTools'))
+const extracted=()=>opened()&&!inZip()?'':fields(field('project','Folder with the extracted ZIP','D:\\Downloads\\wsl-'+guideVersion,'Download the ZIP from the '+latest+', right-click it and choose <strong>Extract All</strong>. This is the folder that contains <code>Start.cmd</code>.'))
+const howToRun=()=>'<section class="jsy-stack"><h2 class="jsy-developer__subtitle">How do I run a command?</h2><p>Open the Start menu, type <strong>PowerShell</strong> and open it. Always use the same Windows account. Select <strong>Copy</strong> in this guide, paste with <kbd class="jsy-key">Ctrl</kbd> + <kbd class="jsy-key">V</kbd> and press <kbd class="jsy-key">Enter</kbd>.</p></section>'
+
+const about={
+ centos:['','Close to Red Hat Enterprise Linux, which many companies use on their servers.',['Packages come through <code>dnf</code>','Chromium for browser tests']],
+ ubuntu:['','The most common choice for WSL. Most instructions on the web are written for it.',['Packages come through <code>apt</code>','Google Chrome for browser tests, because Chromium is only a snap here','<code>yq</code> is another program than on CentOS, with other options']],
+ debian:['','Small and stable. It changes little between releases.',['Packages come through <code>apt</code>','Chromium for browser tests','<code>yq</code> is another program than on CentOS, with other options']]
+}
+const install='Installation',after='After installation',care='Look after it'
+const pages={
+ access:{group:install,title:'Choose your Linux system',nav:'Choose the system',next:['folders','Continue'],needs:['system','access'],body:()=>
+  lead('This guide installs Linux on Windows and helps you look after it. Every command follows your choices. They stay in this browser, so you can close the page or restart Windows.')+
+  (!asked?'':state.system?hint('Now you can open '+to(asked,'<strong>'+pages[asked].nav+'</strong>')+'.'):notice('<strong>Choose your system first.</strong> The page <strong>'+pages[asked].nav+'</strong> needs it for its commands. This changes nothing on your computer.'))+
+  steps(
+   step('Which system do you want?',cards('system','Linux system',Object.entries(systems).map(([id,s])=>[id,s.name,...about[id]]))+
+    small('You can install more than one. Each has its own name and folder.')),
+   step('Which tools?',cards('access','Tools',[
+    ['Core','Core','Default','Everything for everyday development.',['Git, OpenSSH, Python 3 and C++ build tools','Node.js with pnpm, TypeScript, the Nest CLI and the Angular CLI. <code>npm</code>, <code>npx</code> and <code>yarn</code> are switched off. Use <code>pnpm</code>, and <code>pnpm dlx</code> in place of <code>npx</code>','PowerShell for Linux and a browser for tests']],
+    ['Full','Full','','Core and four more tools.',['Podman, which runs containers such as a test database','GitHub CLI, the <code>gh</code> command','Codex CLI and its sandbox','Cairo, a graphics library that some Python and Node.js packages need']]
+   ])+
+   notice('<strong>Your Linux login can use <code>sudo</code> without a password.</strong> Every program that runs under it can change the whole Linux system. Use a Windows account that only you control.'))
+  )+hint('You need <strong>Windows 11</strong> on a 64-bit Intel or AMD processor. PCs with an ARM processor are not supported yet. Windows 10 may work, but it is not tested.')
+ },
+ folders:{group:install,title:'Name, login and folder',nav:'Name and folder',next:['install','Continue'],needs:layout,body:()=>
+  lead('You can leave everything empty. Then '+sys().name+' uses what the fields show in grey.')+
+  '<div class="jsy-stack"><div class="jsy-grid">'+field('login','Linux login','your Windows name','Lowercase. Empty means your Windows name in lowercase.')+
+  field('name','Name in WSL',sys().distribution,'You type it to open Linux: <code>wsl -d '+sys().distribution+'</code>')+'</div>'+
+  field('parent','Folder on Windows',workspace(),'A new or empty folder on a drive with at least 20 GB free. For example <code>D:\\WSL\\'+esc(distro())+'</code>.')+'</div>'+
+  '<details class="jsy-disclosure" '+(Object.keys(leaves).some(k=>val(k))?'open':'')+'><summary>What goes into this folder</summary><div class="jsy-disclosure__body jsy-stack"><p>'+icon('folder')+' <code data-live="workspacePath"></code></p>'+
+  [['tools','A copy of these scripts and this guide, with your choices. Keep it. You need it for updates and backups.'],
+   ['install','The whole Linux system, in one large file.'],
+   ['image','The downloaded installation file. It is used again if you reinstall.']].map(([k,text])=>
+   '<section class="jsy-stack jsy-stack--tight"><p><strong>'+icon('folder')+' '+leaves[k]+'</strong><br>'+text+'</p>'+field(k,'Use another folder for this',workspace()+'\\'+leaves[k])+'</section>').join('')+'</div></details>'
+ },
+ install:{group:install,title:()=>'Install '+sys().name,nav:'Install',needs:[...layout,'project'],body:()=>
+  lead('One command does everything: it installs WSL if it is missing, downloads the official '+sys().name+' image, checks it, sets it up as <strong>'+esc(distro())+'</strong> and checks the result.')+
+  extracted()+
+  steps(
+   step('Run this command',tick('keepDefault','I have another distribution and want to keep it as my default')+command('install','windows','project')+
+    expect('5 to 30 minutes, depending on your connection',[
+     'If <strong>PowerShell 7</strong> is missing, it asks whether to install it.',
+     'If <strong>WSL</strong> is missing, Windows asks for your permission. Afterwards restart Windows and run the same command again.',
+     'Then six numbered steps run in Linux. Step 4, the packages, is the longest and can look idle for a few minutes. You are not asked anything.',
+     'At the end '+esc(distro())+' restarts once. Other distributions keep running.'])+
+    look('<code>'+esc(distro())+' is ready. All checks passed.</code>')),
+   step('Open Linux','<p>Choose <strong>'+esc(distro())+'</strong> in the Start menu or in Windows Terminal, or run this. Type <code>exit</code> to leave. Your Linux files are also in File Explorer under <strong>Linux</strong>.</p>'+command('open')+
+    (state.system==='ubuntu'?hint('The first time, Ubuntu may ask whether it may send data about your system to Canonical. Answer <kbd class="jsy-key">n</kbd> or <kbd class="jsy-key">y</kbd>. Nothing here depends on it.'):'')+
+    tick('works','Linux opened'))
+  )+(raw('works')===true?message('jsy-notice jsy-notice--success','<strong>'+sys().name+' is ready.</strong> What many people set up next, all optional:','role="status"')+
+   '<nav class="jsy-developer__tasks" aria-label="What to set up next">'+[['keys','key','Set up an SSH key','To connect to servers and to GitHub.'],['git','revision','Set up Git','Your name, your email and signed commits.'],['disks','disk','Add an external disk','Keep projects in a file of their own that survives a reinstall.'],['idle','pending','Keep WSL running when idle','For servers and long tasks without an open window.'],['backup','backup','Make a first backup','The whole system in one file.']].map(option).join('')+'</nav>':'')+
+  '<h2 class="jsy-developer__subtitle">If it stops</h2><p>Read the first error and fix its reason, for example the network. Then run the same command again. It continues where it stopped.</p>'+list([
+   '<strong>Windows cannot start virtual machines yet:</strong> restart Windows. If it still fails, switch on virtualization in the firmware of your computer (BIOS or UEFI).',
+   '<strong>WSL already has a distribution with this name</strong> or <strong>the folder already contains files:</strong> choose another name or folder in the '+to('folders','previous step')+'.'])+
+  howToRun()+
+  '<section class="jsy-stack"><h2 class="jsy-developer__subtitle">Install the same on another computer</h2><p>Save your choices as <code>setup.json</code> in the extracted folder there and open <strong>Start</strong>. It shows them, and Enter installs.</p><div class="jsy-cluster">'+btn('download',icon('download')+' Save setup.json')+'</div></section>'
+ },
+ keys:{group:after,title:'Set up an SSH key',nav:'SSH key',needs:layout,body:()=>
+  lead('With an SSH key you connect to servers and to GitHub without typing a password each time. A copy stays in the tools folder on Windows, so that a new installation can use it again.')+
+  steps(
+   openInTools(),
+   step('Set up the key','<p>It asks for the key, the server and a short name. Press <kbd class="jsy-key">Enter</kbd> for the suggestion. A key you already have is used and never replaced. At the end it shows the public key to paste on GitHub or on your server.</p>'+command('keySetup','linux')),
+   step('Check','<p>Open a <strong>new</strong> Linux window in the tools folder, then run:</p>'+command('keyVerify','linux')+look('<code>loaded:</code> with the name of every key, then <code>verify OK</code>.'))
+  )+hint('Run it again for another key or server. After a reinstall run it once and press <kbd class="jsy-key">Enter</kbd> three times. Your saved keys come back.')+
+  notice('<strong>Keep the tools folder and your backups private.</strong> The tools folder holds copies of your private keys, and only their passphrase protects them. Linux remembers the passphrase, so whoever has this Linux or a backup of it can use the keys without it.')
+ },
+ git:{group:after,title:'Set up Git',nav:'Git and signing',needs:layout,body:()=>
+  lead('Sets your name and email for commits and three common defaults: a new repository starts with the branch <code>main</code>, <code>git pull</code> puts your commits after the new ones without a merge, and it sets unfinished changes aside meanwhile. Signing proves that a commit is yours.')+
+  steps(
+   openInTools(),
+   step('Name, email and defaults','<div class="jsy-stack"><div class="jsy-grid">'+field('gitName','Name','Alex Example')+field('gitEmail','Email','alex@example.com','Other people see it in every commit you publish. GitHub offers a private address.')+'</div></div>'+command('gitName','linux','gitName','gitEmail')),
+   step('Sign commits, if you like','<p>Uses an '+to('keys','SSH key')+' that you have.</p><div class="jsy-stack">'+field('keyFile','Private key in ~/.ssh','id_ed25519')+'</div>'+command('gitSign','linux','keyFile')+
+    small('On GitHub, add the same public key a second time, as a <strong>Signing Key</strong>.')),
+   step('Check',command('gitVerify','linux'))
+  )
+ },
+ disks:{group:after,title:'Use an external disk',nav:'External disks',needs:layout,body:()=>
+  lead('An external disk is one <code>.vhdx</code> file on Windows with its own Linux file system. Your projects on it stay when you reinstall Linux. A backup of the distribution does not include it.')+
+  '<div class="jsy-stack">'+field('disk','Disk file on Windows','D:\\WSL\\disks\\projects.vhdx')+'<div class="jsy-grid">'+field('diskFolder','Folder in Linux','/projects')+field('diskSize','Largest size in GB, for a new disk','50','The file starts small and grows as you use it.')+'</div></div>'+
+  tick('diskAuto','Auto-mount: connect this disk every time '+esc(distro())+' starts')+
+  steps(
+   step('Create a new disk','<p>Makes a new file, never touches an existing one, and connects it.</p>'+command('diskCreate','windows','disk','diskFolder','diskSize')+look('<code>Connected at</code> and the folder in Linux.')+small('Do other people have an account on this computer? Then put the file into your own user folder. In a folder such as <code>D:\\WSL</code>, Windows usually lets every account change it.')),
+   step('Or connect a disk you already have',command('diskConnect','windows','disk','diskFolder')+look('the folder in Linux and that you can write to it.')),
+   step('See which disks are connected','<p>This also says if Linux found errors on a disk, and here is '+to('tool/scripts/disk/wsl-disk.ps1','how to repair it')+'.</p>'+command('diskStatus')),
+   step('Disconnect','<p>Close programs and containers that use the disk first. If one still does, the command names it and leaves the disk connected.</p>'+command('diskDisconnect','windows','disk')+'<p>With Auto-mount the disk is back at the next start of Linux. To stop that, run this too:</p>'+command('diskAutoOff','windows','disk'))
+  )+
+  '<section class="jsy-stack"><h2 class="jsy-developer__subtitle">When does a disk stay connected?</h2><p>Until you disconnect it, restart WSL or restart Windows. With Auto-mount it also comes back after a restart. It stays connected while Linux is idle, with or without the '+to('idle','idle setting')+'.</p></section>'+
+  notice('<strong>After a reinstall, connect your disks again and turn Auto-mount on again.</strong> The setting is part of the Linux system, not of the disk.')+
+  '<section class="jsy-stack"><h2 class="jsy-developer__subtitle">The name of a folder is still taken</h2><p>While a disk is connected, the empty folder under it is locked, so that nothing is saved in the wrong place. Disconnect removes the folder. If Linux or Windows stopped in the middle, the next start of Linux ends the work by itself. The first command lists what is still there and why, and changes nothing. The second gives back the name that you entered above. It never removes files.</p>'+command('diskNames')+command('diskFree','windows','diskFolder')+'</section>'+
+  '<section class="jsy-stack"><h2 class="jsy-developer__subtitle">The file does not get smaller</h2><p>It grows and keeps its size when you delete files in it. These scripts cannot compact it. The separate app <strong>WSL Disk Manager</strong> can.</p></section>'+
+  '<h2 class="jsy-developer__subtitle">Back up or restore a disk</h2><p>Disconnect the disk first. The copy is compared with the original.</p><div class="jsy-stack">'+field('backupTo','Folder for backups','E:\\Backups')+'</div>'+command('diskBackup','windows','disk','backupTo')+
+  '<div class="jsy-stack"><div class="jsy-grid">'+field('diskCopy','Backup to restore','E:\\Backups\\projects-20270101-120000')+field('diskNew','New disk file','D:\\WSL\\disks\\projects-restored.vhdx')+'</div></div>'+command('diskRestore','windows','diskCopy','diskNew')+
+  hint('The original and a restored copy have the same identity. Never connect both at the same time.')
+ },
+ idle:{group:after,title:'Keep WSL running when idle',nav:'Keep WSL running',needs:layout,body:()=>
+  lead('Normally Linux stops shortly after its last program ends. Turn this on if a server or a long task has to keep running without an open window.')+
+  list(['It counts for <strong>every</strong> distribution of your Windows account.','WSL keeps its memory in use until you stop it, sign out or restart Windows.','External disks stay connected without it.'])+
+  steps(
+   step('Look at the setting',command('idleStatus')),
+   step('Turn it on or off','<p>Your other settings in the file stay, and the old file is saved beside it first.</p>'+command('idleOn')+command('idleOff')),
+   step('Restart WSL when it suits you','<p>The setting counts from the next start of WSL. This stops <strong>all</strong> distributions. Save your work first.</p>'+code('wsl --shutdown'))
+  )+
+  '<h2 class="jsy-developer__subtitle">Or do it by hand</h2><p>Open the file. If Notepad asks whether to create it, choose Yes.</p>'+code('notepad "$env:USERPROFILE\\.wslconfig"')+
+  '<p>Add these lines. If the file already has <code>[general]</code> or <code>[wsl2]</code>, put the line under the one that is there. Remove both lines again to turn it off.</p>'+
+  code('[general]\ninstanceIdleTimeout=-1\n\n[wsl2]\nvmIdleTimeout=-1','file')
+ },
+ maintenance:{group:care,title:'Update or repair',nav:'Update or repair',needs:layout,body:()=>
+  steps(
+   step('Check','<p>Changes nothing.</p>'+command('verify')),
+   step('Update','<p>Installs the newest packages of '+sys().name+' and newer versions of pnpm and the other tools. '+to('backup','Make a backup')+' first.</p>'+command('update')),
+   step('Repair','<p>Puts back what is missing or was changed. Your files and extra packages stay. '+esc(distro())+' restarts once, so save your work in it first.</p>'+command('configure')),
+   step('Install a newer version of these tools','<p>Download and extract the ZIP of the '+latest+'. The command shows your saved choices. Press <kbd class="jsy-key">Enter</kbd> to continue. Replaced files are kept in a folder named <code>replaced-</code> and the date.</p>'+
+    '<div class="jsy-stack">'+field('newer','Newly extracted folder','D:\\Downloads\\wsl-v1.1.0')+'</div>'+command('newer','windows','newer'))
+  )+look('<code>'+esc(distro())+' is ready. All checks passed.</code>')
+ },
+ backup:{group:care,title:'Back up the distribution',nav:'Back up',next:['restore','Restore a backup'],needs:layout,body:()=>
+  lead('Saves the whole Linux system with your home folder in one file. External disks are not included. They have '+to('disks','their own backup')+'.')+
+  steps(
+   step('Make the backup','<div class="jsy-stack">'+field('backupTo','Folder for backups','E:\\Backups','Best on another physical drive.')+'</div>'+command('backup','windows','backupTo')+
+    expect('5 to 20 minutes, depending on the size',['The command stops '+esc(distro())+' at once. Save your work and close its programs before.','Every backup gets its own folder with the date and time. Older ones stay.','The finished file is read from the drive and compared with what WSL gave out.'])+look('<code>The backup is complete and checked</code> and the path of the file.')),
+   step('Check an older backup','<div class="jsy-stack">'+field('backup','Backup folder','E:\\Backups\\'+distro()+'-20270101-120000')+'</div>'+command('backupVerify','windows','backup')+look('<code>The backup is complete</code>.'))
+  )+notice('<strong>Store the backup where only you can read it.</strong> It holds everything in Linux, including private keys that open without their passphrase.')+
+  part('Keep this for a new computer','<p>The ZIP of these tools and your choices. Then '+to('restore','the way back')+' is short.</p><div class="jsy-cluster">'+btn('download',icon('download')+' Save setup.json')+'</div>')
+ },
+ restore:{group:care,title:'Restore a backup',nav:'Restore',needs:layout,body:()=>
+  tick('afresh','This is a new computer or a new Windows, and I want my old Linux back')+
+  (raw('afresh')===true?
+  lead('Brings back '+esc(distro())+' with its old name, in <code>'+esc(place('install'))+'</code>. You need the ZIP of these tools, the backup of Linux and the backup of each external disk.')+
+  steps(
+   step('Choose the same as before','<p>In this guide choose the old '+to('access','system')+' and the old '+to('folders','name, login and folder')+'. If you saved <code>setup.json</code>, open it with a text editor to see them.</p>'),
+   step('Save the tools','<p>If PowerShell 7 is missing, it asks whether to install it.</p>'+extracted()+command('saveTools','windows','project')+look('<code>The tools and your choices are saved</code>.')),
+   step('Install WSL','<p>Leave this out if this Windows has WSL already. Windows asks for your permission.</p>'+command('prepare')+look('<code>Restart Windows now</code>. Restart, open this page again and go on with the next step.')),
+   step('Restore Linux',fields(field('backup','Backup folder or .tar file','E:\\Backups\\'+distro()+'-20270101-120000'))+command('restoreOld','windows','backup')+look('<code>'+esc(distro())+' is restored</code>.')),
+   step('Let setup check it','<p>It finds this Linux, keeps your files and puts back what is missing.</p>'+command('install','windows','project')+look('<code>'+esc(distro())+' is ready. All checks passed.</code>')),
+   step('Bring back your disks','<p>'+to('disks','Restore each external disk, connect it')+' and turn Auto-mount on again.</p>')
+  ):
+  lead('Adds a backup as a new distribution beside the one you have. Nothing is replaced. This is also the way to get back a single file.')+
+  steps(
+   step('Choose the backup and a new name','<div class="jsy-stack">'+field('backup','Backup folder or .tar file','E:\\Backups\\'+distro()+'-20270101-120000')+'<div class="jsy-grid">'+field('copyName','New name in WSL',distro()+'-copy')+field('copyTo','New folder','D:\\WSL\\'+distro()+'-copy')+'</div></div>'),
+   step('Preview','<p>Checks the backup and the free space. Changes nothing.</p>'+command('restorePreview','windows','backup','copyName','copyTo')),
+   step('Restore',command('restore','windows','backup','copyName','copyTo')+look('<code>'+(esc(val('copyName'))||'The name')+' is restored</code>.')),
+   step('Open the copy',command('restoreOpen','windows','copyName')+'<p>If you use external disks in this copy, connect them again and turn Auto-mount on again.</p>')
+  )+
+  '<h2 class="jsy-developer__subtitle">Get back one file</h2>'+list(['Restore the backup as a copy, as above.','In File Explorer open <strong>Linux</strong>, then the copy, then <code>home</code>. Copy the file to the same place in '+esc(distro())+'.','When you have everything, remove the copy with this command. It asks you to type the name of the copy.'])+command('removeCopy','windows','copyName'))
+ },
+ move:{group:care,title:()=>'Move '+sys().name+' to another drive',nav:'Move',needs:layout,body:()=>
+  lead('Moves the whole Linux system to another folder, for example when a drive is full. The tools stay where they are.')+
+  '<div class="jsy-stack">'+field('moveTo','New folder for Linux','E:\\WSL\\'+distro(),'A new or empty folder on a drive with enough space.')+'</div>'+command('move','windows','moveTo')+look('<code>'+esc(distro())+' is now in</code> and the new folder.')+
+  hint('Close your other Linux systems first. WSL can move one only when none is running, and this command stops nothing of yours. '+to('backup','Make a backup')+' first, too. External disks are not moved.')
+ },
+ rebuild:{group:care,title:()=>'Reinstall '+sys().name,nav:'Reinstall',needs:layout,body:()=>
+  danger('<strong>This deletes the current Linux system,</strong> but only after a full backup that was checked. To repair something, '+to('maintenance','try the repair')+' first.')+
+  steps(
+   step('Back up and delete','<p>SSH keys, Git, GitHub and Codex or Claude settings, your own systemd services and Podman volumes come back later by themselves. Everything else stays in the backup. Name more files or folders from your home folder here, for example your projects.</p>'+
+    '<div class="jsy-stack">'+field('backupTo','Folder for backups','E:\\Backups')+field('include','Bring back too','projects, .npmrc','Separate them with commas.')+'</div>'+
+    '<p>Save your work and close all Linux programs. The command first loads and checks what the new installation needs. Then it lists what comes back, stops Linux, makes the backup and checks it. At the end it asks you to type the name. Only that deletes Linux.</p>'+command('rebuild','windows','backupTo','include')+look('<code>'+esc(distro())+' is deleted</code>. Press <kbd class="jsy-key">Enter</kbd> alone to keep it. Then the backup stays too, and you can name more files above and start again.')+
+    hint('External disks are not touched, and the connected ones are listed. If a disk file lies in the folder of the distribution, move it elsewhere first.')),
+   step('Install again','<p>Use the same Linux login as before.</p>'+command('install','windows','project')+
+    hint('If this does not get finished, open <code>next steps.txt</code> in the backup folder. Its last commands bring the old Linux back as it was, also without internet.')),
+   step('Bring your files back','<div class="jsy-stack">'+field('backup','Backup folder','E:\\Backups\\'+distro()+'-20270101-120000','PowerShell printed it after the backup.')+'</div>'+command('bringBack','windows','backup','include')+
+    look('<code>Your files are back</code>. A file that is different now stays, and the saved one goes to a folder named <code>recovered-</code> and the date in your home folder.')),
+   step('Connect your disks and check','<p>'+to('disks','Connect external disks')+' again and turn Auto-mount on again. Then run the '+to('maintenance','check')+'. Keep the backup until you have checked your files.</p>')
+  )
+ },
+ remove:{group:care,title:()=>'Remove '+sys().name,nav:'Remove',needs:layout,body:()=>
+  danger('<strong>This deletes '+esc(distro())+' with everything in it, for good.</strong> '+to('backup','Make a backup')+' first if you want to keep something.')+
+  steps(
+   step('Delete Linux','<p>It asks you to type the name. External disks and backups stay.</p>'+command('remove')+look('<code>'+esc(distro())+' is deleted</code>.')),
+   step('Delete the rest, if you like','<p>The tools and the downloaded image are still in <code>'+esc(workspace())+'</code>. Delete that folder in File Explorer. If you set up SSH keys, their copies are in <code>'+esc(place('tools'))+'\\.ssh</code>. Save them first.</p>'),
+   step('Remove WSL itself, if nothing else uses it','<p>In the Windows settings open <strong>Apps</strong>, then <strong>Installed apps</strong>, and uninstall <strong>Windows Subsystem for Linux</strong>. Docker Desktop and other programs can need it.</p>')
+  )
+ }
+}
+const groups=[install,after,care]
+const titleOf=id=>typeof pages[id].title==='function'?pages[id].title():pages[id].title
+const option=([page,glyph,title,text])=>'<a href="#'+page+'">'+icon(glyph)+'<span><strong>'+title+'</strong><small>'+text+'</small></span>'+icon('arrowRight','jsy-icon--directional')+'</a>'
+
+// The script reference comes from the Markdown manual, so that it also works offline.
+const categories={linux:'Linux setup',ssh:'SSH',git:'Git',disk:'External disks',recovery:'Backup and recovery',idle:'Keep WSL running',tooling:'Development tools',certificates:'Certificates',setup:'Start'}
+const tools=[...document.querySelector('#wArticles').content.children].map(node=>{
+ const path=node.dataset.path,parts=path.split('/')
+ return {node,path,name:parts.at(-1),title:node.dataset.title,group:parts.length>2?parts[1]:'setup',words:(path+' '+node.dataset.title+' '+node.dataset.summary).toLowerCase()}
+})
+// The manual shows CentOS in D:\WSL as its example. Here the examples follow your choices.
+function yourText(text){
+ return text.replace(/'D:\\WSL\\tools(?:\\([^']*))?'/g,(_,rest)=>quoted(place('tools')+(rest?'\\'+rest:'')))
+  .replaceAll("'D:\\Downloads\\wsl-"+guideVersion+"\\Start.cmd'",()=>project()?quoted(project()+'\\Start.cmd'):"'D:\\Downloads\\wsl-"+guideVersion+"\\Start.cmd'")
+  .replaceAll('-System centos','-System '+(state.system||'centos')).replaceAll('linux\\centos','linux\\'+(state.system||'centos')).replaceAll('CentOS10',distro())
+}
+const pathOf=entry=>entry.path.replace('<system>',state.system||'centos')
+function article(entry){
+ const body=document.createElement('article')
+ body.append(entry.node.cloneNode(true))
+ for(const pre of body.querySelectorAll('pre[data-lang]')){
+  const text=yourText(pre.textContent),lang=pre.dataset.lang,holder=document.createElement('div')
+  holder.innerHTML=lang==='text'?source(text):code(text,lang==='bash'?'linux':'windows')
+  pre.replaceWith(holder.firstElementChild)
+ }
+ for(const node of body.querySelectorAll('p code,li code'))node.textContent=yourText(node.textContent)
+ return '<nav class="jsy-breadcrumbs" aria-label="Place of this script"><ol><li>'+to('scripts','All scripts')+'</li><li>'+categories[entry.group]+'</li><li aria-current="page">'+esc(entry.title)+'</li></ol></nav><h1 class="jsy-developer__title" tabindex="-1">'+esc(entry.title)+'</h1><p>'+icon('file')+' <code>'+esc(pathOf(entry))+'</code></p>'+lead(esc(entry.node.dataset.summary))+body.outerHTML
+}
+const byGroup=wanted=>Object.entries(categories).map(([key,title])=>[title,tools.filter(t=>t.group===key&&t.words.includes(wanted))]).filter(([,items])=>items.length)
+const allScripts=()=>'<h1 class="jsy-developer__title" tabindex="-1">All scripts</h1>'+lead('Each script with its options and examples. The examples follow your choices in the guide.')+
+ byGroup('').map(([title,items])=>part(title,'<nav class="jsy-developer__tasks" aria-label="'+title+'">'+items.map(t=>option(['tool/'+esc(t.path),'file',esc(t.title),esc(t.node.dataset.summary)])).join('')+'</nav>')).join('')
+
+let page='access',scripts=false,entry=null,filter='',saved=true
+function save(){
+ try{localStorage.setItem(store,JSON.stringify(state));saved=true}catch{saved=false}
+}
+function toolList(){
+ find('#wList').innerHTML=byGroup(filter.trim().toLowerCase()).map(([title,items])=>'<details open><summary>'+title+'</summary><div>'+
+  items.map(t=>'<a href="#tool/'+esc(t.path)+'" '+(t===entry?'aria-current="page"':'')+'>'+esc(t.title)+'</a>').join('')+'</div></details>').join('')||'<p>Nothing found</p>'
+}
+function renderNav(){
+ const tab=(target,glyph,label,on)=>'<a href="#'+target+'" '+(on?'aria-current="page"':'')+'>'+icon(glyph)+' '+label+'</a>'
+ find('#wTabs').innerHTML=tab(page,'contents','Guide',!scripts)+tab('scripts','file','All scripts',scripts)
+ find('#wBrowse').innerHTML=icon('contents')+(scripts?' Browse the scripts':' Browse the guide')
+ const pick='<label class="jsy-field"><span class="jsy-field__label">Commands are for</span><select class="jsy-select" data-key="system">'+(state.system?'':'<option value="">Choose a system</option>')+
+  Object.entries(systems).map(([id,s])=>'<option value="'+id+'" '+(id===state.system?'selected':'')+'>'+s.name+'</option>').join('')+'</select></label>'
+ if(scripts){
+  nav.innerHTML=pick+'<label class="jsy-field"><span class="jsy-field__label">Find a script</span><input class="jsy-text-input" id="wFilter" type="search" autocomplete="off" placeholder="Name or topic" value="'+esc(filter)+'"></label><nav class="jsy-project__tree" id="wList" aria-label="Scripts"></nav>'
+  toolList()
+  return
+ }
+ const links=group=>Object.entries(pages).filter(([,p])=>p.group===group).map(([id,p],i)=>'<a href="#'+id+'" '+(id===page?'aria-current="page"':'')+'><span class="jsy-grow">'+(group===install?(i+1)+'. ':'')+p.nav+'</span>'+
+  (done(id)?icon('check')+'<span class="jsy-sr-only">done</span>':'')+'</a>').join('')
+ nav.innerHTML=pick+'<nav class="jsy-project__tree" aria-label="Pages of the guide">'+groups.map(g=>'<details open><summary>'+g+'</summary><div>'+links(g)+'</div></details>').join('')+'</nav>'
+}
+function refresh(){
+ for(const el of root.querySelectorAll('[data-live]'))el.innerHTML=lives[el.dataset.live](...(el.dataset.args||'').split(' ').filter(Boolean))
+ for(const input of panel.querySelectorAll('input[placeholder][data-key]')){
+  if(leaves[input.dataset.key])input.placeholder=workspace()+'\\'+leaves[input.dataset.key]
+ }
+ for(const el of panel.querySelectorAll('[data-problem]')){
+  // An empty field is only a problem for the command that needs it.
+  const k=el.dataset.problem,text=val(k)&&rules[k](k)||''
+  el.textContent=text
+  panel.querySelector('input[data-key="'+k+'"]').setAttribute('aria-invalid',String(!!text))
+ }
+}
+function render(){
+ const p=pages[page]
+ renderNav()
+ if(scripts){panel.innerHTML=entry?article(entry):allScripts();actions.innerHTML='';return}
+ const all=Object.keys(pages).filter(id=>pages[id].group===p.group),now=all.indexOf(page)+1
+ panel.innerHTML=(p.group===install?'<small>'+p.group+', step '+now+' of '+all.length+'</small><progress class="jsy-developer__progress" aria-label="Progress of the installation" value="'+now+'" max="'+all.length+'"></progress>':'<small>'+p.group+', '+esc(sys().name)+' as '+esc(distro())+'</small>')+
+  '<h1 class="jsy-developer__title" tabindex="-1">'+titleOf(page)+'</h1>'+p.body()
+ actions.innerHTML='<p class="jsy-field__error" id="wError" role="alert"></p><div class="jsy-cluster jsy-cluster--between">'+(page==='access'?btn('clear','Clear all choices','jsy-button jsy-button--quiet'):btn('back',icon('arrowLeft','jsy-icon--directional')+' Back'))+
+  (p.next?btn('next',p.next[1]+' '+icon('arrowRight','jsy-icon--directional'),'jsy-button jsy-button--primary'):'')+'</div>'+
+  (saved?'':small('This browser does not let the page save your choices. Keep the tab open until you are done.'))
+ refresh()
+}
+const browse=open=>find('#wBrowse').setAttribute('aria-expanded',String(open))
+function showHash(focus=true){
+ const hash=decodeURIComponent(location.hash.slice(1))
+ entry=tools.find(t=>hash==='tool/'+t.path)||null
+ scripts=!!entry||hash==='scripts'
+ if(Object.hasOwn(systems,hash)){state.system=hash;page='access'}
+ else if(!scripts)page=Object.hasOwn(pages,hash)?hash:Object.hasOwn(pages,state.page)?state.page:'access'
+ if(page!=='access')asked=''
+ // Every other page needs a system. The address goes back too, so that the same link works afterwards.
+ if(!state.system&&!scripts&&page!=='access'){asked=page;page='access';history.replaceState(null,'','#access')}
+ state.page=page
+ save();render();browse(false)
+ if(!focus)return
+ panel.querySelector('h1').focus({preventScroll:true})
+ window.scrollTo(0,0)
+}
+const go=target=>{if(location.hash==='#'+target)showHash();else location.hash=target}
+function next(){
+ const p=pages[page],wrong=firstProblem(p.needs)
+ if(wrong){
+  find('#wError').textContent=wrong
+  const k=p.needs.find(name=>rules[name](name))
+  panel.querySelector('[data-key="'+k+'"]')?.focus()
+  return
+ }
+ (mine().done??={})[page]=true
+ go(p.next[0])
+}
+function download(){
+ const link=document.createElement('a')
+ link.href=URL.createObjectURL(new Blob([settings()],{type:'application/json'}))
+ link.download='setup.json'
+ link.click()
+ setTimeout(()=>URL.revokeObjectURL(link.href),30000)
+}
+async function copy(button){
+ const pre=button.closest('figure').querySelector('pre')
+ try{await navigator.clipboard.writeText(pre.textContent);button.innerHTML=icon('check')+' Copied';button.classList.add('jsy-button--copied')}
+ catch{
+  const range=document.createRange()
+  range.selectNodeContents(pre)
+  getSelection().removeAllRanges()
+  getSelection().addRange(range)
+  button.textContent='Selected, press Ctrl+C'
+ }
+ setTimeout(()=>{button.innerHTML=icon('copy')+' Copy';button.classList.remove('jsy-button--copied')},2400)
+}
+root.addEventListener('click',e=>{
+ const button=e.target.closest('button[data-do]')
+ if(!button)return
+ const id=button.dataset.do
+ if(id==='copy')copy(button)
+ else if(id==='next')next()
+ else if(id==='browse')browse(button.getAttribute('aria-expanded')!=='true')
+ else if(id==='back')history.length>1?history.back():go('access')
+ else if(id==='download')download()
+ else if(id==='clear'){if(confirm('Clear all choices and finished steps in this browser?')){state=fresh();save();render()}}
+})
+root.addEventListener('input',e=>{
+ const input=e.target,k=input.dataset.key
+ if(input.id==='wFilter'){filter=input.value;toolList();return}
+ if(!k)return
+ if(k==='system')state.system=input.value
+ else box(k)[k]=input.type==='checkbox'?input.checked:input.value
+ if(k==='works')(mine().done??={}).install=input.checked
+ save()
+ if(['radio','checkbox','select-one'].includes(input.type)){
+  render()
+  root.querySelector((input.type==='radio'?'input[value="'+input.value+'"]':input.type==='checkbox'?'input':'select')+'[data-key="'+k+'"]')?.focus({preventScroll:true})
+ }else refresh()
+})
+window.addEventListener('hashchange',()=>showHash())
+find('#wBrand').insertAdjacentHTML('afterbegin',icon('terminal'))
+try{state=readState(localStorage.getItem(store))}catch{saved=false}
+showHash(false)
+})()
+</script>
+</body>
+</html>

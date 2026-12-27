@@ -1,0 +1,62 @@
+# Checks the scripts on empty computers. The tests use made-up commands in place of WSL, so no Linux is installed here.
+# The ARM64 computer shows that setup stops on a processor that is not supported, before it downloads or installs anything.
+# It never publishes, tags or commits.
+name: Checks
+
+on:
+  push:
+    branches: [master]
+  pull_request:
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+concurrency:
+  group: ${{ github.workflow }}-${{ github.ref }}
+  cancel-in-progress: true
+
+jobs:
+  linux:
+    name: All checks on Linux
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+      - name: Check the files and run every test
+        run: bash tests/validate.sh
+
+  windows:
+    name: Tests on Windows
+    runs-on: windows-latest
+    timeout-minutes: 20
+    defaults:
+      run:
+        shell: pwsh
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+      - name: Setup
+        run: ./tests/setup.ps1
+      - name: Backup and restore
+        run: ./tests/recovery.ps1
+      - name: The idle setting
+        run: ./tests/idle.ps1
+      - name: The idle setting in the PowerShell of Windows
+        shell: powershell
+        run: ./tests/idle.ps1
+
+  arm:
+    name: Setup stops on ARM64
+    runs-on: windows-11-arm
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+      - name: Open Start and look at what it did
+        shell: pwsh
+        run: ./.github/arm.ps1 -Folder $PWD

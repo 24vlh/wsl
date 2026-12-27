@@ -1,0 +1,76 @@
+# Checks the ZIP of a release that is still a draft, exactly as a person will download it. Start it by hand before you publish.
+# It compares every file with the source of the tag and opens Start on x64 and on ARM64. It changes nothing in the release.
+name: Release files
+
+on:
+  workflow_dispatch:
+    inputs:
+      tag:
+        description: The tag of the release, for example v1.0.0-rc.1
+        required: true
+
+permissions: {}
+
+defaults:
+  run:
+    shell: pwsh
+
+jobs:
+  files:
+    strategy:
+      fail-fast: false
+      matrix:
+        include:
+          - { processor: x64, computer: windows-latest }
+          - { processor: ARM64, computer: windows-11-arm }
+    name: ${{ matrix.processor }}
+    runs-on: ${{ matrix.computer }}
+    timeout-minutes: 15
+    permissions:
+      # GitHub shows a draft only to those who may write. Nothing here writes.
+      contents: write
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          ref: ${{ inputs.tag }}
+          persist-credentials: false
+
+      - name: Download the files and compare them with their list and with the source
+        env:
+          GH_TOKEN: ${{ github.token }}
+          TAG: ${{ inputs.tag }}
+        run: |
+          $release = Join-Path $env:RUNNER_TEMP 'release'
+          $app = Join-Path $env:RUNNER_TEMP 'unpacked'
+          gh release download $env:TAG --repo $env:GITHUB_REPOSITORY --dir $release
+          if ($LASTEXITCODE) { throw 'The files cannot be downloaded.' }
+          $lines = @(Get-Content "$release/SHA256SUMS" | Where-Object { $_ })
+          foreach ($line in $lines) {
+            $hash, $name = $line -split ' [ *]', 2
+            if ((Get-FileHash -LiteralPath "$release/$name").Hash -ne $hash) { throw "$name is not the file in the list." }
+          }
+          $others = @(Get-ChildItem $release -File | Where-Object Name -ne 'SHA256SUMS').Count
+          if ($others -ne $lines.Count) { throw "The release has $others files and the list names $($lines.Count)." }
+          $zip = @(Get-ChildItem $release -Filter *.zip)
+          if ($zip.Count -ne 1) { throw "Expected one ZIP, found $($zip.Count)." }
+          Expand-Archive -LiteralPath $zip[0].FullName -DestinationPath $app
+          $files = @(Get-ChildItem $app -Recurse -File -Force)
+          foreach ($file in $files) {
+            $name = [IO.Path]::GetRelativePath($app, $file.FullName)
+            if ((Get-FileHash -LiteralPath $file.FullName).Hash -ne (Get-FileHash -LiteralPath $name).Hash) { throw "$name differs from the source." }
+          }
+          $named = @(Get-Content workspace-assets.manifest | Where-Object { $_ -and $_ -notlike '#*' }).Count
+          if ($files.Count -ne $named) { throw "The ZIP has $($files.Count) files and its list names $named." }
+          "The ZIP is the one in the list, and its $named files are those of the source." | Tee-Object -Append -FilePath $env:GITHUB_STEP_SUMMARY
+
+      - name: Open Start and look at the plan
+        if: matrix.processor == 'x64'
+        run: |
+          $said = & cmd /c "$(Join-Path $env:RUNNER_TEMP 'unpacked/Start.cmd')" -System debian -DryRun 2>&1 | Out-String
+          $said
+          if ($LASTEXITCODE) { throw "Start ended with code $LASTEXITCODE." }
+          if ($said -notmatch 'Debian 13') { throw 'Start does not show the plan.' }
+
+      - name: Open Start on a processor that is not supported
+        if: matrix.processor == 'ARM64'
+        run: ./.github/arm.ps1 -Folder (Join-Path $env:RUNNER_TEMP 'unpacked')
