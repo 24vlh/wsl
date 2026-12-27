@@ -28,26 +28,23 @@ jobs:
       - name: Check the files and run every test
         run: bash tests/validate.sh
 
+  # Each test is a program of its own, as in tests/validate.sh. A code that a script returns inside a test is not the result of the test.
   windows:
     name: Tests on Windows
     runs-on: windows-latest
     timeout-minutes: 20
-    defaults:
-      run:
-        shell: pwsh
     steps:
       - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
         with:
           persist-credentials: false
       - name: Setup
-        run: ./tests/setup.ps1
+        run: pwsh -NoProfile -NonInteractive -File tests/setup.ps1
       - name: Backup and restore
-        run: ./tests/recovery.ps1
+        run: pwsh -NoProfile -NonInteractive -File tests/recovery.ps1
       - name: The idle setting
-        run: ./tests/idle.ps1
+        run: pwsh -NoProfile -NonInteractive -File tests/idle.ps1
       - name: The idle setting in the PowerShell of Windows
-        shell: powershell
-        run: ./tests/idle.ps1
+        run: powershell -NoProfile -NonInteractive -ExecutionPolicy Bypass -File tests/idle.ps1
 
   arm:
     name: Setup stops on ARM64

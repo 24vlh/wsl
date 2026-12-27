@@ -1,12 +1,16 @@
 #!/usr/bin/env bash
 # Copies scripts/tooling alone into an empty folder and checks it there.
 # Extracted functions call the local stand-ins and read their variables.
-# shellcheck disable=SC2317
+# shellcheck disable=SC2317,SC2329
 set -euo pipefail
 area=$(mktemp -d)
 trap 'rm -rf -- "$area"' EXIT
 cp -r "$(dirname -- "$0")/../scripts/tooling" "$area/tooling"
 tools=$area/tooling
+# A made-up kernel and system, so the test gives the same answer on every Linux, also outside WSL.
+sed -i "s|/etc/os-release|$area/os-release|; s|/proc/sys/kernel/osrelease|$area/kernel|" "$tools"/*.sh
+echo '6.6-microsoft-standard-WSL2' > "$area/kernel"
+printf 'ID=centos\nVERSION_ID="10"\n' > "$area/os-release"
 export HOME=$area
 cd "$area"
 reject() {
@@ -33,8 +37,6 @@ bash "$tools/wsl-test-tooling.sh" --dry-run --project-dir="$area" >/dev/null
 reject 'Project directory not found' bash "$tools/wsl-test-tooling.sh" --dry-run --project-dir="$area/missing"
 
 # Each system gets its own packages through its own package manager. Others are refused.
-sed -i "s|/etc/os-release|$area/os-release|; s|/proc/sys/kernel/osrelease|$area/kernel|" "$tools/tooling-lib.sh"
-echo '6.6-microsoft-standard-WSL2' > "$area/kernel"
 packages() {
   printf 'ID=%s\nVERSION_ID="%s"\n' "$1" "$2" > "$area/os-release"
   bash "$tools/wsl-test-tooling.sh" --dry-run | grep '^system_packages:'
@@ -83,6 +85,7 @@ browser ubuntu no 'download https://dl.google.com/linux/direct/google-chrome-sta
   'install [/var/cache/apt/archives/google-chrome-stable_current_amd64.deb] [libasound2t64] '
 echo '6.6-generic' > "$area/kernel"
 reject 'Run this inside WSL' bash "$tools/wsl-test-tooling.sh" --dry-run
+echo '6.6-microsoft-standard-WSL2' > "$area/kernel"
 
 # Publish the browser setting without an installation.
 (

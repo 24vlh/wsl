@@ -21,3 +21,5 @@ foreach ($system in 'centos', 'ubuntu', 'debian') {
 $text = 'Start stops on ARM64 for all three systems, and nothing was downloaded or installed.'
 $text
 if ($env:GITHUB_STEP_SUMMARY) { $text >> $env:GITHUB_STEP_SUMMARY }
+# The code 1 of Start was expected. Without this line the run would take it over as its own.
+exit 0
