@@ -8,7 +8,8 @@ Copy-Item (Join-Path $PSScriptRoot '../scripts/idle/*') $work
 $script = Join-Path $work 'wsl-idle.ps1'
 $file = Join-Path $work '.wslconfig'
 function Assert($Condition, [string]$Text) { if (!$Condition) { throw "[idle] $Text" } }
-function Invoke-Idle([string]$Action) { $global:LASTEXITCODE = 0; & $script $Action -ConfigFile $file *>&1 | Out-String }
+# Windows PowerShell breaks a line at the width of the window, so a long path would cut a sentence in two.
+function Invoke-Idle([string]$Action) { $global:LASTEXITCODE = 0; & $script $Action -ConfigFile $file *>&1 | Out-String -Width 1000 }
 function Set-Text([string]$Text) { [IO.File]::WriteAllText($file, $Text) }
 function Get-Text { if (Test-Path -LiteralPath $file) { [IO.File]::ReadAllText($file) } else { '(none)' } }
 function Get-Copies { @(Get-ChildItem -LiteralPath $work -Force -Filter '.wslconfig.backup-*') }
