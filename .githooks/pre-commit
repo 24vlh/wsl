@@ -14,10 +14,11 @@ while IFS= read -r -d '' entry; do
   if [[ $path == *.sh || $path == .githooks/pre-commit ]]; then expected=100755; fi
   [[ ${entry%% *} == "$expected" ]] || refuse "Expected a regular file with Git mode $expected" "$path"
   case "$path" in
-    DEFERRED.md|LICENSE|SECURITY.md|CHANGELOG.md|.gitignore|.gitattributes|.githooks/pre-commit) ;;
+    DEFERRED.md|SECURITY.md|CHANGELOG.md|.gitignore|.gitattributes|.githooks/pre-commit) ;;
     .github/arm.ps1|.github/ISSUE_TEMPLATE/config.yml|.github/ISSUE_TEMPLATE/problem.yml|.github/workflows/checks.yml|.github/workflows/release.yml) ;;
-    # The public keys with which Microsoft signs its packages
-    scripts/linux/centos/microsoft.asc|scripts/linux/debian/microsoft.asc|scripts/linux/ubuntu/microsoft.asc) printf '%s\n' "$path" >> "$area/paths" ;;
+    # The public keys with which Microsoft and Anthropic sign their packages
+    scripts/linux/centos/microsoft.asc|scripts/linux/debian/microsoft.asc|scripts/linux/ubuntu/microsoft.asc|\
+    scripts/linux/centos/claude-code.asc|scripts/linux/debian/claude-code.asc|scripts/linux/ubuntu/claude-code.asc) printf '%s\n' "$path" >> "$area/paths" ;;
     tests/*) [[ $path =~ ^tests/[a-z][a-z0-9-]*\.(sh|ps1|py)$ ]] || refuse 'Unexpected file' "$path" ;;
     scripts/*) [[ $path =~ ^scripts/([a-z][a-z0-9-]*/)+[a-z][a-z0-9_-]*\.(sh|ps1|py|psd1)$ ]] || refuse 'Unexpected file' "$path" ;&
     *) printf '%s\n' "$path" >> "$area/paths" ;;

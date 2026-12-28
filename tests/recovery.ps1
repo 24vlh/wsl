@@ -94,7 +94,7 @@ try {
     $home1 = Join-Path $work 'install/Example10'
     $null = New-Item -ItemType Directory $home1
     [IO.File]::WriteAllText((Join-Path $home1 'ext4.vhdx'), 'the system disk')
-    $global:Fake = @{ Calls=[Collections.Generic.List[string]]::new(); Registered=@{ Example10=$home1 }; Running=''; Opened=$false; Gives='all'; Moment=0; Damaged=$false; Offline=$false; Waits=$false; Tar=$good; Fail=''; Code=1; Reason=''; Late=0; Waited=0; Patient=$true; Login='tester'; Answer=''; Disk=$null; Meanwhile={} }
+    $global:Fake = @{ Calls=[Collections.Generic.List[string]]::new(); Registered=@{ Example10=$home1 }; Running=''; Opened=$false; Gives='all'; Moment=0; Damaged=$false; Offline=$false; Waits=$false; Tar=$good; Fail=''; Code=1; Reason=''; Late=0; Waited=0; Patient=$true; Takes='all'; Login='tester'; Answer=''; Disk=$null; Meanwhile={} }
     [IO.File]::AppendAllText((Join-Path $only 'wsl-recovery-lib.ps1'), @'
 
 function Test-WslName([string]$Name) { [bool]$Fake.Registered[$Name] }
@@ -109,6 +109,11 @@ function Get-Registration([string]$Name) {
         $line = $args -join ' '
         $Fake.Calls.Add($line)
         $global:LASTEXITCODE = 0
+        # WSL still works on it and refuses to delete it.
+        if ($args[0] -eq '--unregister' -and $Fake['Busy']) {
+            'An install, uninstall, or conversion is in progress for this distribution. Error code: Wsl/Service/UnregisterDistro/E_ILLEGAL_STATE_CHANGE'
+            $global:LASTEXITCODE = -1; if (!--$Fake.Busy) { $null = . $Fake.Then }; return
+        }
         if ($Fake.Fail -and $line -match $Fake.Fail) {
             if ($Fake.Reason) { $Fake.Reason }
             if ($args[0] -eq '--unregister') { $null = $Fake.Registered.Remove($args[1]) }
@@ -117,7 +122,6 @@ function Get-Registration([string]$Name) {
             return
         }
         switch ($args[0]) {
-            '--import' { Assert (Test-Path -LiteralPath (Split-Path $args[2])) 'WSL cannot find the path'; $Fake.Registered[$args[1]] = $args[2] }
             '--unregister' { Set-Running; [IO.File]::Delete((Join-Path $Fake.Registered[$args[1]] 'ext4.vhdx')); $null = $Fake.Registered.Remove($args[1]) }
             '-d' {
                 if ($line -match ' -u root --cd / --exec id -un 1000$') { 'tester' } elseif ($line -match ' id -un$') { $Fake.Login }
@@ -154,6 +158,21 @@ $out.Write($all, 0, $size); $out.Flush(); exit $(if ($How -eq 'breaks') { 255 } 
 '@)
     $given = $text.Replace('::new(''wsl.exe'', "--export $Distribution -")', '::new(''pwsh'', "-NoProfile -NonInteractive -File `"' + $gives + '`" `"$($Fake.Tar)`" $($Fake.Gives)$($Fake.Calls.Add("--export $Distribution -"); if ($Fake.Opened) { Set-Running Other, Example10 })")')
     Assert ($given -cne $text) 'The place where the script gets the archive from WSL'
+    $text = $given
+    # A restore starts a program of its own too. This one ends at once, or works until somebody ends it.
+    $takes = Join-Path $work 'takes.ps1'
+    [IO.File]::WriteAllText($takes, @'
+[IO.File]::WriteAllText((Join-Path $PSScriptRoot 'words.txt'), ($args[1..($args.Count - 1)] -join ' '))
+if ($args[0] -eq 'works') { [IO.File]::WriteAllText((Join-Path $PSScriptRoot 'process.txt'), "$PID"); Start-Sleep 120 }
+exit $(if ($args[0] -eq 'fails') { 1 } else { 0 })
+'@)
+    function global:Set-Import([string]$Name, [string]$Folder) {
+        Assert (Test-Path -LiteralPath (Split-Path $Folder)) 'WSL cannot find the path'
+        if ($Fake.Takes -ne 'fails') { $Fake.Registered[$Name] = $Folder }
+    }
+    $given = $text.Replace("::new('wsl.exe')", "::new('pwsh'); Set-Import `$Distribution `$InstallDirectory; foreach (`$word in '-NoProfile','-NonInteractive','-File','$takes',`$Fake.Takes) { `$ask.ArgumentList.Add(`$word) }")
+    $given = $given.Replace('if ($run.ExitCode -in 3010', "`$Fake.Calls.Add([IO.File]::ReadAllText('$(Join-Path $work 'words.txt')')); if (`$run.ExitCode -in 3010")
+    Assert ($given.Length -gt $text.Length + 300) 'The place where the script gives the archive to WSL'
     $text = $given
     # Nothing here may reach the real WSL of this computer. A program that the script starts itself does not see the made-up command.
     Assert ($given.Replace("::new('wsl.exe', '--list --running --quiet')", '') -cnotmatch "(::new|Start)\('wsl") 'The script starts WSL in a place that this test does not know'
@@ -224,6 +243,42 @@ $out.Write($all, 0, $size); $out.Flush(); exit $(if ($How -eq 'breaks') { 255 } 
     Assert (!$Fake.Calls.Count) "Something ran for an unfinished one: $($Fake.Calls -join '; ')"
     $said = & $distros -Action Restore -Distribution Copy -Backup $folders[0] -InstallDirectory (Join-Path $work 'copy') *>&1 | Out-String
     Assert ($Fake.Calls[0] -ceq '--unregister Copy' -and $Fake.Calls[1] -clike '--import Copy *' -and $said -match 'Copy is restored') "Restore after a stop: $($Fake.Calls -join '; ') $said"
+    # WSL was still at work. It takes everything back, or it finishes the copy without the login.
+    $again = { & $distros -Action Restore -Distribution Copy -Backup $folders[0] -InstallDirectory (Join-Path $work 'copy') }
+    $Fake.Calls.Clear(); $Fake.Busy, $Fake.Then = 40, { $Fake.Registered.Remove('Copy') }
+    $said = & $again *>&1 | Out-String
+    Assert ($Fake.Calls[0] -ceq '--unregister Copy' -and $Fake.Calls[40] -clike '--import Copy *' -and $said -match 'WSL still works on it[\s\S]*Copy is restored') "Restore while WSL takes it back: $($Fake.Calls -join '; ') $said"
+    $Fake.Busy, $Fake.Then, $Fake.Login = 3, { $Fake.Unfinished = @() }, 'root'
+    Assert-Refused $again 'run: wsl --manage Copy --set-default-user tester'
+    Assert ($Fake.Registered.Copy -and !$Fake.Busy) 'A copy that WSL finished meanwhile was deleted'
+    $Fake.Unfinished = @('Copy'); $Fake.Busy, $Fake.Patient, $Fake.Then = 9, $false, { }
+    Assert-Refused $again 'Deleting what is left of Copy did not work. WSL says: An install'
+    Assert ($Fake.Busy -eq 7) "It waits for ever or gives up at once: $($Fake.Busy)"
+    $Fake.Busy, $Fake.Patient, $Fake.Unfinished = 0, $true, @()
+    $Fake.Calls.Clear()
+    # A finished copy at the same place can be in use. The answer names its login and the missing command, and nothing is changed.
+    foreach ($case in @('root', 'It starts as root. To start it with your own login, run: wsl --manage Copy --set-default-user tester'), @('tester', 'It starts as tester. Start it with: wsl -d Copy')) {
+        $Fake.Login = $case[0]; Assert-Refused $again $case[1]; Assert-Refused $again 'Nothing was changed'
+    }
+    $Fake.Fail, $Fake.Code, $Fake.Reason = ' id -un$', 1, 'The reason of WSL'; Assert-Refused $again 'It is not known which login it starts with'
+    $Fake.Fail, $Fake.Reason, $Fake.Login = '', '', 'tester'
+    Assert (!($Fake.Calls -match '^--(import|unregister|manage|terminate)')) "A finished copy was changed: $($Fake.Calls -join '; ')"
+    $Fake.Takes = 'fails'
+    Assert-Refused { & $distros -Action Restore -Distribution Fails -Backup $folders[0] -InstallDirectory (Join-Path $work 'fails') } 'Restoring did not work. It ended with code 1'
+    $Fake.Takes = 'all'
+    # When the script is stopped in the middle, the program of WSL ends with it, so WSL takes the copy back.
+    $Fake.Takes = 'works'
+    $stopped = [powershell]::Create()
+    $null = $stopped.AddScript({ param($Script, $Backup, $Folder, $State) $global:Fake = $State; function global:wsl.exe {}; function global:Assert {}; function global:Set-Import {}
+        & $Script -Action Restore -Distribution Stopped -Backup $Backup -InstallDirectory $Folder }).AddArgument($distros).AddArgument($folders[0]).AddArgument((Join-Path $work 'stopped')).AddArgument($Fake)
+    $process = Join-Path $work 'process.txt'; $run = $stopped.BeginInvoke()
+    for ($i = 0; !(Test-Path $process) -and $i -lt 300; $i++) { [Threading.Thread]::Sleep(100) }
+    Assert (Test-Path $process) 'The restore never reached WSL'
+    $worker = [Diagnostics.Process]::GetProcessById([int][IO.File]::ReadAllText($process))
+    $stopped.Stop(); $ended = $worker.WaitForExit(5000)
+    if (!$ended) { $worker.Kill() }
+    Assert $ended 'WSL goes on after the restore was stopped'
+    $stopped.Dispose(); [IO.File]::Delete($process); $Fake.Takes = 'all'
     $Fake.Unfinished = @()
     $Fake.Calls.Clear()
     # One file with its SHA-256 beside it

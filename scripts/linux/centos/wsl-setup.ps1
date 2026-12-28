@@ -41,7 +41,7 @@ and 15 if you stopped it.
 The settings come from setup.json in this folder, or from these options:
   -Distribution       Name in WSL. Default $($System.Distribution)
   -LinuxUser          Linux login. Default: your Windows name in lowercase
-  -Access             Core, or Full with Podman, GitHub CLI and Codex. Default Core
+  -Access             Core, or Full with Podman, GitHub CLI, Codex and Claude. Default Core
   -InstallDirectory   Where WSL keeps this distribution
   -ImageDirectory     Where the downloaded image is kept
   -SourceImage        A .wsl file you already have, with -SourceSha256 to check it
@@ -80,7 +80,8 @@ function Install-Wsl {
     if (!(Test-Administrator)) { Say 'Windows asks for your permission now. Choose Yes'; $start.Verb = 'RunAs' }
     try { $run = Start-Process @start } catch { throw 'WSL was not installed, because Windows did not get your permission. Start this again and choose Yes.' }
     $null = $run.Handle
-    $run.WaitForExit()
+    $watch = [Diagnostics.Stopwatch]::StartNew()
+    while (!$run.WaitForExit(20000)) { Say "Still working in its own window, $($watch.Elapsed.ToString('m\:ss')) minutes so far" }
     if ($run.ExitCode -notin 0,3010,1641) { throw "Installing WSL failed with code $($run.ExitCode). To see the reason, open PowerShell as administrator and run: wsl $($words -join ' ')" }
     if ($before) { return }
     Write-Host "`nWSL is installed. Restart Windows now, then start this again. It continues where it stopped." -ForegroundColor Yellow
@@ -151,11 +152,13 @@ function Get-NewImage {
         if ($url -notmatch '^https://') { throw "The image address is not secure: $url" }
         $image = Join-Path $settings.ImageDirectory ($url -split '/')[-1]
         $null = [IO.Directory]::CreateDirectory($settings.ImageDirectory)
+        if ([IO.File]::Exists($image)) { Say 'It is here already. Comparing it with the SHA-256 of its publisher' }
         if (![IO.File]::Exists($image) -or (Get-Sha256 $image) -ne $digest) {
             Say "Downloading $url"
             # A connection that goes silent for a minute counts as broken. Without that limit curl would wait for ever.
             curl.exe --disable --fail --location --proto =https --proto-redir =https --connect-timeout 30 --speed-limit 1 --speed-time 60 --retry 3 --output "$image.part" $url
             if ($LASTEXITCODE) { throw "The download failed with code $LASTEXITCODE. Check your connection and start this again." }
+            Say 'Comparing the download with the SHA-256 of its publisher'
             if ((Get-Sha256 "$image.part") -ne $digest) {
                 [IO.File]::Delete("$image.part")
                 throw 'The downloaded image does not match its published SHA-256. It was deleted. Try again.'
@@ -228,7 +231,7 @@ if ($Action -eq 'Move') {
     Assert-WslReady
     $others = @(Get-RunningName $distro | Where-Object { $_ -ne $distro -and (Get-WslRegistration $_) })
     if ($others) { throw "WSL can move $distro only when no other Linux is running. Running now: $($others -join ', '). Save your work there, close WSL with this command, then run the same again: wsl --shutdown" }
-    Say "Moving $distro from $($from.Folder) to $to. WSL is closed for this"
+    Say "Moving $distro from $($from.Folder) to $to. WSL is closed for this. On another drive this takes minutes, depending on the size"
     Invoke-Wsl 'Closing WSL' @('--shutdown') -Quiet
     Wait-FreeDisk (Join-Path $from.Folder $from.Disk)
     Invoke-Wsl 'Moving the distribution' @('--manage',$distro,'--move',$to)

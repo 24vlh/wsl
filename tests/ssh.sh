@@ -27,7 +27,7 @@ new_home() { HOME="$work/homes/$1"; export HOME; mkdir -p "$HOME"; }
 terminal() {
   local command_line=$1 result=0; shift
   printf '%s\n' "$@" | timeout 60 script -qefc "$command_line" -E never /dev/null > "$work/terminal" || result=$?
-  if grep -Eq 'synthetic (pem|native|wrong)' "$work/terminal"; then fail 'Terminal printed a test passphrase'; fi
+  if grep -Eq 'synthetic (pem|native|wrong|other)' "$work/terminal"; then fail 'Terminal printed a test passphrase'; fi
   return "$result"
 }
 
@@ -74,6 +74,61 @@ cp "$key.pub" "$HOME/.ssh/id_lonely.pub"
 refuses "${setup[@]}" --key=id_lonely < /dev/null
 grep -Fq 'without its private key' "$work/refused"
 ok 'the guided setup creates, registers, loads and shows a key, and never replaces one'
+# Keys that you have already come in from any folder, also when Windows names it. The originals stay as they are.
+new_home 'keys from before'
+saved="$work/new tools" old="$work/old keys"
+mkdir -p "$saved" "$old/.ssh/autoadd"
+# shellcheck disable=SC2317 # The setup calls it.
+wslpath() { [[ $1 == -u && $2 == 'D:\old keys' ]] && echo "$old"; }
+export -f wslpath; export old
+ssh-keygen -q -t ed25519 -C '' -N 'synthetic native' -f "$old/.ssh/id_first"
+ssh-keygen -q -t ed25519 -C '' -N 'synthetic other' -f "$old/.ssh/id_second"
+printf 'only text\n' > "$old/.ssh/notes"
+# shellcheck disable=SC2088
+printf '%s\r\n' '~/.ssh/id_first|github.com|mine' > "$old/.ssh/autoadd/keys.list"
+chmod 644 "$old/.ssh/id_first"
+find "$old" -type f -exec sha256sum {} + > "$work/first"
+from=(setsid -w bash "$folder/ssh-setup.sh" "--assets=$saved" '--from=D:\old keys')
+bring=$(printf 'bash %q --assets=%q --from=%q' "$folder/ssh-setup.sh" "$saved" 'D:\old keys')
+# The key and its server come from the folder. The passphrase is typed once, with a wrong one before it.
+terminal "$bring --key=id_first --host=github.com --id=mine" 'synthetic wrong' 'synthetic native' || { cat "$work/terminal" >&2; fail 'A key from another folder did not come in'; }
+grep -Fq 'Key 1 of 1: id_first' "$work/terminal" || { cat "$work/terminal" >&2; fail 'The question does not name the key'; }
+grep -Fq 'This does not open id_first. Type it again. Tries left: 4' "$work/terminal" || fail 'A wrong passphrase is not named'
+[[ $(grep -c 'Accepted' "$work/terminal") == 1 ]] || fail 'A right passphrase is not confirmed'
+grep -Fq "Still in D:\\old keys: id_second" "$work/terminal" || { cat "$work/terminal" >&2; fail 'The other key is not named'; }
+cmp "$old/.ssh/id_first" "$HOME/.ssh/id_first"
+cmp "$old/.ssh/id_first" "$saved/.ssh/id_first"
+[[ $(stat -c %a "$HOME/.ssh/id_first") == 600 && ! -e $HOME/.ssh/notes ]] || fail 'Copied too much, or others can read the key'
+# Enter alone suggests the key that is not here yet, and another short name for the same server.
+rm -rf "$HOME/.ssh/autoadd/.passphrase.mine.enc"
+terminal "$bring" '' '' '' 'synthetic native' 'synthetic other' || { cat "$work/terminal" >&2; fail 'The second key did not come in'; }
+# shellcheck disable=SC2088
+grep -Fqx '~/.ssh/id_second|github.com|github' "$saved/.ssh/autoadd/keys.list" || { cat "$saved/.ssh/autoadd/keys.list" >&2; fail 'The suggestions for the second key'; }
+[[ $(grep -o 'Key [12] of 2: id_[a-z]*' "$work/terminal" | tr '\n' ' ') == 'Key 1 of 2: id_first Key 2 of 2: id_second ' ]] || { cat "$work/terminal" >&2; fail 'Two keys are not counted'; }
+if grep -q 'Still in' "$work/terminal"; then fail 'It names a key that is here already'; fi
+# A third key for the same server, without a passphrase. Its suggested short name is free.
+mkdir "$old/more"; ssh-keygen -q -t ed25519 -C '' -N '' -f "$old/more/id_third"
+printf '\n\n\n' | setsid -w bash "$folder/ssh-setup.sh" "--assets=$saved" "--from=$old/more" > "$work/setup" 2>&1 || { cat "$work/setup" >&2; fail 'The third key did not come in'; }
+# shellcheck disable=SC2088
+grep -Fqx '~/.ssh/id_third|github.com|github-2' "$saved/.ssh/autoadd/keys.list" || fail 'Two keys for one server get the same short name'
+bash "$folder/ssh-install.sh" --verify > "$work/verify" || { cat "$work/verify" >&2; fail 'The keys from before do not work'; }
+sha256sum -c --status "$work/first" || fail 'An original was changed'
+# What cannot come in says why, and nothing changes.
+find "$HOME/.ssh" "$saved" -type f -exec sha256sum {} + > "$work/first"
+mkdir "$old/empty"; cp "$old/more/id_third.pub" "$old/empty"
+refuses "${setup[@]}" --from="$old/empty" < /dev/null
+grep -Fq 'only its public half' "$work/refused"
+refuses "${setup[@]}" --from="$old/nowhere" < /dev/null
+refuses "${setup[@]}" --from='E:\nowhere' < /dev/null
+grep -Fq 'does not find this folder: E:\nowhere' "$work/refused"
+refuses "${from[@]}" --key=id_nothing < /dev/null
+refuses "${from[@]}" --key-only < /dev/null
+ssh-keygen -q -t ed25519 -C '' -N '' -f "$old/empty/id_third"  <<< y > /dev/null
+refuses setsid -w bash "$folder/ssh-setup.sh" "--assets=$saved" "--from=$old/empty" --key=id_third < /dev/null
+grep -Fq 'Another key named id_third is in ~/.ssh already' "$work/refused"
+sha256sum -c --status "$work/first" || fail 'A refused key changed something'
+unset -f wslpath
+ok 'keys that you have already come in from another folder, each passphrase is typed once, and the originals stay'
 # Only a key, with a name and folder of your own. Nothing is copied, registered or loaded.
 new_home 'only a key'
 only=(setsid -w bash "$folder/ssh-setup.sh" --key-only)
@@ -205,7 +260,7 @@ register() { bash "$folder/ssh-key-register.sh" --assets="$saved" "$@"; }
 register --repair-public --dry-run > "$work/preview"
 [[ ! -e $saved/.ssh/id_ed25519_test.pub ]] || fail 'The preview wrote a file'
 terminal "$(printf 'bash %q --assets=%q --repair-public' "$folder/ssh-key-register.sh" "$saved")" 'synthetic native'
-grep -Fq '[prompt] Passphrase of your key id_ed25519_test' "$work/terminal" || fail 'No passphrase prompt'
+grep -Fq 'Key: id_ed25519_test' "$work/terminal" || fail 'No passphrase prompt'
 ssh-keygen -lf "$saved/.ssh/id_ed25519_test.pub" >/dev/null
 ssh-keygen -q -t ed25519 -C fixture -N '' -f "$source_dir/id_ed25519_extra"
 rm -- "$source_dir/id_ed25519_extra.pub"
@@ -288,7 +343,7 @@ sha256sum "$pem" "$pem.pub" "$native" "$native.pub" "$saved/.ssh/autoadd/keys.li
 prepare_line=$(printf 'bash %q --src=%q' "$folder/wsl-prep-ssh.sh" "$saved")
 install_line=$(printf 'bash %q --install' "$folder/ssh-install.sh")
 if terminal "$prepare_line" 'synthetic wrong'{1..5}; then fail 'PEM accepted a wrong passphrase'; fi
-grep -Fq 'after 5 attempts' "$work/terminal"
+grep -Fq 'after 5 tries' "$work/terminal"
 [[ ! -e $HOME/.ssh/id_ec_test && ! -e $HOME/.ssh/autoadd/.passkey.signing ]]
 mv "$pem.pub" "$HOME/right"
 cp "$native.pub" "$pem.pub"
@@ -298,7 +353,7 @@ grep -Fq 'Mismatched public companion' "$work/terminal"
 mv "$HOME/right" "$pem.pub"
 terminal "$prepare_line" ' synthetic pem '
 if terminal "$install_line" 'synthetic wrong'{1..5}; then fail 'OpenSSH accepted a wrong passphrase'; fi
-grep -Fq 'after 5 attempts' "$work/terminal"
+grep -Fq 'after 5 tries' "$work/terminal"
 [[ ! -e $HOME/.ssh/autoadd/.passkey.extra && ! -e $HOME/.ssh/autoadd/.passphrase.extra.enc ]]
 terminal "$install_line" 'synthetic native'
 bash "$folder/wsl-prep-ssh.sh" --src="$saved" < /dev/null > "$work/prepared"

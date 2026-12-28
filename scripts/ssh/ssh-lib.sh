@@ -17,31 +17,37 @@ ssh_derive() {
   printf '%s\n' "$2" | SSH_ASKPASS_REQUIRE=never setsid -w ssh-keygen -y -f "$1" 2>/dev/null
 }
 
+# ssh_prompt <key file> <name> <tries> [1 when a key without a passphrase is fine] [which one, such as "1 of 2"]
+# The passphrase goes to standard output, so everything for the person goes straight to the terminal.
 ssh_prompt() {
-  local key=$1 id=$2 limit=$3 allow_empty=${4:-0} pass attempt
+  local key=$1 id=$2 limit=$3 allow_empty=${4:-0} which=${5:-} pass left
   # A key without a passphrase needs no question.
   if [[ $allow_empty == 1 ]] && ssh_derive "$key" '' >/dev/null; then return 0; fi
   if ! { : <> /dev/tty; } 2>/dev/null; then
     echo "Unlock $id in an interactive terminal. A passphrase cannot be read here." >&2
     return 1
   fi
-  for ((attempt=1; attempt<=limit; attempt++)); do
-    if ! IFS= read -rsp "[prompt] Passphrase of your key $id (attempt $attempt/$limit): " pass </dev/tty; then
+  printf '\nKey%s: %s\n' "${which:+ $which}" "$id" >/dev/tty
+  for ((left=limit-1; left>=0; left--)); do
+    if ! IFS= read -rsp 'Passphrase (nothing appears while you type): ' pass </dev/tty 2>/dev/tty; then
       printf '\n' >/dev/tty
       echo "Stopped reading the passphrase for $id." >&2
       return 1
     fi
     printf '\n' >/dev/tty
     if [[ -z $pass ]]; then
-      echo "Type the passphrase of $id. For a key without one, end this and add --allow-empty." >&2
+      printf 'Nothing was typed. ' >/dev/tty
+      [[ $allow_empty == 1 ]] || printf 'A key without a passphrase needs --allow-empty. ' >/dev/tty
     elif ssh_derive "$key" "$pass" >/dev/null; then
+      printf 'Accepted.\n' >/dev/tty
       printf '%s' "$pass"
       return 0
     else
-      echo "Could not unlock $id. Check the passphrase and private key format." >&2
+      printf 'This does not open %s. ' "$id" >/dev/tty
     fi
+    if (( left )); then printf 'Type it again. Tries left: %s\n' "$left" >/dev/tty; else printf '\n' >/dev/tty; fi
   done
-  echo "Passphrase did not unlock $id after $limit attempts." >&2
+  echo "$id stays locked after $limit tries. If the passphrase is right, the file may be damaged or in another format." >&2
   return 1
 }
 

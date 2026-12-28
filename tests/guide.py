@@ -21,26 +21,28 @@ def anchor(title):
 
 
 def inline(text):
-    """Only code, bold and links within the manual. Everything else is escaped."""
+    """Only code, bold and links, within the manual or to an https address. Everything else is escaped."""
     def token(match):
         code, strong, label, target = match.groups()
         if code:
             return f"<code>{code}</code>"
         if strong:
             return f"<strong>{strong}</strong>"
-        return f'<a href="MANUAL.md{target}" target="_blank" rel="noopener noreferrer">{label}</a>'
+        if target.startswith("#"):
+            target = "MANUAL.md" + target
+        return f'<a href="{target}" target="_blank" rel="noopener noreferrer">{label}</a>'
 
-    return re.sub(r"`([^`]+)`|\*\*(.+?)\*\*|\[([^\]]+)\]\((#[\w-]+)\)", token, escape(text, quote=False))
+    return re.sub(r"`([^`]+)`|\*\*(.+?)\*\*|\[([^\]]+)\]\((#[\w-]+|https://[\w./-]+)\)", token, escape(text, quote=False))
 
 
-def steps(body, path):
+def parts_of(body, path):
     parts = re.split(r"^##### (.+)\n", body.strip(), flags=re.M)
     if parts[0] or len(parts) < 3:
-        raise SystemExit(f"{path}: the article needs steps that start with #####")
-    yield '<ol class="jsy-steps jsy-steps--list">'
-    for number, (title, text) in enumerate(zip(parts[1::2], parts[2::2]), 1):
-        yield (f'<li><span class="jsy-steps__number">{number}</span><div class="jsy-stack">'
-               f'<h2 class="jsy-developer__subtitle">{inline(title)}</h2>')
+        raise SystemExit(f"{path}: the article needs parts that start with #####")
+    # A reference to look something up. Numbers would say that every part has to be done, one after the other.
+    yield '<div class="jsy-stack">'
+    for title, text in zip(parts[1::2], parts[2::2]):
+        yield f'<section class="jsy-stack"><h2 class="jsy-developer__subtitle">{inline(title)}</h2>'
         blocks = re.split(r"^```(bash|powershell|text)\n(.*?)\n```$", text, flags=re.M | re.S)
         for index in range(0, len(blocks), 3):
             if index:
@@ -53,8 +55,8 @@ def steps(body, path):
                     yield f"<ul>{items}</ul>"
                 else:
                     yield f"<p>{inline(' '.join(part.splitlines()))}</p>"
-        yield "</div></li>"
-    yield "</ol>"
+        yield "</section>"
+    yield "</div>"
 
 
 def articles(source):
@@ -71,7 +73,7 @@ def articles(source):
             raise SystemExit(f"{path}: start the article with **Title**. and one line of text")
         title, summary = intro.groups()
         yield f'<article data-path="{escape(path)}" data-title="{escape(title)}" data-summary="{escape(summary)}">'
-        yield from steps(body[intro.end():], path)
+        yield from parts_of(body[intro.end():], path)
         yield "</article>"
 
 
@@ -133,7 +135,10 @@ def check_look(page):
 def main():
     source = MANUAL.read_text(encoding="utf-8")
     page = PAGE.read_text(encoding="utf-8")
-    version, = re.findall(r"^\*\*Manual version\*\* `(v\d+\.\d+\.\d+)`$", source, re.M)
+    version, = re.findall(r"^\*\*Manual version\*\* `(v\d+\.\d+\.\d+(?:-[a-z0-9.-]+)?)`$", source, re.M)
+    for name in ("MANUAL.md", "README.md"):
+        if ("**This is a preview.**" in (ROOT / name).read_text(encoding="utf-8")) != ("preview" in version):
+            raise SystemExit(f"{name} has to say that this is a preview exactly when the version {version} says so")
     package = next((name for name in sys.argv[1:] if name != "--write"), None)
     expected = swap(page, r'(?<=id="wVersion">)[^<]*', version)
     expected = swap(expected, r"^const guideVersion='[^']*'$", f"const guideVersion='{version}'")

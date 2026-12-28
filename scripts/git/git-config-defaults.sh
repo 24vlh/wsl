@@ -36,6 +36,11 @@ Modes:
   --print, --dry-run    print intended changes without mutating config
 
 Without --name and --email, the script keeps the identity that Git has now.
+
+Everybody who sees a commit sees its name and email, also years later. Both can be private:
+  --name   any name works, such as your user name on GitHub
+  --email  GitHub gives you an address that hides yours, in the form NUMBER+NAME@users.noreply.github.com.
+           It stands on https://github.com/settings/emails under "Keep my email addresses private"
 EOF
 }
 
@@ -186,6 +191,13 @@ echo "Current global user.name : ${CURRENT_NAME:-<not set>}"
 echo "Current global user.email: ${CURRENT_EMAIL:-<not set>}"
 echo
 
+cat <<'EOF'
+Everybody who sees a commit sees this name and email, also years later. Both can be private.
+Name:  any name works, such as your user name on GitHub.
+Email: GitHub gives you an address that hides yours, such as 12345678+name@users.noreply.github.com.
+       It stands on https://github.com/settings/emails under "Keep my email addresses private".
+
+EOF
 read -rp "Name for commits${DEFAULT_NAME:+ [$DEFAULT_NAME]}: " answer
 DEFAULT_NAME="${answer:-$DEFAULT_NAME}"
 read -rp "Email for commits${DEFAULT_EMAIL:+ [$DEFAULT_EMAIL]}: " answer

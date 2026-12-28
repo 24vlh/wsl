@@ -1,5 +1,6 @@
 # One path per line. setup.ps1 copies these files to your PC, and the release ZIP holds the same ones.
 Guide.html
+LICENSE
 MANUAL.md
 README.md
 Start.cmd
@@ -12,6 +13,7 @@ scripts/git/git-lib.sh
 scripts/git/git-signing-setup.sh
 scripts/idle/wsl-idle.ps1
 scripts/linux/centos/bootstrap-wsl.sh
+scripts/linux/centos/claude-code.asc
 scripts/linux/centos/microsoft.asc
 scripts/linux/centos/npm-guard.sh
 scripts/linux/centos/system.psd1
@@ -19,6 +21,7 @@ scripts/linux/centos/system.sh
 scripts/linux/centos/wsl-setup-lib.ps1
 scripts/linux/centos/wsl-setup.ps1
 scripts/linux/debian/bootstrap-wsl.sh
+scripts/linux/debian/claude-code.asc
 scripts/linux/debian/microsoft.asc
 scripts/linux/debian/npm-guard.sh
 scripts/linux/debian/system.psd1
@@ -26,6 +29,7 @@ scripts/linux/debian/system.sh
 scripts/linux/debian/wsl-setup-lib.ps1
 scripts/linux/debian/wsl-setup.ps1
 scripts/linux/ubuntu/bootstrap-wsl.sh
+scripts/linux/ubuntu/claude-code.asc
 scripts/linux/ubuntu/microsoft.asc
 scripts/linux/ubuntu/npm-guard.sh
 scripts/linux/ubuntu/system.psd1

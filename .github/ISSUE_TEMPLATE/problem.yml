@@ -6,7 +6,7 @@ body:
     attributes:
       label: Version of these scripts, Windows and Linux
       description: The command wsl --version shows the version of WSL and Windows.
-      placeholder: 1.0.0-rc.1, Windows 11 25H2, WSL 2.7.1, Debian 13
+      placeholder: 1.0.0-rc.2-preview, Windows 11 25H2, WSL 2.7.1, Debian 13
     validations:
       required: true
   - type: textarea

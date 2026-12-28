@@ -38,7 +38,7 @@ again. It continues where it stopped.
   -System             centos, ubuntu or debian. Default centos
   -Distribution       Name in WSL. Default CentOS10, Ubuntu-26.04 or Debian
   -LinuxUser          Linux login. Default: your Windows name in lowercase
-  -Access             Core, or Full with Podman, GitHub CLI and Codex. Default Core
+  -Access             Core, or Full with Podman, GitHub CLI, Codex and Claude. Default Core
   -Workspace          Folder for everything. Default: WSL and the name, in your user folder
   -KeepDefault        Do not make it the default distribution
 
@@ -134,7 +134,7 @@ function Show-Plan($Plan) {
     $place = @(Get-PlaceText $set)
     Write-Host "`nLinux on Windows`n" -ForegroundColor Cyan
     Write-Host "  1  System       $($systems[$set.System])"
-    Write-Host "  2  Tools        $($set.Access)$(if ($set.Access -eq 'Core') { ': Git, Node.js, Python, C++, PowerShell, a browser for tests' } else { ': Core with Podman, GitHub CLI and Codex' })"
+    Write-Host "  2  Tools        $($set.Access)$(if ($set.Access -eq 'Core') { ': Git, Node.js, Python, C++, PowerShell, a browser for tests' } else { ': Core with Podman, GitHub CLI, Codex and Claude' })"
     Write-Host "  3  Linux login  $($set.LinuxUser)"
     Write-Host "  4  Name in WSL  $($set.Distribution)"
     Write-Host "  5  Folder       $($place[0])"
@@ -190,6 +190,12 @@ function Save-Plan($Plan) {
 function Install-Linux($Plan) {
     if ($Plan.State -notin 'Free','Registered') { throw $Plan.State }
     Save-Plan $Plan
+    # Nothing can start Linux before the restart. This is no fault, so it says only what comes next.
+    if ($wsl -eq 'waits') {
+        Write-Host "`nWindows cannot start Linux yet. Restart Windows and try again with the same command. It continues where it stopped." -ForegroundColor Yellow
+        Write-Host 'If you read this again after the restart, switch on virtualization in the firmware of your computer (BIOS or UEFI) and restart Windows once more.'
+        exit 3010
+    }
     $global:LASTEXITCODE = 0
     & (Join-Path $Plan.Folder 'wsl-setup.ps1') -Action Install -KeepDefault:$KeepDefault
     if ($LASTEXITCODE -eq 3010) { exit 3010 }
@@ -197,15 +203,29 @@ function Install-Linux($Plan) {
 }
 
 if (!$IsWindows -and !($SaveOnly -or $DryRun)) { throw 'Run this in PowerShell 7 on Windows.' }
+# Each line says what is looked at before it begins. So nobody sits in front of an empty window without knowing what happens.
+function Show-Check([string]$What) { Write-Host "  $($What.PadRight(18))" -NoNewline }
 $wsl = if ($IsWindows) {
     & {
         . (Join-Path $PSScriptRoot 'scripts/linux/centos/wsl-setup-lib.ps1')
+        Write-Host "`nLooking at this computer. This changes nothing."
+        Show-Check 'Processor'
         Assert-Processor
+        Write-Host '64-bit Intel or AMD'
+        Show-Check 'WSL'
         $version = Get-WslVersion
-        if (!$version) { 'missing' } elseif ($version -lt $MinimumWsl) { 'old' } elseif (!(Test-VirtualMachine)) { 'waits' } else { "$version" }
+        if (!$version) { Write-Host 'not installed or not ready'; return 'missing' }
+        if ($version -lt $MinimumWsl) { Write-Host 'too old'; return 'old' }
+        Write-Host "$version"
+        Show-Check 'Virtual machines'
+        if (!(Test-VirtualMachine)) { Write-Host 'not before a restart of Windows'; return 'waits' }
+        Write-Host 'work'
+        "$version"
     }
 } else { 'missing' }
+if ($IsWindows) { Show-Check 'These tools' }
 $plan = Get-Plan $chosen
+if ($IsWindows) { Write-Host "$($plan.Changed.Count) files to copy" }
 if ($DryRun) {
     Write-Host "`nFiles to copy: $($plan.Changed.Count)"
     $plan.Changed | ForEach-Object { Write-Host "  $_" }
@@ -247,7 +267,7 @@ while ($true) {
         }
         2 {
             Write-Host "  1  Core: Git, OpenSSH, Python, C++, Node.js with pnpm, TypeScript, Angular CLI, Nest CLI, PowerShell and a browser for tests"
-            Write-Host "  2  Full: Core with Podman for containers, GitHub CLI, Codex CLI with its sandbox, and Cairo"
+            Write-Host "  2  Full: Core with Podman for containers, GitHub CLI, Codex CLI, Claude CLI and Cairo"
             $answer = Read-Choice 'Number' '1','2'
             if ($answer) { $next.Access = 'Core','Full' | Select-Object -Index ([int]$answer - 1) }
         }

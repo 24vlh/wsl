@@ -60,15 +60,8 @@ function Invoke-Data([string]$Folder, [string[]]$Arguments) {
     if ($LASTEXITCODE) { throw 'The Linux part did not finish. The message above says why.' }
 }
 
-# Saves the distribution and returns the SHA-256 of what WSL gave out. WSL hands the archive to this script and not to the drive, so
-# the drive cannot have changed anything yet. Assert-Written compares what the drive has with that.
-function Save-Distribution([string]$File) {
-    $ask = [Diagnostics.ProcessStartInfo]::new('wsl.exe', "--export $Distribution -")
-    $ask.RedirectStandardInput = $ask.RedirectStandardOutput = $ask.RedirectStandardError = $true
-    $hash = [Security.Cryptography.IncrementalHash]::CreateHash('SHA256')
-    $buffer, $size, $shown, $target = [byte[]]::new(4MB), 0L, 0L, $null
-    # While WSL gives out an archive it does not start this Linux, and when its reader is gone it waits for ever. So Windows ends the program
-    # of WSL together with this script, also when somebody ends the script by force. The limit is KILL_ON_JOB_CLOSE.
+# Windows ends this program of WSL together with the script, also when somebody ends the script by force. The limit is KILL_ON_JOB_CLOSE.
+function Join-Script([Diagnostics.Process]$Run) {
     if (!('WslBackup.Job' -as [type])) {
         Add-Type -Namespace WslBackup -Name Job -MemberDefinition @'
 [DllImport("kernel32.dll", CharSet=CharSet.Unicode, ExactSpelling=true)] static extern IntPtr CreateJobObjectW(IntPtr rights, string name);
@@ -83,9 +76,19 @@ public static void Add(IntPtr process) {
 }
 '@
     }
+    if ($IsWindows) { [WslBackup.Job]::Add($Run.Handle) }
+}
+# Saves the distribution and returns the SHA-256 of what WSL gave out. WSL hands the archive to this script and not to the drive, so
+# the drive cannot have changed anything yet. Assert-Written compares what the drive has with that.
+# While WSL gives out an archive it does not start this Linux, and when its reader is gone it waits for ever. So it must not outlive the script.
+function Save-Distribution([string]$File) {
+    $ask = [Diagnostics.ProcessStartInfo]::new('wsl.exe', "--export $Distribution -")
+    $ask.RedirectStandardInput = $ask.RedirectStandardOutput = $ask.RedirectStandardError = $true
+    $hash = [Security.Cryptography.IncrementalHash]::CreateHash('SHA256')
+    $buffer, $size, $shown, $target = [byte[]]::new(4MB), 0L, 0L, $null
     $run = [Diagnostics.Process]::Start($ask)
     try {
-        if ($IsWindows) { [WslBackup.Job]::Add($run.Handle) }
+        Join-Script $run
         $run.StandardInput.Close()
         $said, $from = $run.StandardError.ReadToEndAsync(), $run.StandardOutput.BaseStream
         try {
@@ -147,6 +150,36 @@ function Assert-Archive([string]$File) {
     if ($end -ne 0) { throw "The end of $File is missing." }
 }
 
+# WSL finishes a restore also when the script is gone, and nobody sets the login then. When its program ends, it takes everything back by itself.
+function Import-Distribution([string]$File) {
+    $ask = [Diagnostics.ProcessStartInfo]::new('wsl.exe')
+    foreach ($word in '--import',$Distribution,$InstallDirectory,$File,'--version','2') { $ask.ArgumentList.Add($word) }
+    $run = [Diagnostics.Process]::Start($ask)
+    try {
+        Join-Script $run
+        while (!$run.WaitForExit(200)) { }
+        if ($run.ExitCode -in 3010,1641) { throw 'Restoring needs a restart of Windows. Restart, then start this again.' }
+        if ($run.ExitCode) { throw "Restoring did not work. It ended with code $($run.ExitCode). If WSL gave a reason, it stands above." }
+    } finally {
+        if (!$run.HasExited) { $run.Kill($true); $run.WaitForExit() }
+        $run.Dispose()
+    }
+}
+# WSL can have finished a restore whose script was stopped before it had set the login. Nobody can tell such a Linux from one that is in use.
+# So this says what is there and which login it starts with, and changes nothing.
+function Get-ExistingText([string]$File) {
+    $id = if ([IO.File]::Exists($File)) { [IO.File]::ReadAllText($File).Trim() }
+    $login, $now = 'NAME', ''
+    try {
+        $now = Invoke-Wsl 'Asking which login it starts with' @('-d',$Distribution,'--cd','/','--exec','id','-un') -Answer -Again $Distribution
+        if ($now -eq 'root' -and $id -match '^[1-9]\d*$') { $login = Invoke-Wsl 'Looking up your login' @('-d',$Distribution,'-u','root','--cd','/','--exec','id','-un',$id) -Answer -Again $Distribution }
+    } catch { }
+    "$Distribution is already in $InstallDirectory. A restore that was stopped can have left it, or somebody uses it. Nothing was changed."
+    if (!$now) { "It is not known which login it starts with. To see it, run: wsl -d $Distribution --exec id -un" }
+    elseif ($now -ne 'root' -or $id -eq '0') { "It starts as $now. Start it with: wsl -d $Distribution" }
+    else { "It starts as root. To start it with your own login, run: wsl --manage $Distribution --set-default-user $login" }
+    'To restore this backup beside it, choose another name and another folder.'
+}
 # WSL starts a restored system as root. The backup knows the number of the login that it had. At the end the system itself
 # says who it starts as, because its own wsl.conf can name a login too.
 function Restore-Login([string]$File) {
@@ -198,9 +231,12 @@ if ($Action -eq 'Restore') {
     if (!(Test-VirtualMachine)) { throw 'Windows cannot start Linux yet. Restart Windows and start this again. If it still fails, switch on virtualization in the firmware (BIOS or UEFI).' }
     $file = Find-Archive
     $InstallDirectory = Get-FullPath $InstallDirectory '-InstallDirectory'
-    # The same command again finishes a restore that broke off. While WSL still works on it, WSL refuses to delete it.
+    # The same command again finishes a restore that broke off.
     $again = $current -and $current.Unfinished -and $current.Folder -eq $InstallDirectory
-    if ($current -and !$again) { throw "WSL already has a distribution named $Distribution. Choose another name." }
+    if ($current -and !$again) {
+        if ($current.Folder -eq $InstallDirectory) { throw ((Get-ExistingText "$file.login") -join "`n") }
+        throw "WSL already has a distribution named $Distribution. Choose another name."
+    }
     if (!$again -and ([IO.File]::Exists($InstallDirectory) -or ([IO.Directory]::Exists($InstallDirectory) -and [IO.Directory]::GetFileSystemEntries($InstallDirectory)))) { throw "$InstallDirectory is not empty. Choose a new folder. If a restore that broke off has left something there, delete it." }
     Write-Host "Restoring $file as $Distribution in $InstallDirectory"
     Assert-Space $InstallDirectory ([IO.FileInfo]::new($file).Length) $file
@@ -208,12 +244,21 @@ if ($Action -eq 'Restore') {
     Assert-Archive $file
     if ($DryRun) { Write-Host 'The backup is good. Nothing was changed.'; return }
     if ($again) {
-        Write-Host "Windows stopped while WSL restored or deleted $Distribution. Deleting what is left"
-        Invoke-Wsl "Deleting what is left of $Distribution" @('--unregister',$Distribution) -Quiet
+        # After a stop WSL takes everything back by itself, on a busy computer for more than a minute. Another window can also finish it.
+        # As long as WSL works on it, WSL refuses to delete it. Then this waits and looks again.
+        Write-Host "A restore of $Distribution was stopped. Deleting what is left"
+        $watch, $told = [Diagnostics.Stopwatch]::StartNew(), $false
+        for (; $current = Get-Registration $Distribution; Start-Sleep 2) {
+            if (!$current.Unfinished) { throw ((Get-ExistingText "$file.login") -join "`n") }
+            $run = Read-Wsl @('--unregister',$Distribution)
+            if (!$run.Code -or !(Get-Registration $Distribution)) { break }
+            if ($run.Reason -notmatch 'E_ILLEGAL_STATE_CHANGE' -or $watch.Elapsed.TotalSeconds -ge $WslPatience) { throw "Deleting what is left of $Distribution did not work. $($run.Reason)" }
+            if (!$told) { Write-Host 'WSL still works on it. This waits until it is done.'; $told = $true }
+        }
     }
     # WSL itself creates only the last folder of the path.
     $null = [IO.Directory]::CreateDirectory($InstallDirectory)
-    Invoke-Wsl 'Restoring' @('--import',$Distribution,$InstallDirectory,$file,'--version','2')
+    Import-Distribution $file
     Restore-Login "$file.login"
     Write-Host "$Distribution is restored. Start it with: wsl -d $Distribution" -ForegroundColor Green
     Write-Host 'If you use external disks, connect them again and turn Auto-mount on again.'

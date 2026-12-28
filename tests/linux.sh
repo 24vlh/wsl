@@ -12,7 +12,7 @@ systems=(centos ubuntu debian)
 for system in "${systems[@]}"; do
   cp -r -- "$root/scripts/linux/$system" "$work/only $system"
   # Only the two system files may differ.
-  for file in bootstrap-wsl.sh npm-guard.sh microsoft.asc wsl-setup.ps1 wsl-setup-lib.ps1; do
+  for file in bootstrap-wsl.sh npm-guard.sh microsoft.asc claude-code.asc wsl-setup.ps1 wsl-setup-lib.ps1; do
     cmp "$root/scripts/linux/centos/$file" "$work/only $system/$file" || fail "Copy your change in $file to all three systems."
   done
   env -i PATH=/usr/bin:/bin bash "$work/only $system/bootstrap-wsl.sh" --help | grep -q -- '--user=NAME'
@@ -260,7 +260,15 @@ if declare -f add_source >/dev/null; then
       rm -f "$AREA/sources"
       add_repositories full
       grep -Fxq nodesource "$AREA/sources"
+      grep -Fxq claude-code "$AREA/sources"
     done
+    # A login with a Claude CLI of its own needs no second one.
+    mkdir -p "$AREA/.local/bin"; printf '#!/bin/sh\n' >"$AREA/.local/bin/claude"; chmod +x "$AREA/.local/bin/claude"
+    rm "$AREA/sources"
+    add_repositories full
+    grep -Fxq github-cli "$AREA/sources"
+    if grep -Fxq claude-code "$AREA/sources"; then exit 1; fi
+    rm -r "$AREA/.local"
     rm "$AREA/sources"
     installed='install ok installed 20.19.2+dfsg-1'
     refused add_repositories full
@@ -358,6 +366,25 @@ assert [row['state'] for row in rows if row['state'] in ('finished', 'stopped', 
 assert bool(rows[-1]['code']) == (last != 'finished')
 PYTHON
   }
+  # The Claude CLI comes with the full tools, unless this login has its own.
+  own="$run/home"
+  mkdir -p "$own/.local/bin"
+  : >"$run/manager"
+  # shellcheck disable=SC2016 # The program expands these.
+  asks='user_home() { echo "$RUN/home"; }; install_missing() { say "Asks for $*"; }'
+  expect 0 '"state":"finished"' ACCESS=full CHANGE="$asks"
+  grep -q 'Asks for core full claude-code$' "$run/said" || { cat "$run/said" >&2; fail "$system does not install the Claude CLI."; }
+  printf '#!/bin/sh\n' >"$own/.local/bin/claude"; chmod +x "$own/.local/bin/claude"
+  expect 0 '"state":"finished"' ACCESS=full CHANGE="$asks"
+  grep -q 'Asks for core full$' "$run/said" || fail "$system installs a second Claude CLI."
+  # A command that says nothing for minutes. A sign of life comes once a minute, and here a minute is short.
+  mkdir "$run/quick"
+  printf '#!/bin/sh\nexec /usr/bin/sleep 0.1\n' >"$run/quick/sleep"
+  chmod +x "$run/quick/sleep"
+  echo '/usr/bin/sleep 1' >"$run/manager"
+  # shellcheck disable=SC2016 # The program expands these.
+  expect 0 '"state":"finished"' CHANGE='PATH=$RUN/quick:$PATH'
+  grep -q 'Still working. Minutes in this command so far: 0' "$run/said" || fail "$system is silent while a long command works."
   echo 'echo "(1/4): one.rpm"; echo "(4/4): two.rpm"; echo "  Preparing   :         1/1"; echo "  Installing  : one   1/2"; echo "  Installing  : two   2/2"; echo "  Verifying  : one   1/2"
     echo "dlstatus:3:50.5:Retrieving"; echo "pmstatus:one:100.0:Installed"' >"$run/manager"
   expect 0 '"message":"A \"quoted\" \\ check"'

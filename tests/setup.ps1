@@ -33,7 +33,8 @@ function Start-Process([string]$FilePath, $ArgumentList, $Verb, [switch]$PassThr
     if ($Fake.Refuse) { throw 'The operation was canceled by the user.' }
     if ($ArgumentList -contains '--install' -and !$Fake.Code) { $Fake.Status = 0 }
     if ($ArgumentList -contains '--update' -and !$Fake.Code) { $Fake.Version = '2.6.3.0' }
-    [pscustomobject]@{ ExitCode=$Fake.Code; Handle=1 } | Add-Member -PassThru ScriptMethod WaitForExit { }
+    $Fake.Long = 2
+    [pscustomobject]@{ ExitCode=$Fake.Code; Handle=1 } | Add-Member -PassThru ScriptMethod WaitForExit { !$Fake.Long-- }
 }
 function Get-WslRegistration([string]$Name) { if ($Fake.Registered[$Name]) { [pscustomobject]@{ Folder=$Fake.Registered[$Name]; Version=$Fake.Kind; Login=[int]$Fake.Logins[$Name]; Disk='ext4.vhdx'; Unfinished=$Name -in $Fake['Unfinished']; Missing=$Name -in $Fake['Missing'] } } }
 '@)
@@ -41,8 +42,13 @@ function Get-WslRegistration([string]$Name) { if ($Fake.Registered[$Name]) { [ps
         $distro = $data.Distribution
         $image = [Text.Encoding]::UTF8.GetBytes("image of $name")
         $digest = [Convert]::ToHexString([Security.Cryptography.SHA256]::HashData($image))
-        $global:Fake = @{ Calls=[Collections.Generic.List[string]]::new(); Registered=@{}; Logins=@{}; Kind=2; Machines=$true; Service=$true; Computer='x64-based PC'; Version='2.6.3.0'; Status=0; Fail=''; Code=1; Reason=''; Late=0; Slow=$false; Moment=0; Admin=$false; Refuse=$false; Login='tester'; Running=@(); Image=$image; Waited=0; Patient=$false; Downloads=0; Digest=$digest; List=$data }
-        function global:Get-Service([string]$Name) { if ($Name -eq 'vmcompute' -and $Fake.Service) { [pscustomobject]@{ Name=$Name; Status='Stopped' } } }
+        $global:Fake = @{ Calls=[Collections.Generic.List[string]]::new(); Registered=@{}; Logins=@{}; Kind=2; Machines=$true; Service=$true; Computer='x64-based PC'; Version='2.6.3.0'; Status=0; Ancient=$false; Long=0; Fail=''; Code=1; Reason=''; Late=0; Slow=$false; Moment=0; Admin=$false; Refuse=$false; Login='tester'; Running=@(); Image=$image; Waited=0; Patient=$false; Downloads=0; Digest=$digest; List=$data }
+        function global:Get-Service([string[]]$Name) {
+            if ('vmcompute' -in $Name -and $Fake.Service) { [pscustomobject]@{ Name='vmcompute'; Status='Stopped' } }
+            if ('LxssManager' -in $Name -and $Fake.Ancient) { [pscustomobject]@{ Name='LxssManager'; Status='Running' } }
+        }
+        # The list of Windows with the version of WSL that is installed
+        function global:Get-ItemProperty([string]$Path, [string]$Name) { if ($Path -like '*\Lxss\MSI' -and $Fake.Status -ne 1) { [pscustomobject]@{ Version=$Fake.Version } } }
         function global:Get-CimInstance { [pscustomobject]@{ HypervisorPresent=$Fake.Machines; SystemType=$Fake.Computer } }
         function global:wsl.exe {
             $line = $args -join ' '
@@ -98,8 +104,14 @@ function Get-WslRegistration([string]$Name) { if ($Fake.Registered[$Name]) { [ps
         $Fake.Refuse = $false
         Assert-Refused { & $script -Action Install @place } 'Installing WSL failed with code 1'
         Assert-Refused { & $script -Action Configure @place } 'WSL is not installed or not ready. Run this and choose Yes when Windows asks'
+        # The wsl.exe of Windows asks for a key as long as WSL is missing, and nobody would see the question. So it is only started in its own window.
+        Assert (!($Fake.Calls -notmatch '^window ')) "$name starts wsl.exe although WSL is missing: $($Fake.Calls -join '; ')"
+        $Fake.Ancient = $true
+        Assert-Refused { & $script -Action Configure @place } 'too old'
+        $Fake.Ancient = $false
         $Fake.Code = 0
         $said = & $script -Action Install @place *>&1 | Out-String
+        Assert (($said -split 'Still working in its own window, 0:0\d minutes so far').Count -eq 3) "$name does not show that it is still installing: $said"
         Assert ($LASTEXITCODE -eq 3010 -and $said -match 'Restart Windows now, then start this again' -and $Fake.Calls -ccontains 'window RunAs --install --no-distribution') "$name installation of WSL: $said"
         $Fake.Machines = $false
         Assert-Refused { & $script -Action Install @place } 'Restart Windows and try again'
@@ -324,6 +336,7 @@ function Get-WslRegistration([string]$Name) { if ($Fake.Registered[$Name]) { [ps
     $tools = Join-Path $place 'tools'
     $said = & $menu -System debian -Workspace $place -LinuxUser tester -DryRun *>&1 | Out-String
     Assert (![IO.Directory]::Exists($place) -and $said -match 'WSL 2.6.3 is ready') "A dry run wrote files or shows no WSL: $said"
+    Assert ($said -match 'Looking at this computer[\s\S]*Processor[\s\S]*Intel or AMD[\s\S]*WSL\s+2\.6\.3\s+Virtual machines\s+work\s+These tools\s+\d+ files to copy') "Start does not show its checks: $said"
     foreach ($name in $names) { Assert ($said -match "(?m)^  $([regex]::Escape($name))\s*$") "The preview does not name $name" }
     & $menu -System debian -Workspace $place -LinuxUser tester -SaveOnly *>&1 | Out-Null
     foreach ($name in $names) { Assert ((Get-FileHash (Join-Path $tools $name)).Hash -eq (Get-FileHash (Join-Path $project $name)).Hash) "Not copied: $name" }
@@ -404,19 +417,22 @@ function Get-WslRegistration([string]$Name) { if ($Fake.Registered[$Name]) { [ps
     $Answers.Enqueue('Q')
     $said = & $menu -System centos -Workspace (Join-Path $work 'early') *>&1 | Out-String
     Assert ($said -match 'Restart Windows first, then open Start again' -and $said -notmatch 'is ready') "Start before the restart: $said"
-    Assert-Refused { & $menu -System centos -Workspace (Join-Path $work 'early') -LinuxUser tester -Install } 'Restart Windows and try again'
+    $said = & $menu -System centos -Workspace (Join-Path $work 'early') -LinuxUser tester -Install *>&1 | Out-String
+    Assert ($LASTEXITCODE -eq 3010 -and $said -match 'Restart Windows and try again with the same command' -and [IO.File]::Exists((Join-Path $work 'early/tools/Guide.html'))) "Installation before the restart: $said"
     Assert (!$Fake.Downloads) 'Start downloads before the restart'
     $Fake.Service = $true
     # Without WSL it says so first, installs it and ends with the code for a restart.
     $Fake.Status = 1
     $Fake.Admin = $true
+    $Fake.Calls.Clear()
     $said = & $menu -System centos -Workspace (Join-Path $work 'fresh') -LinuxUser tester -Install *>&1 | Out-String
+    Assert (!($Fake.Calls -notmatch '^window ')) "Start starts wsl.exe although WSL is missing: $($Fake.Calls -join '; ')"
     Assert ($LASTEXITCODE -eq 3010 -and $said -match 'is missing and is installed first' -and $said -match 'Restart Windows now' -and $said -notmatch 'Optional next steps') "Start without WSL: $said"
     $Answers.Enqueue('Q')
     $said = & $menu -System centos -Workspace (Join-Path $work 'never') *>&1 | Out-String
     Assert ($said -match 'Nothing was changed' -and ![IO.Directory]::Exists((Join-Path $work 'never'))) 'Cancel'
     Write-Host '[setup][OK] Start: copy, keep, remember, settings file, one screen, install, repair, restart and cancel'
 } finally {
-    'Get-CimInstance','Get-Service','wsl.exe','curl.exe','Invoke-RestMethod','Read-Host' | ForEach-Object { Remove-Item "Function:$_" -ErrorAction Ignore }
+    'Get-CimInstance','Get-Service','Get-ItemProperty','wsl.exe','curl.exe','Invoke-RestMethod','Read-Host' | ForEach-Object { Remove-Item "Function:$_" -ErrorAction Ignore }
     Remove-Item -Recurse -Force $work
 }

@@ -21,7 +21,7 @@ Run this as root in $SYSTEM_NAME on WSL 2:
 
 linux  Only Linux itself: all updates, the Linux login, systemd and the prompt. Core or full can follow later.
 core   Linux plus build tools, Git, Node.js with pnpm, PowerShell and a browser for tests. The default.
-full   Core plus Podman, the GitHub CLI and the Codex CLI with its sandbox.
+full   Core plus Podman, the GitHub CLI, the Codex CLI and the Claude CLI.
 The user gets sudo without a password. SSH keys and Git signing have their own scripts.
 
 Single tools for --tools: git, node, python (with pip and venv), podman and build (C and C++ compiler with make). They come
@@ -194,6 +194,8 @@ esac
 
 as_user() { su - "$user" -c "$1" 3>&- 9>&-; }
 user_home() { getent passwd "$user" | cut -d: -f6; }
+# A Claude CLI that this login installed by itself updates itself. A second one beside it would only confuse.
+own_claude() { [[ -x $(user_home)/.local/bin/claude ]]; }
 use_pnpm() {
   export PNPM_HOME=$pnpm_home PNPM_STORE_DIR=$pnpm_home/store NPM_CONFIG_STORE_DIR=$pnpm_home/store
   export COREPACK_ENABLE_DOWNLOAD_PROMPT=0 PATH=/usr/local/bin:$pnpm_home/bin:$pnpm_home:/usr/bin:/bin:/usr/sbin:/sbin
@@ -226,11 +228,20 @@ guard() {
   done
 }
 
+# Some commands say nothing for minutes. Then this shows once a minute that the work goes on.
+alive() {
+  local from=$SECONDS
+  trap '' INT
+  while kill -0 "$$" 2>/dev/null && command sleep 60 >/dev/null 2>&1 3>&- 5>&- 9>&-; do
+    say "Still working. Minutes in this command so far: $(((SECONDS - from) / 60))"
+  done
+}
+
 # try <command...>. The output stays visible, and the errors are kept to find the reason. The command runs in the
 # background and in its own session: Ctrl+C is answered at once and does not break an installation in the middle.
 try() {
   # shellcheck disable=SC2016 # The new shell expands these. It writes its number down and becomes the command.
-  local code child asked beside='' start=(setsid -w sh -c 'echo "$$" >"$0"; exec "$@"' "$work/pid")
+  local code child asked beside=() start=(setsid -w sh -c 'echo "$$" >"$0"; exec "$@"' "$work/pid")
   rm -f "$work/pid" "$work/offline"
   if $events; then
     { trap '' INT; { "${start[@]}" "$@" 2>&1 1>&5 5>&- 3>&- 9>&- | tee "$work/last" >&2; } 5>&1 | progress; } &
@@ -238,19 +249,19 @@ try() {
     { trap '' INT; { "${start[@]}" "$@" 2>&1 1>&5 5>&- 3>&- 9>&- | tee "$work/last" >&2; } 5>&1; } &
   fi
   child=$!
+  alive </dev/null 3>&- 9>&- &
+  beside=("$!")
   if [[ $1 == apt-get || $1 == dnf ]]; then
     guard </dev/null >/dev/null 2>&1 3>&- 9>&- &
-    beside=$!
+    beside+=("$!")
   fi
   while :; do
     asked=$stops code=0
     wait "$child" || code=$?
     (( asked != stops )) || break
   done
-  if [[ -n $beside ]]; then
-    kill "$beside" 2>/dev/null || true
-    wait "$beside" 2>/dev/null || true
-  fi
+  kill "${beside[@]}" 2>/dev/null || true
+  wait "${beside[@]}" 2>/dev/null || true
   cat "$work/last" >>"$work/errors"
   return "$code"
 }
@@ -562,6 +573,8 @@ check_all() {
     check 'GitHub CLI' gh --version
     check 'Python environments and Cairo' python3 -c 'import venv, ctypes; ctypes.CDLL("libcairo.so.2")'
     check 'Codex and its sandbox' codex_sandbox
+    # shellcheck disable=SC2016 # The user's shell expands these.
+    check 'Claude CLI' as_user 'PATH=$HOME/.local/bin:$PATH; claude --version'
   fi
 }
 
@@ -687,6 +700,7 @@ if [[ $access != linux ]]; then
   add_repositories "$access"
   packages=("${CORE_PACKAGES[@]}")
   [[ $access == core ]] || packages+=("${FULL_PACKAGES[@]}")
+  [[ $access == core ]] || own_claude || packages+=(claude-code)
   install_missing "${packages[@]}"
   setup_command_names
   next node 'Node.js tools'

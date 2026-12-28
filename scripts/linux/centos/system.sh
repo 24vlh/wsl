@@ -16,7 +16,7 @@ CORE_PACKAGES=(
   libXi libXrandr libxshmfence libXtst libdrm liberation-fonts mesa-libGL nss nss-tools
   nss-softokn nss-softokn-freebl pango
 )
-FULL_PACKAGES=(podman bubblewrap cairo gh)
+FULL_PACKAGES=(podman bubblewrap socat cairo gh)
 declare -A TOOL_PACKAGES=([git]=git [node]='nodejs nodejs-npm' [python]='python3 python3-pip' [podman]=podman [build]='gcc-c++ make')
 declare -A TOOL_OPTIONS=()
 
@@ -96,5 +96,17 @@ gpgkey=file://$key"
   fi
   if [[ $1 == full && ! -f /etc/yum.repos.d/gh-cli.repo ]]; then
     dnf_run config-manager --add-repo https://cli.github.com/packages/rpm/gh-cli.repo
+  fi
+  # Anthropic's key comes with this folder too.
+  if [[ $1 == full ]] && ! own_claude && ! grep -qs '^baseurl=https://downloads.claude.ai/' /etc/yum.repos.d/*.repo; then
+    key=/etc/pki/rpm-gpg/RPM-GPG-KEY-Claude-Code
+    install -m 644 "$here/claude-code.asc" "$key"
+    put_file /etc/yum.repos.d/claude-code.repo 644 "[claude-code]
+name=Claude Code
+baseurl=https://downloads.claude.ai/claude-code/rpm/stable
+enabled=1
+gpgcheck=1
+repo_gpgcheck=1
+gpgkey=file://$key"
   fi
 }

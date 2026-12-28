@@ -18,20 +18,28 @@ function Test-Administrator {
     ([Security.Principal.WindowsPrincipal][Security.Principal.WindowsIdentity]::GetCurrent()).IsInRole([Security.Principal.WindowsBuiltInRole]::Administrator)
 }
 
-# Nothing if WSL is not installed. Asks for the status first: without WSL, other commands offer to install it. The status looks
-# at every distribution, so it fails with WSL's own code -1 for a moment while another one is deleted. Then it is asked again.
+# Nothing if WSL is not installed. Windows has a wsl.exe of its own. As long as WSL is missing, every command of it, also --status, asks whether
+# to install WSL and waits for a key. Here nobody would see that question. So Windows' own list of what is installed comes first, and wsl.exe
+# is started only when WSL is in it. An older kind of WSL is not in the list but has a service. It is too old in any case.
+# The status looks at every distribution, so it fails with WSL's own code -1 for a moment while another one is deleted. Then it is asked again.
 function Get-WslVersion {
     $PSNativeCommandUseErrorActionPreference = $false
+    $entry = Get-ItemProperty 'HKLM:\SOFTWARE\Microsoft\Windows\CurrentVersion\Lxss\MSI' -Name Version -ErrorAction Ignore
+    if (!$entry -or "$($entry.Version)" -notmatch '^\d+\.\d+\.\d+') {
+        if (Get-Service LxssManager,WSLService -ErrorAction Ignore) { return [version]'0.0' }
+        return
+    }
+    $version = [version]$Matches[0]
     if (!(Get-Command wsl.exe -ErrorAction Ignore)) { return }
     for ($try = 1; ; $try++) {
         $said = @(& wsl.exe --status 2>&1 | Where-Object { "$_".Trim() }) -join ' '
         if ($LASTEXITCODE -ne -1 -or $try -eq 10) { break }
+        if ($try -eq 1) { Write-Host 'WSL is busy. Asking it again for up to 10 seconds.' }
         Start-Sleep 1
     }
     if ($LASTEXITCODE -eq -1) { Write-Host "WSL says: $said" }
     if ($LASTEXITCODE) { return }
-    if ((& wsl.exe --version 2>&1) -join "`n" -match '(\d+\.\d+\.\d+)') { return [version]$Matches[1] }
-    [version]'0.0'
+    $version
 }
 
 # >>> Asking WSL. The libraries of the setup and of the backup hold the same lines, because each folder works alone.

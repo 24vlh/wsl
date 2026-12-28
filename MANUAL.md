@@ -1,6 +1,8 @@
 # Install and look after Linux on Windows
 
-**Manual version** `v1.0.0`
+**Manual version** `v1.0.0-rc.2-preview`
+
+**This is a preview.** Nobody has tested it from start to end on Windows yet. Use it where nothing depends on it. The [page with all releases](https://github.com/24vlh/wsl/releases) has the tested version, `v1.0.0-rc.1`.
 
 These tools install CentOS Stream 10, Ubuntu 26.04 LTS or Debian 13 in WSL 2, set them up for development and help you look after them. The [interactive guide](Guide.html) covers the same steps and writes every command with your own names and folders. Open it from the extracted ZIP in any browser. It works offline. Use this manual if you prefer plain text.
 
@@ -10,10 +12,10 @@ You need Windows 11 on a 64-bit Intel or AMD processor. PCs with an ARM processo
 
 ### 1. Get the ZIP
 
-Download the ZIP and `SHA256SUMS` from the [latest release](https://github.com/24vlh/wsl/releases/latest). Compare the SHA-256 of the ZIP with the line in `SHA256SUMS` and stop if they differ. Then right-click the ZIP and choose **Extract All**.
+Download the ZIP and `SHA256SUMS` from the [page with all releases](https://github.com/24vlh/wsl/releases). Compare the SHA-256 of the ZIP with the line in `SHA256SUMS` and stop if they differ. Then right-click the ZIP and choose **Extract All**.
 
 ```powershell
-(Get-FileHash 'D:\Downloads\wsl-v1.0.0.zip').Hash
+(Get-FileHash 'D:\Downloads\wsl-v1.0.0-rc.2-preview.zip').Hash
 ```
 
 ### 2. Install Linux
@@ -30,14 +32,14 @@ Type a number to change a line. Press Enter to install. It takes 5 to 30 minutes
 
 - If PowerShell 7 is missing, Start asks whether to install it.
 - If WSL is missing, Windows asks for your permission. Afterwards restart Windows and open **Start** again.
-- The official image is downloaded and its SHA-256 is checked. Then six numbered steps run in Linux. Step 4, the packages, is the longest and can look idle for a few minutes. You are not asked anything.
+- The official image is downloaded and its SHA-256 is checked. Then six numbered steps run in Linux. Step 4, the packages, is the longest. When a command there takes long, the window says every minute that it is still working. You are not asked anything.
 - At the end this distribution restarts once. The last line of the checks says **is ready. All checks passed**.
 
 **If it stops,** read the first error and fix its reason, for example the network. Then open Start again. It continues where it stopped.
 
 The new system becomes your default, so `wsl` alone opens it. The first time, Ubuntu may ask whether it may send data about your system to Canonical. Answer `y` or `n`. Nothing here depends on it.
 
-**Core** has your own Linux login, Git, OpenSSH, Python 3, C++ build tools, Node.js with pnpm, TypeScript, the Nest CLI and the Angular CLI, PowerShell and a browser for tests. `npm`, `npx` and `yarn` are switched off. Use `pnpm`, and `pnpm dlx` in place of `npx`. **Full** adds Podman, the GitHub CLI, the Codex CLI with its sandbox, and Cairo.
+**Core** has your own Linux login, Git, OpenSSH, Python 3, C++ build tools, Node.js with pnpm, TypeScript, the Nest CLI and the Angular CLI, PowerShell and a browser for tests. `npm`, `npx` and `yarn` are switched off. Use `pnpm`, and `pnpm dlx` in place of `npx`. **Full** adds Podman, the GitHub CLI, the Codex CLI with its sandbox, the Claude CLI, and Cairo. If your login has its own Claude CLI in `~/.local/bin`, it stays and no second one is installed. To sign in, run `codex login` and `claude`. Each needs an account with its maker.
 
 **About sudo without a password.** Your Linux login can use `sudo` without a password. Every program that runs under it can change the whole Linux system. Use a Windows account that only you control.
 
@@ -46,7 +48,7 @@ The new system becomes your default, so `wsl` alone opens it. The first time, Ub
 The same in one command, for example with everything in `D:\WSL`. Add `-KeepDefault` to keep the default distribution you have, or replace `-Install` with `-DryRun` to only look. All options are listed under [the script](#setupps1).
 
 ```powershell
-& 'D:\Downloads\wsl-v1.0.0\Start.cmd' -System centos -Workspace 'D:\WSL' -Access Core -Install
+& 'D:\Downloads\wsl-v1.0.0-rc.2-preview\Start.cmd' -System centos -Workspace 'D:\WSL' -Access Core -Install
 ```
 
 ### 4. What you can set up next
@@ -90,6 +92,30 @@ Extract the newer ZIP into a new folder and run its Start with the tools folder 
 - [Back up an external disk](#scriptsrecoverywsl-disk-backupps1) with its own script.
 - **Get back one file:** restore the backup as a copy with a new name. In File Explorer open **Linux**, then the copy, then `home`, and copy the file to its old place. Afterwards [remove the copy](#scriptsrecoverywsl-backupps1) with `-Action Remove` and **its** name. It asks you to type that name.
 
+### Save single folders and bring them back
+
+This puts folders of Linux into one file on Windows, with their owners, rights and links, for example your projects or the settings of a program for another computer. Close the programs that use the folders first. The drive `E:` of Windows is `/mnt/e` in Linux. After `-C` stands the folder that contains them, then their names. A dot in place of the names takes everything.
+
+```powershell
+wsl -d CentOS10 -u root --exec tar --acls --xattrs --numeric-owner -czpf '/mnt/e/Backups/alex-2027-01-01.tar.gz' -C '/home/alex' 'projects' '.gitconfig'
+```
+
+Take a new file name each time, because a file with this name is replaced without a question. Compare the file with the folders. No message means that they are equal:
+
+```powershell
+wsl -d CentOS10 -u root --exec tar --acls --xattrs --numeric-owner -dzf '/mnt/e/Backups/alex-2027-01-01.tar.gz' -C '/home/alex'
+```
+
+To bring them back, here or in the Linux of another computer, name the folder that gets them. Files that are there already stay. Leave out `--skip-old-files` to replace them.
+
+```powershell
+wsl -d CentOS10 -u root --exec tar --acls --xattrs --numeric-owner --skip-old-files -xzpf '/mnt/e/Backups/alex-2027-01-01.tar.gz' -C '/home/alex'
+```
+
+- **The chats and settings of Codex and Claude** are `.codex`, `.claude` and `.claude.json`. The file then holds your sign-in too, so keep it where only you can read it.
+- **Linux does not find the drive,** if you connected it after Linux started. For the drive `E:` run `wsl -d CentOS10 -u root --exec mount -m -t drvfs E: /mnt/e` once.
+- **Each file keeps the number of its owner.** The first login of a Linux has the number 1000. If `id -u` shows another one on the new computer, run for example `sudo chown -R "$(id -u):$(id -g)" ~/projects` there.
+
 ### Go on with a new computer or a new Windows
 
 Keep four things on another drive: the ZIP of these tools, a [backup of Linux](#scriptsrecoverywsl-backupps1), a [backup of each external disk](#scriptsrecoverywsl-disk-backupps1) and the file `setup.json` from `scripts\linux\<system>` in the tools folder. It holds your choices: the system, its name, your login and the folders. The guide writes these commands with your choices. On the new Windows:
@@ -97,7 +123,7 @@ Keep four things on another drive: the ZIP of these tools, a [backup of Linux](#
 - Extract the ZIP and put `setup.json` into that folder, beside Start. Then only save the tools. Start alone would install a new Linux.
 
 ```powershell
-& 'D:\Downloads\wsl-v1.0.0\Start.cmd' -SaveOnly
+& 'D:\Downloads\wsl-v1.0.0-rc.2-preview\Start.cmd' -SaveOnly
 ```
 
 - Install WSL, if this Windows does not have it. Then restart Windows.
@@ -156,7 +182,7 @@ Every folder in `scripts` works on its own. You can copy one folder to another c
 Without an option it shows what you chose the last time. Nothing changes until you press Enter.
 
 ```powershell
-& 'D:\Downloads\wsl-v1.0.0\Start.cmd'
+& 'D:\Downloads\wsl-v1.0.0-rc.2-preview\Start.cmd'
 ```
 
 ##### Or do it without questions
@@ -164,7 +190,7 @@ Without an option it shows what you chose the last time. Nothing changes until y
 `-Install` installs at once. `-DryRun` only shows what would happen, with every file that would be copied. `-SaveOnly` saves the tools and the choices, so that you can install later.
 
 ```powershell
-& 'D:\Downloads\wsl-v1.0.0\Start.cmd' -System centos -Workspace 'D:\WSL' -Access Core -DryRun
+& 'D:\Downloads\wsl-v1.0.0-rc.2-preview\Start.cmd' -System centos -Workspace 'D:\WSL' -Access Core -DryRun
 ```
 
 ##### Options
@@ -174,7 +200,7 @@ Without an option it shows what you chose the last time. Nothing changes until y
 - `-Distribution` is the name in WSL, `-LinuxUser` your Linux login and `-Access` is `Core` or `Full`.
 - `-KeepDefault` leaves your default distribution as it is.
 - `-ConfigFile` reads the choices from a `setup.json`. Options on the command line win over it. A `setup.json` beside Start is used without this option, unless you name a system, a distribution or a folder.
-- After installing WSL itself it ends with code 3010. Restart Windows, then run the same command again.
+- When Windows has to restart first, for example after WSL was installed, it ends with code 3010. Restart Windows, then run the same command again.
 
 ### `scripts/linux/<system>/wsl-setup.ps1`
 
@@ -301,7 +327,7 @@ pwsh -NoProfile -ExecutionPolicy Bypass -File 'D:\WSL\tools\scripts\recovery\wsl
 
 **Use an external disk**. Creates, connects and disconnects a disk file on Windows that keeps your projects apart from the Linux system.
 
-##### Create a new disk
+##### A. Create a new disk
 
 It makes a new file and never touches an existing one. The file starts small and grows up to the size you give. If other people have an account on this computer, put the file into your own user folder. In a folder such as `D:\WSL`, Windows usually lets every account change it.
 
@@ -309,7 +335,7 @@ It makes a new file and never touches an existing one. The file starts small and
 pwsh -NoProfile -ExecutionPolicy Bypass -File 'D:\WSL\tools\scripts\disk\wsl-disk.ps1' create 'D:\WSL\disks\projects.vhdx' -Folder /projects -SizeGB 50 -Distribution CentOS10 -AutoMount on
 ```
 
-##### Connect a disk you have
+##### B. Connect a disk you have
 
 The disk stays connected until you disconnect it or restart WSL or Windows. With `-AutoMount on` it also comes back after a restart.
 
@@ -413,17 +439,33 @@ External disks stay connected without this setting.
 
 **Set up an SSH key**. Creates a key or uses the one you have, keeps a copy for the next installation and loads it whenever you open Linux.
 
-##### Set up
+##### A. Create a new key
 
-It asks for the key, the server and a short name. Press Enter for the suggestion. An existing key is never replaced, and nothing is sent anywhere.
+It asks for the name of the key, the server and a short name. Press Enter for the suggestion. A key of that name that is in Linux already is used and never replaced, and nothing is sent anywhere.
 
 ```bash
 bash scripts/ssh/ssh-setup.sh --assets="$PWD"
 ```
 
+##### B. Use a key you already have
+
+Name the folder on Windows that holds the key, for example from another computer or a backup. It lists the private keys there and asks which one you want. The key is copied, and the original stays. For several keys run it once for each.
+
+```bash
+bash scripts/ssh/ssh-setup.sh --assets="$PWD" --from='E:\Backup\.ssh'
+```
+
+##### The files and names of a key
+
+- **Private key:** a file without an ending, for example `id_ed25519_work`. Its first line has the words `BEGIN` and `PRIVATE KEY`. Give it to nobody.
+- **Public key:** the same name with `.pub`. The server gets this one. If the file is missing, the command works it out from the private key and shows it.
+- **Name of the files:** letters, digits, dots, hyphens and underscores. You can rename a key, as long as both files keep the same name.
+- **Short name:** what you type in place of the server, for example `git@github:owner/project.git`. Two keys for the same server need two short names, such as `github` and `github-work`.
+- **A key from PuTTY** ends in `.ppk`. Open it in PuTTYgen and export it as an OpenSSH key first.
+
 ##### Give the public key to the server
 
-At the end it shows your public key. On GitHub add it under Settings, SSH and GPG keys. The other file, without `.pub`, is private. Never share it.
+At the end it shows your public key. On GitHub add it under Settings, SSH and GPG keys.
 
 ##### Another key, another server or a new installation
 
@@ -461,7 +503,18 @@ The tools folder now holds copies of your private keys in `.ssh`. Keep it privat
 
 ### `scripts/ssh/wsl-prep-ssh.sh`
 
-**Copy saved SSH keys into Linux**. Copies the registered keys from the tools folder into your Linux home folder, also after a reinstall.
+**Copy saved SSH keys into Linux**. Copies the keys that these tools saved from the tools folder into your Linux home folder, also after a reinstall.
+
+##### What it needs
+
+The tools folder has a folder `.ssh` with the keys, and in it `autoadd\keys.list`. [Set up an SSH key](#scriptssshssh-setupsh) makes both, so for a key from elsewhere use that script with `--from`. The list has one line for each key: the file, the server and the short name.
+
+```text
+~/.ssh/id_ed25519|github.com|github
+~/.ssh/id_ed25519_work|server.example.com|work
+```
+
+If you write the list yourself, each file that it names has to lie in `.ssh` beside the folder `autoadd`. The `.pub` files are welcome and not needed.
 
 ##### Copy
 
@@ -481,7 +534,7 @@ Continue with [loading the keys](#scriptssshssh-installsh).
 
 ##### Install
 
-It asks for the passphrase of each key and saves it encrypted in Linux, together with the file that opens it. So whoever has this Linux or a backup of it can use the keys. The passphrase still protects the copies in the tools folder. Add `--allow-empty` if a key has none.
+It asks for the passphrase of each key and names the key, for example `Key 1 of 2: id_ed25519`. Nothing appears while you type. It saves the passphrase encrypted in Linux, together with the file that opens it. So whoever has this Linux or a backup of it can use the keys. The passphrase still protects the copies in the tools folder. Add `--allow-empty` if a key has none.
 
 ```bash
 bash scripts/ssh/ssh-install.sh --install
@@ -507,6 +560,10 @@ bash scripts/ssh/ssh-install.sh --reinstall --yes
 
 **Set up Git**. Sets your name and email for commits and three common defaults: a new repository starts with the branch `main`, `git pull` puts your commits after the new ones without a merge, and it sets unfinished changes aside meanwhile.
 
+##### Keep your name and email private
+
+Everybody can read the name and the email in the commits that you publish. Any name works, also a nickname. GitHub gives you an address that hides yours: open [your email settings](https://github.com/settings/emails), turn on **Keep my email addresses private** and copy the address that it shows, such as `12345678+alex@users.noreply.github.com`. Turn on **Block command line pushes that expose my email** too. This counts for new commits. Earlier ones keep their name and address.
+
 ##### Look first
 
 ```bash
@@ -518,7 +575,7 @@ bash scripts/git/git-config-defaults.sh --print
 Use `--advanced-defaults` for more settings, or no option at all to be asked.
 
 ```bash
-bash scripts/git/git-config-defaults.sh --defaults --name='Alex Example' --email='alex@example.com'
+bash scripts/git/git-config-defaults.sh --defaults --name='Alex Example' --email='12345678+alex@users.noreply.github.com'
 ```
 
 ### `scripts/git/git-signing-setup.sh`
@@ -664,9 +721,19 @@ Read the first error, not the last one. The scripts say what to do next. Opening
 
 [Start](#2-install-linux) installs it. Choose **Yes** when Windows asks for permission, then restart Windows. If that fails, open PowerShell as administrator and run `wsl --install --no-distribution`. That window stays open and shows the reason.
 
-### Windows cannot start virtual machines yet
+### Windows cannot start Linux or virtual machines yet
 
 Restart Windows if you have not done that since WSL was installed. If it still fails, switch on virtualization in the firmware of your computer. The setting is often called Intel VT-x, AMD-V or SVM. Then run Prepare and restart Windows. If your computer is itself a virtual machine, its host has to allow nested virtualization.
+
+### Failed to configure network, falling back to Consomme
+
+WSL could not set up its usual network, called NAT, and uses another one, called Consomme. It decides this each time it starts. These tools and an update of the packages do not change it.
+
+- Linux is usually online all the same.
+- A website that runs in Linux may not open in Windows at `localhost`. We saw this with WSL 3.0.5.
+- Restart Windows. If the message comes back, run `wsl --update` in PowerShell and restart Windows once more.
+
+The reason is not known in every case. Microsoft has an [open report about it](https://github.com/microsoft/WSL/issues/42313).
 
 ### The file is not digitally signed
 

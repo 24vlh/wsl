@@ -43,10 +43,10 @@ pwsh -NoProfile -NonInteractive -Command '
 
 # The file list, the release ZIP and the guide
 diff -u <(grep -v '^#' workspace-assets.manifest) \
-  <({ printf '%s\n' Guide.html MANUAL.md README.md Start.cmd setup.ps1 workspace-assets.manifest; find scripts -type f ! -name setup.json; } | LC_ALL=C sort) ||
+  <({ printf '%s\n' Guide.html LICENSE MANUAL.md README.md Start.cmd setup.ps1 workspace-assets.manifest; find scripts -type f ! -name setup.json; } | LC_ALL=C sort) ||
   fail 'workspace-assets.manifest does not name the same files as the folders'
 # Setup is the same for every system. What differs is in system.sh and system.psd1.
-for file in bootstrap-wsl.sh microsoft.asc npm-guard.sh wsl-setup.ps1 wsl-setup-lib.ps1; do
+for file in bootstrap-wsl.sh claude-code.asc microsoft.asc npm-guard.sh wsl-setup.ps1 wsl-setup-lib.ps1; do
   for system in ubuntu debian; do cmp "scripts/linux/centos/$file" "scripts/linux/$system/$file" || fail "$file differs in $system"; done
 done
 # A download that goes silent has to end. curl alone waits for ever.

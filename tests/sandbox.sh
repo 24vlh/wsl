@@ -38,7 +38,7 @@ for folder in "${!tests[@]}"; do
     name=${file##*/}
     case $name in
       *-lib.sh|*-lib.ps1|system.sh|*.psd1|*.py) continue ;;  # Loaded by the scripts beside them
-      microsoft.asc) continue ;;  # The key for Microsoft's packages
+      microsoft.asc|claude-code.asc) continue ;;  # The keys for the packages of Microsoft and Anthropic
       npm-guard.sh) continue ;;  # Answers as npm itself. tests/linux.sh runs it.
       *.sh) help=$(cd / && env -i HOME="$area" PATH="$PATH" bash "$file" --help) || fail "Help of $folder/$name" ;;
       *.ps1) help=$(cd / && env -i HOME="$area" PATH="$PATH" pwsh -NoProfile -NonInteractive -File "$file" -Help) || fail "Help of $folder/$name" ;;

@@ -459,8 +459,27 @@ ensure_public_companion() {
   log "repaired missing public key companion: $public_key"
 }
 
+# The key files whose passphrase has to be typed, so that each question can say how many there are.
+locked_keys() {
+  local key id
+  while IFS='|' read -r key _ id; do
+    [[ $FORCE_REENCRYPT == 1 || ! -f $AUTO_DIR/.passphrase.$id.enc ]] || continue
+    key=${key/#\~/$USER_HOME}
+    chmod 600 "$key"
+    if [[ $ALLOW_EMPTY == 1 ]] && ssh_derive "$key" '' >/dev/null; then continue; fi
+    printf '%s\n' "$key"
+  done < "$PARSED_KEYS_FILE" | sort -u
+}
+
 create_or_reencrypt_artifacts() {
-  local key_path host id
+  local key_path host id locked count asked=0
+  # One key can belong to several servers. It is typed once.
+  local -A typed=()
+  locked=$(locked_keys)
+  count=$(grep -c . <<< "$locked" || true)
+  if (( count )); then
+    { printf '\nLinux needs the passphrase of each saved key once. Then it remembers it.\n' >/dev/tty; } 2>/dev/null || true
+  fi
   while IFS='|' read -r key_path host id; do
     local key="$key_path"
     key="${key/#\~/$USER_HOME}"
@@ -474,7 +493,13 @@ create_or_reencrypt_artifacts() {
     # Validate the input before creating or replacing either saved artifact.
     local P derived
     if [ "$FORCE_REENCRYPT" -eq 1 ] || [ ! -f "$passenc" ]; then
-      P="$(ssh_prompt "$key" "${key##*/}" "$AUTH_RETRY_LIMIT" "$ALLOW_EMPTY")"
+      if [[ -n ${typed[$key]+typed} ]]; then
+        P=${typed[$key]}
+      else
+        if grep -Fxq -- "$key" <<< "$locked"; then asked=$((asked + 1)); fi
+        P="$(ssh_prompt "$key" "${key##*/}" "$AUTH_RETRY_LIMIT" "$ALLOW_EMPTY" "$asked of $count")"
+        typed[$key]=$P
+      fi
       if [[ -f $key.pub ]]; then
         derived=$(ssh_derive "$key" "$P") || die "could not read private key for id=$id"
         ssh_same_public "$derived" "$key.pub" || die "public key companion does not match private key for id=$id"

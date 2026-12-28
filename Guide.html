@@ -29,10 +29,10 @@
 <noscript>Open <a href="MANUAL.md">the manual</a> or enable JavaScript to use this guide. It works offline.</noscript>
 <div id="wsGuide" class="jsy-project jsy-developer">
  <header class="jsy-project__header">
-  <div class="jsy-cluster" id="wBrand"><strong>Linux on Windows</strong><span class="jsy-badge jsy-badge--outlined" id="wVersion">v1.0.0</span></div>
+  <div class="jsy-cluster" id="wBrand"><strong>Linux on Windows</strong><span class="jsy-badge jsy-badge--outlined" id="wVersion">v1.0.0-rc.2-preview</span></div>
   <div class="jsy-cluster">
    <a href="MANUAL.md" rel="noopener noreferrer" target="_blank">Manual as text</a>
-   <a class="jsy-button" href="https://github.com/24vlh/wsl/releases/latest" target="_blank" rel="noopener noreferrer">Latest release</a>
+   <a class="jsy-button" href="https://github.com/24vlh/wsl/releases" target="_blank" rel="noopener noreferrer">All releases</a>
   </div>
  </header>
  <nav class="jsy-project__tabs" id="wTabs" aria-label="Parts of the guide"></nav>
@@ -50,136 +50,136 @@
 </div>
 <template id="wArticles">
 <article data-path="setup.ps1" data-title="Install Linux and save the tools" data-summary="Shows your choices, copies the tools to a folder on your PC and installs Linux. Start opens it.">
-<ol class="jsy-steps jsy-steps--list">
-<li><span class="jsy-steps__number">1</span><div class="jsy-stack"><h2 class="jsy-developer__subtitle">Choose on one screen</h2>
+<div class="jsy-stack">
+<section class="jsy-stack"><h2 class="jsy-developer__subtitle">Choose on one screen</h2>
 <p>Without an option it shows what you chose the last time. Nothing changes until you press Enter.</p>
-<pre data-lang="powershell">&amp; 'D:\Downloads\wsl-v1.0.0\Start.cmd'</pre>
-</div></li>
-<li><span class="jsy-steps__number">2</span><div class="jsy-stack"><h2 class="jsy-developer__subtitle">Or do it without questions</h2>
+<pre data-lang="powershell">&amp; 'D:\Downloads\wsl-v1.0.0-rc.2-preview\Start.cmd'</pre>
+</section>
+<section class="jsy-stack"><h2 class="jsy-developer__subtitle">Or do it without questions</h2>
 <p><code>-Install</code> installs at once. <code>-DryRun</code> only shows what would happen, with every file that would be copied. <code>-SaveOnly</code> saves the tools and the choices, so that you can install later.</p>
-<pre data-lang="powershell">&amp; 'D:\Downloads\wsl-v1.0.0\Start.cmd' -System centos -Workspace 'D:\WSL' -Access Core -DryRun</pre>
-</div></li>
-<li><span class="jsy-steps__number">3</span><div class="jsy-stack"><h2 class="jsy-developer__subtitle">Options</h2>
-<ul><li><code>-System</code> is <code>centos</code>, <code>ubuntu</code> or <code>debian</code>.</li><li><code>-Workspace</code> is the folder for everything. <code>-ToolsDirectory</code>, <code>-InstallDirectory</code> and <code>-ImageDirectory</code> replace single folders in it.</li><li><code>-Distribution</code> is the name in WSL, <code>-LinuxUser</code> your Linux login and <code>-Access</code> is <code>Core</code> or <code>Full</code>.</li><li><code>-KeepDefault</code> leaves your default distribution as it is.</li><li><code>-ConfigFile</code> reads the choices from a <code>setup.json</code>. Options on the command line win over it. A <code>setup.json</code> beside Start is used without this option, unless you name a system, a distribution or a folder.</li><li>After installing WSL itself it ends with code 3010. Restart Windows, then run the same command again.</li></ul>
-</div></li>
-</ol>
+<pre data-lang="powershell">&amp; 'D:\Downloads\wsl-v1.0.0-rc.2-preview\Start.cmd' -System centos -Workspace 'D:\WSL' -Access Core -DryRun</pre>
+</section>
+<section class="jsy-stack"><h2 class="jsy-developer__subtitle">Options</h2>
+<ul><li><code>-System</code> is <code>centos</code>, <code>ubuntu</code> or <code>debian</code>.</li><li><code>-Workspace</code> is the folder for everything. <code>-ToolsDirectory</code>, <code>-InstallDirectory</code> and <code>-ImageDirectory</code> replace single folders in it.</li><li><code>-Distribution</code> is the name in WSL, <code>-LinuxUser</code> your Linux login and <code>-Access</code> is <code>Core</code> or <code>Full</code>.</li><li><code>-KeepDefault</code> leaves your default distribution as it is.</li><li><code>-ConfigFile</code> reads the choices from a <code>setup.json</code>. Options on the command line win over it. A <code>setup.json</code> beside Start is used without this option, unless you name a system, a distribution or a folder.</li><li>When Windows has to restart first, for example after WSL was installed, it ends with code 3010. Restart Windows, then run the same command again.</li></ul>
+</section>
+</div>
 </article>
 <article data-path="scripts/linux/&lt;system&gt;/wsl-setup.ps1" data-title="Install, update and check Linux" data-summary="Installs one system in WSL and keeps it in order. Each system has its own folder with this script.">
-<ol class="jsy-steps jsy-steps--list">
-<li><span class="jsy-steps__number">1</span><div class="jsy-stack"><h2 class="jsy-developer__subtitle">Install or continue</h2>
+<div class="jsy-stack">
+<section class="jsy-stack"><h2 class="jsy-developer__subtitle">Install or continue</h2>
 <p><code>Install</code> does everything, also after a restart or an interruption. Run it again to continue. While Linux is being set up, Ctrl+C ends it after the current step, so that nothing is left half done.</p>
 <pre data-lang="powershell">pwsh -NoProfile -ExecutionPolicy Bypass -File 'D:\WSL\tools\scripts\linux\centos\wsl-setup.ps1' -Action Install</pre>
-</div></li>
-<li><span class="jsy-steps__number">2</span><div class="jsy-stack"><h2 class="jsy-developer__subtitle">Update and verify</h2>
+</section>
+<section class="jsy-stack"><h2 class="jsy-developer__subtitle">Update and verify</h2>
 <pre data-lang="powershell">pwsh -NoProfile -ExecutionPolicy Bypass -File 'D:\WSL\tools\scripts\linux\centos\wsl-setup.ps1' -Action Update
 pwsh -NoProfile -ExecutionPolicy Bypass -File 'D:\WSL\tools\scripts\linux\centos\wsl-setup.ps1' -Action Verify</pre>
-</div></li>
-<li><span class="jsy-steps__number">3</span><div class="jsy-stack"><h2 class="jsy-developer__subtitle">Options</h2>
+</section>
+<section class="jsy-stack"><h2 class="jsy-developer__subtitle">Options</h2>
 <ul><li><code>Check</code> shows whether WSL is ready, and <code>Prepare</code> only installs or updates WSL itself. WSL 2.4.4 or newer is needed.</li><li><code>Download</code> only loads the installation file and checks it. If the publisher's server does not answer later, <code>Install</code> uses this file after checking it again.</li><li><code>Configure</code> repairs an installed system, and <code>Move</code> moves it to the folder in <code>-InstallDirectory</code>.</li><li>The choices come from <code>setup.json</code> in the same folder. Without that file, add <code>-Distribution</code>, <code>-LinuxUser</code>, <code>-Access</code>, <code>-InstallDirectory</code> and <code>-ImageDirectory</code>.</li><li><code>-SourceImage</code> uses a <code>.wsl</code> file you already have. Add the SHA-256 from its publisher with <code>-SourceSha256</code>.</li><li>A new system becomes your default distribution. <code>-KeepDefault</code> leaves the default as it is. A repair never changes it.</li><li>Your own programs can run the Linux part directly. <code>bash bootstrap-wsl.sh --help</code> explains its events and exit codes, and how to install only Linux itself without the developer tools.</li><li>To add single tools without the rest, run <code>bash bootstrap-wsl.sh --user=NAME --tools=git,node</code> as root in the folder of your system. You can name <code>git</code>, <code>node</code>, <code>python</code>, <code>podman</code> and <code>build</code>. Tools that are there already and your settings stay as they are. <code>--have</code> shows which of the five are there.</li><li>On a very busy computer, WSL can answer too late. The script then says so and asks again for up to five minutes.</li><li>Before Configure changes <code>/etc/wsl.conf</code>, it saves the old file beside it.</li><li><code>Configure</code> also sets up a supported system that you installed yourself. Add <code>-Distribution</code>, <code>-LinuxUser</code> and <code>-InstallDirectory</code> with its name, your login and its folder. If the folder is wrong, the message names the right one. Your files, your password and your package sources stay. Your login can then use <code>sudo</code> without the password.</li></ul>
-</div></li>
-</ol>
+</section>
+</div>
 </article>
 <article data-path="scripts/recovery/wsl-backup.ps1" data-title="Back up or restore Linux" data-summary="Saves a whole distribution in one file, restores it under a new name, prepares a reinstall or removes it.">
-<ol class="jsy-steps jsy-steps--list">
-<li><span class="jsy-steps__number">1</span><div class="jsy-stack"><h2 class="jsy-developer__subtitle">Back up</h2>
+<div class="jsy-stack">
+<section class="jsy-stack"><h2 class="jsy-developer__subtitle">Back up</h2>
 <p>Save your work and close your Linux programs first. The command stops the distribution at once. Every backup gets its own folder with the date and time.</p>
 <p>The script computes the SHA-256 of what WSL gives out before the drive gets it. Then it reads the finished file from the drive and compares. If the drive has something else, you get an error, and the folder keeps the ending <code>.partial</code>.</p>
 <pre data-lang="powershell">pwsh -NoProfile -ExecutionPolicy Bypass -File 'D:\WSL\tools\scripts\recovery\wsl-backup.ps1' -Action Backup -Distribution CentOS10 -BackupDirectory 'E:\Backups'</pre>
-</div></li>
-<li><span class="jsy-steps__number">2</span><div class="jsy-stack"><h2 class="jsy-developer__subtitle">Check a backup</h2>
+</section>
+<section class="jsy-stack"><h2 class="jsy-developer__subtitle">Check a backup</h2>
 <pre data-lang="powershell">pwsh -NoProfile -ExecutionPolicy Bypass -File 'D:\WSL\tools\scripts\recovery\wsl-backup.ps1' -Action Verify -Backup 'E:\Backups\CentOS10-20270101-120000'</pre>
-</div></li>
-<li><span class="jsy-steps__number">3</span><div class="jsy-stack"><h2 class="jsy-developer__subtitle">Restore as a copy</h2>
+</section>
+<section class="jsy-stack"><h2 class="jsy-developer__subtitle">Restore as a copy</h2>
 <p>The name and folder have to be new. Nothing is replaced. The copy starts with the same login as the original. Add <code>-DryRun</code> to only check the backup and the space.</p>
 <pre data-lang="powershell">pwsh -NoProfile -ExecutionPolicy Bypass -File 'D:\WSL\tools\scripts\recovery\wsl-backup.ps1' -Action Restore -Backup 'E:\Backups\CentOS10-20270101-120000' -Distribution CentOS10-copy -InstallDirectory 'D:\WSL\CentOS10-copy'</pre>
 <p>If you use external disks in the copy, connect them again and turn Auto-mount on again.</p>
-</div></li>
-<li><span class="jsy-steps__number">4</span><div class="jsy-stack"><h2 class="jsy-developer__subtitle">Prepare a reinstall</h2>
+</section>
+<section class="jsy-stack"><h2 class="jsy-developer__subtitle">Prepare a reinstall</h2>
 <p>First this loads the installation file of the new Linux and checks it. If that does not work, nothing is stopped or deleted. Then it lists what comes back later, stops Linux, makes a backup and checks it. It asks you to type the name and deletes the system. Press Enter alone to keep both, the system and the backup. Keep this Linux closed until you have answered. If you open it after the backup, it is not deleted, because newer work would be missing from the backup. Other Linux systems can keep running. Add <code>-DryRun</code> to only see the list.</p>
 <p>External disks are not touched. The connected ones are listed, so that you can connect them again later. If a disk file lies in the folder of the distribution, move it to another folder first. The script stops until you do.</p>
 <pre data-lang="powershell">pwsh -NoProfile -ExecutionPolicy Bypass -File 'D:\WSL\tools\scripts\recovery\wsl-backup.ps1' -Action Rebuild -Distribution CentOS10 -BackupDirectory 'E:\Backups' -SetupFolder 'D:\WSL\tools\scripts\linux\centos' -Include 'projects,.npmrc'</pre>
 <p><code>-SetupFolder</code> is the folder of the script that installs this Linux again. For a Linux from elsewhere, use <code>-Image</code> with its installation file. It needs a file beside it with the same name and the ending <code>.sha256</code>, which holds the SHA-256 from the publisher.</p>
 <p>The commands that come next also stand in <code>next steps.txt</code> in the backup folder, in case the window closes or the computer restarts. The last ones bring everything back as it was, without internet.</p>
 <p>These come back by themselves: <code>.ssh</code>, <code>.gitconfig</code>, <code>.config/git</code>, <code>.config/gh</code>, <code>.config/systemd/user</code>, <code>.codex</code>, <code>.claude</code>, <code>.claude.json</code> and Podman volumes. Name anything else in your home folder with <code>-Include</code>, separated by commas.</p>
-</div></li>
-<li><span class="jsy-steps__number">5</span><div class="jsy-stack"><h2 class="jsy-developer__subtitle">Bring your files back</h2>
+</section>
+<section class="jsy-stack"><h2 class="jsy-developer__subtitle">Bring your files back</h2>
 <p>Install Linux again with the same login first. A file that is different now stays, and the saved one goes to a folder named <code>recovered-</code> and the date in your home folder.</p>
 <pre data-lang="powershell">pwsh -NoProfile -ExecutionPolicy Bypass -File 'D:\WSL\tools\scripts\recovery\wsl-backup.ps1' -Action BringBack -Distribution CentOS10 -Backup 'E:\Backups\CentOS10-20270101-120000' -Include 'projects,.npmrc'</pre>
-</div></li>
-<li><span class="jsy-steps__number">6</span><div class="jsy-stack"><h2 class="jsy-developer__subtitle">Remove</h2>
+</section>
+<section class="jsy-stack"><h2 class="jsy-developer__subtitle">Remove</h2>
 <p>This deletes the distribution with everything in it, for good. It makes no backup and asks you to type the name first. External disks stay. To remove a restored copy, use the name of the copy.</p>
 <pre data-lang="powershell">pwsh -NoProfile -ExecutionPolicy Bypass -File 'D:\WSL\tools\scripts\recovery\wsl-backup.ps1' -Action Remove -Distribution CentOS10</pre>
-</div></li>
-</ol>
+</section>
+</div>
 </article>
 <article data-path="scripts/recovery/wsl-disk-backup.ps1" data-title="Back up or restore an external disk" data-summary="Copies one VHDX file, compares the copy with the original and restores it to a new file.">
-<ol class="jsy-steps jsy-steps--list">
-<li><span class="jsy-steps__number">1</span><div class="jsy-stack"><h2 class="jsy-developer__subtitle">Back up</h2>
+<div class="jsy-stack">
+<section class="jsy-stack"><h2 class="jsy-developer__subtitle">Back up</h2>
 <p><a href="MANUAL.md#scriptsdiskwsl-diskps1" target="_blank" rel="noopener noreferrer">Disconnect the disk</a> first. A disk in use cannot be copied.</p>
 <pre data-lang="powershell">pwsh -NoProfile -ExecutionPolicy Bypass -File 'D:\WSL\tools\scripts\recovery\wsl-disk-backup.ps1' -Action Backup -Path 'D:\WSL\disks\projects.vhdx' -BackupDirectory 'E:\Backups'</pre>
-</div></li>
-<li><span class="jsy-steps__number">2</span><div class="jsy-stack"><h2 class="jsy-developer__subtitle">Check a backup</h2>
+</section>
+<section class="jsy-stack"><h2 class="jsy-developer__subtitle">Check a backup</h2>
 <pre data-lang="powershell">pwsh -NoProfile -ExecutionPolicy Bypass -File 'D:\WSL\tools\scripts\recovery\wsl-disk-backup.ps1' -Action Verify -Path 'E:\Backups\projects-20270101-120000'</pre>
-</div></li>
-<li><span class="jsy-steps__number">3</span><div class="jsy-stack"><h2 class="jsy-developer__subtitle">Restore</h2>
+</section>
+<section class="jsy-stack"><h2 class="jsy-developer__subtitle">Restore</h2>
 <p>The destination is a new file. An existing one is never replaced. The original and the copy have the same identity, so never connect both at the same time.</p>
 <pre data-lang="powershell">pwsh -NoProfile -ExecutionPolicy Bypass -File 'D:\WSL\tools\scripts\recovery\wsl-disk-backup.ps1' -Action Restore -Path 'E:\Backups\projects-20270101-120000' -Destination 'D:\WSL\disks\projects-restored.vhdx'</pre>
-</div></li>
-</ol>
+</section>
+</div>
 </article>
 <article data-path="scripts/disk/wsl-disk.ps1" data-title="Use an external disk" data-summary="Creates, connects and disconnects a disk file on Windows that keeps your projects apart from the Linux system.">
-<ol class="jsy-steps jsy-steps--list">
-<li><span class="jsy-steps__number">1</span><div class="jsy-stack"><h2 class="jsy-developer__subtitle">Create a new disk</h2>
+<div class="jsy-stack">
+<section class="jsy-stack"><h2 class="jsy-developer__subtitle">A. Create a new disk</h2>
 <p>It makes a new file and never touches an existing one. The file starts small and grows up to the size you give. If other people have an account on this computer, put the file into your own user folder. In a folder such as <code>D:\WSL</code>, Windows usually lets every account change it.</p>
 <pre data-lang="powershell">pwsh -NoProfile -ExecutionPolicy Bypass -File 'D:\WSL\tools\scripts\disk\wsl-disk.ps1' create 'D:\WSL\disks\projects.vhdx' -Folder /projects -SizeGB 50 -Distribution CentOS10 -AutoMount on</pre>
-</div></li>
-<li><span class="jsy-steps__number">2</span><div class="jsy-stack"><h2 class="jsy-developer__subtitle">Connect a disk you have</h2>
+</section>
+<section class="jsy-stack"><h2 class="jsy-developer__subtitle">B. Connect a disk you have</h2>
 <p>The disk stays connected until you disconnect it or restart WSL or Windows. With <code>-AutoMount on</code> it also comes back after a restart.</p>
 <pre data-lang="powershell">pwsh -NoProfile -ExecutionPolicy Bypass -File 'D:\WSL\tools\scripts\disk\wsl-disk.ps1' connect 'D:\WSL\disks\projects.vhdx' -Folder /projects -Distribution CentOS10 -AutoMount on</pre>
 <p>After you reinstall Linux, connect the disk again and turn Auto-mount on again. The setting is part of the Linux system, not of the disk.</p>
 <p>A disk file grows and does not get smaller when you delete files. These scripts cannot compact it. The separate app WSL Disk Manager can.</p>
-</div></li>
-<li><span class="jsy-steps__number">3</span><div class="jsy-stack"><h2 class="jsy-developer__subtitle">See your disks</h2>
+</section>
+<section class="jsy-stack"><h2 class="jsy-developer__subtitle">See your disks</h2>
 <p>This lists the disks that this tool connected and says if Linux found errors on one. For any other disk, add the path of its file.</p>
 <pre data-lang="powershell">pwsh -NoProfile -ExecutionPolicy Bypass -File 'D:\WSL\tools\scripts\disk\wsl-disk.ps1' status -Distribution CentOS10</pre>
-</div></li>
-<li><span class="jsy-steps__number">4</span><div class="jsy-stack"><h2 class="jsy-developer__subtitle">Change Auto-mount or disconnect</h2>
+</section>
+<section class="jsy-stack"><h2 class="jsy-developer__subtitle">Change Auto-mount or disconnect</h2>
 <p>If a program or a container still uses the disk, disconnect names it and leaves the disk connected. With Auto-mount on, a disconnected disk is back at the next start of Linux.</p>
 <p>Podman can still hold the disk with its helper <code>catatonit</code>, also after its last container. Disconnect then says so and changes nothing. Run <code>podman system migrate</code> in Linux, with the account that it names, then disconnect again. This stops the running containers of that account. Disconnect names them, or says that none runs, so nothing is lost. If one of them belongs to a service, stop that service first. Otherwise the service starts the helper again at once, and its container within two minutes. Run the command also if a new container does not see a disk that you connected later.</p>
 <pre data-lang="powershell">pwsh -NoProfile -ExecutionPolicy Bypass -File 'D:\WSL\tools\scripts\disk\wsl-disk.ps1' set 'D:\WSL\disks\projects.vhdx' -Distribution CentOS10 -AutoMount off
 pwsh -NoProfile -ExecutionPolicy Bypass -File 'D:\WSL\tools\scripts\disk\wsl-disk.ps1' disconnect 'D:\WSL\disks\projects.vhdx' -Distribution CentOS10</pre>
-</div></li>
-<li><span class="jsy-steps__number">5</span><div class="jsy-stack"><h2 class="jsy-developer__subtitle">If Linux finds errors on a disk</h2>
+</section>
+<section class="jsy-stack"><h2 class="jsy-developer__subtitle">If Linux finds errors on a disk</h2>
 <p>A power cut or a failing drive can damage the filesystem of a disk. At the first error the disk becomes read-only, so that nothing gets worse, and <code>status</code> and <code>connect</code> tell you. Your files can still be read. Don't go on working on the disk before it is repaired:</p>
 <ul><li>Copy the files that matter to another place.</li><li>Note the UUID that <code>status</code> shows.</li><li>Turn Auto-mount off and disconnect the disk with the commands above, then <a href="MANUAL.md#scriptsrecoverywsl-disk-backupps1" target="_blank" rel="noopener noreferrer">back it up</a>. A repair can remove damaged parts for good.</li><li>Repair it with these commands and your UUID.</li></ul>
 <pre data-lang="powershell">wsl --mount 'D:\WSL\disks\projects.vhdx' --vhd --bare
 wsl -d CentOS10 -u root --exec bash -c 'e2fsck -fy $(blkid -U 01234567-89ab-cdef-0123-456789abcdef)'</pre>
 <p>Then connect the disk again and turn Auto-mount on again. If a file is missing, look in the folder <code>lost+found</code> on the disk.</p>
-</div></li>
-<li><span class="jsy-steps__number">6</span><div class="jsy-stack"><h2 class="jsy-developer__subtitle">If the name of a folder is still taken</h2>
+</section>
+<section class="jsy-stack"><h2 class="jsy-developer__subtitle">If the name of a folder is still taken</h2>
 <p>While a disk is connected, the empty folder under it is locked, so that nothing is saved in the wrong place. Disconnect removes the folder and gives the name back. If Linux or Windows stopped in the middle, the next start of Linux ends the work by itself. <code>finish</code> does the same at once.</p>
 <p><code>names</code> lists every folder that a disk uses or probably left behind, with its age, owner and content. It changes nothing. You choose what goes: <code>free</code> gives back one name. It never removes files.</p>
 <pre data-lang="powershell">pwsh -NoProfile -ExecutionPolicy Bypass -File 'D:\WSL\tools\scripts\disk\wsl-disk.ps1' names -Distribution CentOS10
 pwsh -NoProfile -ExecutionPolicy Bypass -File 'D:\WSL\tools\scripts\disk\wsl-disk.ps1' finish -Distribution CentOS10
 pwsh -NoProfile -ExecutionPolicy Bypass -File 'D:\WSL\tools\scripts\disk\wsl-disk.ps1' free /projects -Distribution CentOS10</pre>
-</div></li>
-</ol>
+</section>
+</div>
 </article>
 <article data-path="scripts/idle/wsl-idle.ps1" data-title="Keep WSL running when idle" data-summary="Without this, Linux stops shortly after its last program ends. Turn it on for servers and long tasks.">
-<ol class="jsy-steps jsy-steps--list">
-<li><span class="jsy-steps__number">1</span><div class="jsy-stack"><h2 class="jsy-developer__subtitle">See the setting</h2>
+<div class="jsy-stack">
+<section class="jsy-stack"><h2 class="jsy-developer__subtitle">See the setting</h2>
 <pre data-lang="powershell">pwsh -NoProfile -ExecutionPolicy Bypass -File 'D:\WSL\tools\scripts\idle\wsl-idle.ps1' status</pre>
-</div></li>
-<li><span class="jsy-steps__number">2</span><div class="jsy-stack"><h2 class="jsy-developer__subtitle">Turn it on or off</h2>
+</section>
+<section class="jsy-stack"><h2 class="jsy-developer__subtitle">Turn it on or off</h2>
 <p>It counts for every distribution of your Windows account and keeps their memory in use. Your other settings stay, and the old file is saved beside it first.</p>
 <pre data-lang="powershell">pwsh -NoProfile -ExecutionPolicy Bypass -File 'D:\WSL\tools\scripts\idle\wsl-idle.ps1' on
 pwsh -NoProfile -ExecutionPolicy Bypass -File 'D:\WSL\tools\scripts\idle\wsl-idle.ps1' off</pre>
-</div></li>
-<li><span class="jsy-steps__number">3</span><div class="jsy-stack"><h2 class="jsy-developer__subtitle">Restart WSL</h2>
+</section>
+<section class="jsy-stack"><h2 class="jsy-developer__subtitle">Restart WSL</h2>
 <p>The setting counts from the next start of WSL. This stops all distributions, so save your work first.</p>
 <pre data-lang="powershell">wsl --shutdown</pre>
-</div></li>
-<li><span class="jsy-steps__number">4</span><div class="jsy-stack"><h2 class="jsy-developer__subtitle">Or do it by hand</h2>
+</section>
+<section class="jsy-stack"><h2 class="jsy-developer__subtitle">Or do it by hand</h2>
 <p>Open <code>.wslconfig</code> in your Windows user folder with Notepad and add these lines. If <code>[general]</code> or <code>[wsl2]</code> is already there, put the line under it. Remove both lines again to turn it off.</p>
 <pre data-lang="text">[general]
 instanceIdleTimeout=-1
@@ -187,165 +187,181 @@ instanceIdleTimeout=-1
 [wsl2]
 vmIdleTimeout=-1</pre>
 <p>External disks stay connected without this setting.</p>
-</div></li>
-</ol>
+</section>
+</div>
 </article>
 <article data-path="scripts/ssh/ssh-setup.sh" data-title="Set up an SSH key" data-summary="Creates a key or uses the one you have, keeps a copy for the next installation and loads it whenever you open Linux.">
-<ol class="jsy-steps jsy-steps--list">
-<li><span class="jsy-steps__number">1</span><div class="jsy-stack"><h2 class="jsy-developer__subtitle">Set up</h2>
-<p>It asks for the key, the server and a short name. Press Enter for the suggestion. An existing key is never replaced, and nothing is sent anywhere.</p>
+<div class="jsy-stack">
+<section class="jsy-stack"><h2 class="jsy-developer__subtitle">A. Create a new key</h2>
+<p>It asks for the name of the key, the server and a short name. Press Enter for the suggestion. A key of that name that is in Linux already is used and never replaced, and nothing is sent anywhere.</p>
 <pre data-lang="bash">bash scripts/ssh/ssh-setup.sh --assets="$PWD"</pre>
-</div></li>
-<li><span class="jsy-steps__number">2</span><div class="jsy-stack"><h2 class="jsy-developer__subtitle">Give the public key to the server</h2>
-<p>At the end it shows your public key. On GitHub add it under Settings, SSH and GPG keys. The other file, without <code>.pub</code>, is private. Never share it.</p>
-</div></li>
-<li><span class="jsy-steps__number">3</span><div class="jsy-stack"><h2 class="jsy-developer__subtitle">Another key, another server or a new installation</h2>
+</section>
+<section class="jsy-stack"><h2 class="jsy-developer__subtitle">B. Use a key you already have</h2>
+<p>Name the folder on Windows that holds the key, for example from another computer or a backup. It lists the private keys there and asks which one you want. The key is copied, and the original stays. For several keys run it once for each.</p>
+<pre data-lang="bash">bash scripts/ssh/ssh-setup.sh --assets="$PWD" --from='E:\Backup\.ssh'</pre>
+</section>
+<section class="jsy-stack"><h2 class="jsy-developer__subtitle">The files and names of a key</h2>
+<ul><li><strong>Private key:</strong> a file without an ending, for example <code>id_ed25519_work</code>. Its first line has the words <code>BEGIN</code> and <code>PRIVATE KEY</code>. Give it to nobody.</li><li><strong>Public key:</strong> the same name with <code>.pub</code>. The server gets this one. If the file is missing, the command works it out from the private key and shows it.</li><li><strong>Name of the files:</strong> letters, digits, dots, hyphens and underscores. You can rename a key, as long as both files keep the same name.</li><li><strong>Short name:</strong> what you type in place of the server, for example <code>git@github:owner/project.git</code>. Two keys for the same server need two short names, such as <code>github</code> and <code>github-work</code>.</li><li><strong>A key from PuTTY</strong> ends in <code>.ppk</code>. Open it in PuTTYgen and export it as an OpenSSH key first.</li></ul>
+</section>
+<section class="jsy-stack"><h2 class="jsy-developer__subtitle">Give the public key to the server</h2>
+<p>At the end it shows your public key. On GitHub add it under Settings, SSH and GPG keys.</p>
+</section>
+<section class="jsy-stack"><h2 class="jsy-developer__subtitle">Another key, another server or a new installation</h2>
 <p>Run it again. After a reinstall it suggests the key you saved, and Enter brings all saved keys back. For more keys on the same server give each its own short name. <code>--key</code> names the key, for example <code>--key=id_ed25519_work</code>. The scripts below do the single steps.</p>
-</div></li>
-<li><span class="jsy-steps__number">4</span><div class="jsy-stack"><h2 class="jsy-developer__subtitle">Only create a key</h2>
+</section>
+<section class="jsy-stack"><h2 class="jsy-developer__subtitle">Only create a key</h2>
 <p>This creates a key and nothing else. No copy is saved, and it is not registered or loaded. Leave out <code>--folder</code> to put it into <code>~/.ssh</code>.</p>
 <pre data-lang="bash">bash scripts/ssh/ssh-setup.sh --key-only --key=id_ed25519_work --folder="$HOME/keys"</pre>
-</div></li>
-</ol>
+</section>
+</div>
 </article>
 <article data-path="scripts/ssh/ssh-key-register.sh" data-title="Register an SSH key" data-summary="Saves a copy of a key in the tools folder on Windows and notes which server it belongs to.">
-<ol class="jsy-steps jsy-steps--list">
-<li><span class="jsy-steps__number">1</span><div class="jsy-stack"><h2 class="jsy-developer__subtitle">Register</h2>
+<div class="jsy-stack">
+<section class="jsy-stack"><h2 class="jsy-developer__subtitle">Register</h2>
 <p>Run it in Linux, in the tools folder. <code>--id</code> is a short name that you use in place of the server, for example <code>git@github:owner/project.git</code>. Add <code>--dry-run</code> to only look.</p>
 <pre data-lang="bash">bash scripts/ssh/ssh-key-register.sh --assets="$PWD" --key="$HOME/.ssh/id_ed25519" --host=github.com --id=github</pre>
-</div></li>
-<li><span class="jsy-steps__number">2</span><div class="jsy-stack"><h2 class="jsy-developer__subtitle">Restore a missing public key</h2>
+</section>
+<section class="jsy-stack"><h2 class="jsy-developer__subtitle">Restore a missing public key</h2>
 <p>If a <code>.pub</code> file is missing beside a registered key, this creates it again from the private key.</p>
 <pre data-lang="bash">bash scripts/ssh/ssh-key-register.sh --assets="$PWD" --repair-public</pre>
 <p>The tools folder now holds copies of your private keys in <code>.ssh</code>. Keep it private.</p>
-</div></li>
-</ol>
+</section>
+</div>
 </article>
-<article data-path="scripts/ssh/wsl-prep-ssh.sh" data-title="Copy saved SSH keys into Linux" data-summary="Copies the registered keys from the tools folder into your Linux home folder, also after a reinstall.">
-<ol class="jsy-steps jsy-steps--list">
-<li><span class="jsy-steps__number">1</span><div class="jsy-stack"><h2 class="jsy-developer__subtitle">Copy</h2>
+<article data-path="scripts/ssh/wsl-prep-ssh.sh" data-title="Copy saved SSH keys into Linux" data-summary="Copies the keys that these tools saved from the tools folder into your Linux home folder, also after a reinstall.">
+<div class="jsy-stack">
+<section class="jsy-stack"><h2 class="jsy-developer__subtitle">What it needs</h2>
+<p>The tools folder has a folder <code>.ssh</code> with the keys, and in it <code>autoadd\keys.list</code>. <a href="MANUAL.md#scriptssshssh-setupsh" target="_blank" rel="noopener noreferrer">Set up an SSH key</a> makes both, so for a key from elsewhere use that script with <code>--from</code>. The list has one line for each key: the file, the server and the short name.</p>
+<pre data-lang="text">~/.ssh/id_ed25519|github.com|github
+~/.ssh/id_ed25519_work|server.example.com|work</pre>
+<p>If you write the list yourself, each file that it names has to lie in <code>.ssh</code> beside the folder <code>autoadd</code>. The <code>.pub</code> files are welcome and not needed.</p>
+</section>
+<section class="jsy-stack"><h2 class="jsy-developer__subtitle">Copy</h2>
 <p>Run it in Linux, in the tools folder, as your own user. A different key with the same name in Linux is never replaced.</p>
 <pre data-lang="bash">bash scripts/ssh/wsl-prep-ssh.sh --src="$PWD"</pre>
-</div></li>
-<li><span class="jsy-steps__number">2</span><div class="jsy-stack"><h2 class="jsy-developer__subtitle">Then load them</h2>
+</section>
+<section class="jsy-stack"><h2 class="jsy-developer__subtitle">Then load them</h2>
 <p>Continue with <a href="MANUAL.md#scriptssshssh-installsh" target="_blank" rel="noopener noreferrer">loading the keys</a>.</p>
-</div></li>
-</ol>
+</section>
+</div>
 </article>
 <article data-path="scripts/ssh/ssh-install.sh" data-title="Load SSH keys at login" data-summary="Loads all registered keys whenever you open Linux, so that you type each passphrase only once.">
-<ol class="jsy-steps jsy-steps--list">
-<li><span class="jsy-steps__number">1</span><div class="jsy-stack"><h2 class="jsy-developer__subtitle">Install</h2>
-<p>It asks for the passphrase of each key and saves it encrypted in Linux, together with the file that opens it. So whoever has this Linux or a backup of it can use the keys. The passphrase still protects the copies in the tools folder. Add <code>--allow-empty</code> if a key has none.</p>
+<div class="jsy-stack">
+<section class="jsy-stack"><h2 class="jsy-developer__subtitle">Install</h2>
+<p>It asks for the passphrase of each key and names the key, for example <code>Key 1 of 2: id_ed25519</code>. Nothing appears while you type. It saves the passphrase encrypted in Linux, together with the file that opens it. So whoever has this Linux or a backup of it can use the keys. The passphrase still protects the copies in the tools folder. Add <code>--allow-empty</code> if a key has none.</p>
 <pre data-lang="bash">bash scripts/ssh/ssh-install.sh --install</pre>
-</div></li>
-<li><span class="jsy-steps__number">2</span><div class="jsy-stack"><h2 class="jsy-developer__subtitle">Check</h2>
+</section>
+<section class="jsy-stack"><h2 class="jsy-developer__subtitle">Check</h2>
 <p>Open a new Linux window first. The check names every key that is loaded.</p>
 <pre data-lang="bash">bash scripts/ssh/ssh-install.sh --verify --require-loaded</pre>
-</div></li>
-<li><span class="jsy-steps__number">3</span><div class="jsy-stack"><h2 class="jsy-developer__subtitle">Start again</h2>
+</section>
+<section class="jsy-stack"><h2 class="jsy-developer__subtitle">Start again</h2>
 <p>If a passphrase changed, this removes what the script made and sets it up again. Your keys stay. Add <code>--allow-empty</code> if a key has no passphrase.</p>
 <pre data-lang="bash">bash scripts/ssh/ssh-install.sh --reinstall --yes</pre>
-</div></li>
-</ol>
+</section>
+</div>
 </article>
 <article data-path="scripts/git/git-config-defaults.sh" data-title="Set up Git" data-summary="Sets your name and email for commits and three common defaults: a new repository starts with the branch `main`, `git pull` puts your commits after the new ones without a merge, and it sets unfinished changes aside meanwhile.">
-<ol class="jsy-steps jsy-steps--list">
-<li><span class="jsy-steps__number">1</span><div class="jsy-stack"><h2 class="jsy-developer__subtitle">Look first</h2>
+<div class="jsy-stack">
+<section class="jsy-stack"><h2 class="jsy-developer__subtitle">Keep your name and email private</h2>
+<p>Everybody can read the name and the email in the commits that you publish. Any name works, also a nickname. GitHub gives you an address that hides yours: open <a href="https://github.com/settings/emails" target="_blank" rel="noopener noreferrer">your email settings</a>, turn on <strong>Keep my email addresses private</strong> and copy the address that it shows, such as <code>12345678+alex@users.noreply.github.com</code>. Turn on <strong>Block command line pushes that expose my email</strong> too. This counts for new commits. Earlier ones keep their name and address.</p>
+</section>
+<section class="jsy-stack"><h2 class="jsy-developer__subtitle">Look first</h2>
 <pre data-lang="bash">bash scripts/git/git-config-defaults.sh --print</pre>
-</div></li>
-<li><span class="jsy-steps__number">2</span><div class="jsy-stack"><h2 class="jsy-developer__subtitle">Apply</h2>
+</section>
+<section class="jsy-stack"><h2 class="jsy-developer__subtitle">Apply</h2>
 <p>Use <code>--advanced-defaults</code> for more settings, or no option at all to be asked.</p>
-<pre data-lang="bash">bash scripts/git/git-config-defaults.sh --defaults --name='Alex Example' --email='alex@example.com'</pre>
-</div></li>
-</ol>
+<pre data-lang="bash">bash scripts/git/git-config-defaults.sh --defaults --name='Alex Example' --email='12345678+alex@users.noreply.github.com'</pre>
+</section>
+</div>
 </article>
 <article data-path="scripts/git/git-signing-setup.sh" data-title="Sign Git commits" data-summary="Makes Git sign every commit with one of your keys, so that others can check it is yours.">
-<ol class="jsy-steps jsy-steps--list">
-<li><span class="jsy-steps__number">1</span><div class="jsy-stack"><h2 class="jsy-developer__subtitle">Use an SSH key</h2>
+<div class="jsy-stack">
+<section class="jsy-stack"><h2 class="jsy-developer__subtitle">Use an SSH key</h2>
 <pre data-lang="bash">bash scripts/git/git-signing-setup.sh --ssh-key="$HOME/.ssh/id_ed25519"</pre>
 <p>On GitHub, add the same public key a second time, as a Signing Key.</p>
-</div></li>
-<li><span class="jsy-steps__number">2</span><div class="jsy-stack"><h2 class="jsy-developer__subtitle">Other choices</h2>
+</section>
+<section class="jsy-stack"><h2 class="jsy-developer__subtitle">Other choices</h2>
 <ul><li><code>--gpg-key=</code> and an ID uses a GPG key.</li><li><code>--none</code> turns signing off.</li><li><code>--report</code> shows the current setting, and <code>--dry-run</code> shows what would change.</li></ul>
-</div></li>
-</ol>
+</section>
+</div>
 </article>
 <article data-path="scripts/git/git-config-verify.sh" data-title="Check the Git setup" data-summary="Checks that your name and email are set, commits are signed and a pull uses rebase.">
-<ol class="jsy-steps jsy-steps--list">
-<li><span class="jsy-steps__number">1</span><div class="jsy-stack"><h2 class="jsy-developer__subtitle">Check</h2>
+<div class="jsy-stack">
+<section class="jsy-stack"><h2 class="jsy-developer__subtitle">Check</h2>
 <p>It changes nothing. <code>--report</code> shows the settings without judging them, and <code>--json</code> is for other programs.</p>
 <pre data-lang="bash">bash scripts/git/git-config-verify.sh</pre>
-</div></li>
-</ol>
+</section>
+</div>
 </article>
 <article data-path="scripts/tooling/wsl-android-sdk.sh" data-title="Install the Android tools" data-summary="Installs the Android SDK, build tools and Java 21 for building Android apps in Linux.">
-<ol class="jsy-steps jsy-steps--list">
-<li><span class="jsy-steps__number">1</span><div class="jsy-stack"><h2 class="jsy-developer__subtitle">Look first</h2>
+<div class="jsy-stack">
+<section class="jsy-stack"><h2 class="jsy-developer__subtitle">Look first</h2>
 <pre data-lang="bash">bash scripts/tooling/wsl-android-sdk.sh --dry-run</pre>
-</div></li>
-<li><span class="jsy-steps__number">2</span><div class="jsy-stack"><h2 class="jsy-developer__subtitle">Install</h2>
+</section>
+<section class="jsy-stack"><h2 class="jsy-developer__subtitle">Install</h2>
 <p>The Android SDK has its own licence, which this accepts for you. Each release of these scripts installs versions that were tested together. <code>--update</code> installs those again and updates the tools for connected phones.</p>
 <pre data-lang="bash">sudo bash scripts/tooling/wsl-android-sdk.sh --install</pre>
-</div></li>
-<li><span class="jsy-steps__number">3</span><div class="jsy-stack"><h2 class="jsy-developer__subtitle">Check</h2>
+</section>
+<section class="jsy-stack"><h2 class="jsy-developer__subtitle">Check</h2>
 <pre data-lang="bash">bash scripts/tooling/wsl-android-sdk.sh --verify</pre>
 <p>Android Studio, the emulator and the NDK are not included.</p>
-</div></li>
-</ol>
+</section>
+</div>
 </article>
 <article data-path="scripts/tooling/wsl-test-tooling.sh" data-title="Prepare browser tests" data-summary="Installs what browser tests with Playwright need in Linux and checks a project.">
-<ol class="jsy-steps jsy-steps--list">
-<li><span class="jsy-steps__number">1</span><div class="jsy-stack"><h2 class="jsy-developer__subtitle">Install</h2>
+<div class="jsy-stack">
+<section class="jsy-stack"><h2 class="jsy-developer__subtitle">Install</h2>
 <p>Go to your project first and give the full path of the tools folder, for example <code>/mnt/d/WSL/tools</code>.</p>
 <pre data-lang="bash">sudo bash /mnt/d/WSL/tools/scripts/tooling/wsl-test-tooling.sh --install --project-dir="$PWD"</pre>
-</div></li>
-<li><span class="jsy-steps__number">2</span><div class="jsy-stack"><h2 class="jsy-developer__subtitle">Check</h2>
+</section>
+<section class="jsy-stack"><h2 class="jsy-developer__subtitle">Check</h2>
 <pre data-lang="bash">bash /mnt/d/WSL/tools/scripts/tooling/wsl-test-tooling.sh --verify --project-dir="$PWD"</pre>
 <p>The test tools themselves stay part of your project.</p>
-</div></li>
-</ol>
+</section>
+</div>
 </article>
 <article data-path="scripts/tooling/codex-sandbox-prereqs.sh" data-title="Prepare the Codex sandbox" data-summary="Installs Bubblewrap, which Codex uses to keep commands apart from the rest of the system.">
-<ol class="jsy-steps jsy-steps--list">
-<li><span class="jsy-steps__number">1</span><div class="jsy-stack"><h2 class="jsy-developer__subtitle">Install</h2>
+<div class="jsy-stack">
+<section class="jsy-stack"><h2 class="jsy-developer__subtitle">Install</h2>
 <p>Full already has it.</p>
 <pre data-lang="bash">sudo bash scripts/tooling/codex-sandbox-prereqs.sh --install</pre>
-</div></li>
-<li><span class="jsy-steps__number">2</span><div class="jsy-stack"><h2 class="jsy-developer__subtitle">Check</h2>
+</section>
+<section class="jsy-stack"><h2 class="jsy-developer__subtitle">Check</h2>
 <pre data-lang="bash">bash scripts/tooling/codex-sandbox-prereqs.sh --verify</pre>
-</div></li>
-</ol>
+</section>
+</div>
 </article>
 <article data-path="scripts/tooling/codex-wsl-doctor.sh" data-title="Check Codex in Linux" data-summary="Shows the state of the Codex CLI and updates it when you ask.">
-<ol class="jsy-steps jsy-steps--list">
-<li><span class="jsy-steps__number">1</span><div class="jsy-stack"><h2 class="jsy-developer__subtitle">Look and check</h2>
+<div class="jsy-stack">
+<section class="jsy-stack"><h2 class="jsy-developer__subtitle">Look and check</h2>
 <pre data-lang="bash">bash scripts/tooling/codex-wsl-doctor.sh --report
 bash scripts/tooling/codex-wsl-doctor.sh --verify</pre>
 <p><code>--verify</code> tests the sandbox first and then asks Codex to check itself. As long as you have not signed in with <code>codex login</code>, Codex names that and ends with an error.</p>
-</div></li>
-<li><span class="jsy-steps__number">2</span><div class="jsy-stack"><h2 class="jsy-developer__subtitle">Update</h2>
+</section>
+<section class="jsy-stack"><h2 class="jsy-developer__subtitle">Update</h2>
 <p>It never changes your Codex settings or the Codex app on Windows.</p>
 <pre data-lang="bash">bash scripts/tooling/codex-wsl-doctor.sh --update</pre>
-</div></li>
-</ol>
+</section>
+</div>
 </article>
 <article data-path="scripts/certificates/ades-certgen.ps1" data-title="Create test certificates" data-summary="Makes certificates for testing document signatures. They have no legal value.">
-<ol class="jsy-steps jsy-steps--list">
-<li><span class="jsy-steps__number">1</span><div class="jsy-stack"><h2 class="jsy-developer__subtitle">Open the menu</h2>
+<div class="jsy-stack">
+<section class="jsy-stack"><h2 class="jsy-developer__subtitle">Open the menu</h2>
 <p>It uses the OpenSSL in your Linux system. Nothing is added to the Windows certificate store.</p>
 <pre data-lang="powershell">pwsh -NoProfile -ExecutionPolicy Bypass -File 'D:\WSL\tools\scripts\certificates\ades-certgen.ps1' -Distribution CentOS10</pre>
-</div></li>
-<li><span class="jsy-steps__number">2</span><div class="jsy-stack"><h2 class="jsy-developer__subtitle">Choose a task directly</h2>
+</section>
+<section class="jsy-stack"><h2 class="jsy-developer__subtitle">Choose a task directly</h2>
 <p><code>generate</code> creates a test authority and a signer, <code>convert</code> makes a PFX file from a certificate and its key, and <code>inspect</code> shows what is in a certificate. Add <code>-DryRun</code> to only look.</p>
 <pre data-lang="powershell">pwsh -NoProfile -ExecutionPolicy Bypass -File 'D:\WSL\tools\scripts\certificates\ades-certgen.ps1' -Mode inspect -Distribution CentOS10</pre>
-</div></li>
-</ol>
+</section>
+</div>
 </article>
 </template>
 <script>
 (()=>{
 'use strict'
-const guideVersion='v1.0.0'
+const guideVersion='v1.0.0-rc.2-preview'
 // Written by tests/guide.py from scripts/linux/*/system.psd1.
 const systems={"centos": {"name": "CentOS Stream 10", "distribution": "CentOS10"}, "ubuntu": {"name": "Ubuntu 26.04 LTS", "distribution": "Ubuntu-26.04"}, "debian": {"name": "Debian 13", "distribution": "Debian"}}
 // End of written facts
@@ -379,14 +395,15 @@ const folder=k=>val(k).replaceAll('/','\\').replace(/\\+$/,'')
 const home='%USERPROFILE%\\'
 const leaves={tools:'tools',install:'linux',image:'images'}
 const workspace=()=>folder('parent')||home+'WSL\\'+distro()
-// The folder this page was opened from. Nobody has to type it, unless the page is read somewhere else.
+// The folder this page was opened from. It is the suggestion for the folder with Start.cmd.
 const opened=()=>{
  if(typeof location==='undefined'||location.protocol!=='file:')return ''
  const path=decodeURIComponent(location.pathname).slice(1).replaceAll('/','\\').replace(/\\[^\\]*$/,'')
  return /^[A-Za-z]:\\/.test(path)?path:''
 }
 const inZip=()=>/\.zip[.\\]/i.test(opened()+'\\')
-const project=()=>inZip()?'':opened()||folder('project')
+// What a person enters wins, because Start.cmd can lie somewhere else than this page.
+const project=()=>folder('project')||(inZip()?'':opened())
 const place=k=>folder(k)||workspace()+'\\'+leaves[k]
 const distro=()=>val('name')||sys().distribution
 const ps=t=>"'"+t.replaceAll("'","''")+"'"
@@ -408,6 +425,13 @@ const idle=action=>tool('scripts\\idle\\wsl-idle.ps1',action)
 const include=()=>val('include')?' -Include '+ps(val('include').split(',').map(v=>v.trim()).join(',')):''
 const keepDefault=()=>raw('keepDefault')===true?' -KeepDefault':''
 const start=(where,options)=>'& '+quoted(where+'\\Start.cmd')+' '+options
+// Folders as one file. Root reads and writes them, so that owners and rights stay. --exec hands over each word as it is.
+const asRoot=()=>'wsl -d '+distro()+' -u root --exec '
+const linuxPath=path=>'/mnt/'+path[0].toLowerCase()+path.slice(2).replaceAll('\\','/')
+const archive=()=>ps(linuxPath(folder('tarFile')))
+const tarFolder=()=>' -C '+ps(val('tarBase').replace(/(.)\/+$/,'$1'))
+const tarNames=()=>val('tarNames')?val('tarNames').split(',').map(v=>ps(v.trim())).join(' '):'.'
+const tar=options=>asRoot()+'tar --acls --xattrs --numeric-owner '+options
 const commands={
  install:()=>start(project(),saveOptions()+' -Install'+keepDefault()),
  newer:()=>start(folder('newer'),'-System '+(state.system||'centos')+' -ToolsDirectory '+quoted(place('tools'))),
@@ -421,6 +445,7 @@ const commands={
  open:()=>'wsl -d '+distro(),
  openTools:()=>'wsl -d '+distro()+' --cd '+quoted(place('tools')),
  keySetup:()=>'bash scripts/ssh/ssh-setup.sh --assets="$PWD"',
+ keyBring:()=>'bash scripts/ssh/ssh-setup.sh --assets="$PWD" --from='+sh(folder('keyFolder')),
  keyVerify:()=>'bash scripts/ssh/ssh-install.sh --verify --require-loaded',
  gitName:()=>'bash scripts/git/git-config-defaults.sh --defaults --name='+sh(val('gitName'))+' --email='+sh(val('gitEmail')),
  gitSign:()=>'bash scripts/git/git-signing-setup.sh --ssh-key="$HOME/.ssh/'+val('keyFile')+'"',
@@ -437,6 +462,11 @@ const commands={
  diskDisconnect:()=>disk('disconnect '+ps(folder('disk'))+' -Distribution '+distro()),
  diskBackup:()=>tool('scripts\\recovery\\wsl-disk-backup.ps1','-Action Backup -Path '+ps(folder('disk'))+' -BackupDirectory '+ps(folder('backupTo'))),
  diskRestore:()=>tool('scripts\\recovery\\wsl-disk-backup.ps1','-Action Restore -Path '+ps(folder('diskCopy'))+' -Destination '+ps(folder('diskNew'))),
+ tarSave:()=>tar('-czpf '+archive()+tarFolder()+' '+tarNames()),
+ tarCompare:()=>tar('-dzf '+archive()+tarFolder()),
+ tarList:()=>asRoot()+'tar -tzf '+archive(),
+ tarBack:()=>tar((raw('tarReplace')===true?'':'--skip-old-files ')+'-xzpf '+archive()+tarFolder()),
+ tarDrive:()=>asRoot()+'mount -m -t drvfs '+folder('tarFile').slice(0,2)+' '+linuxPath(folder('tarFile')).slice(0,6),
  backup:()=>recover('-Action Backup -Distribution '+distro()+' -BackupDirectory '+ps(folder('backupTo'))),
  backupVerify:()=>recover('-Action Verify -Backup '+ps(folder('backup'))),
  restorePreview:()=>commands.restore()+' -DryRun',
@@ -460,12 +490,13 @@ const inside=(a,b)=>(a+'\\').toLowerCase().startsWith((b+'\\').toLowerCase())
 const needPath=text=>k=>val(k)?pathProblem(val(k)):text
 // Start.cmd passes these on, and there these characters have a meaning of their own.
 const startProblem=t=>pathProblem(t)||(/[&%^!]/.test(t)?'Choose a folder without & % ^ or ! in its name.':undefined)
+// Names inside one folder, separated by commas
+const insideNames=t=>t.split(',').every(v=>/^[A-Za-z0-9_.][^:"'\\<>|?*\x00-\x1f\u2018-\u201b]*$/.test(v.trim())&&!v.trim().split('/').includes('..'))
 const distroName=t=>/^[A-Za-z0-9][A-Za-z0-9._-]{0,62}$/.test(t)
 const rules={
  system:()=>state.system?undefined:'Choose a system first.',
  access:k=>val(k)?undefined:'Choose Core or Full.',
- project:k=>inZip()?'This page was opened inside the ZIP. Right-click the ZIP, choose Extract All, and open Guide.html in the new folder.':
-  !project()?'Enter the path of the extracted folder.':/\.(zip|cmd|ps1|html)$/i.test(project())?'Enter the folder that contains Start.cmd, not a file.':
+ project:k=>!project()?inZip()?'This page was opened inside the ZIP. Right-click the ZIP and choose Extract All. Then open Guide.html in the new folder, or enter that folder above.':'Enter the folder that contains Start.cmd.':/\.(zip|cmd|ps1|html)$/i.test(project())?'Enter the folder that contains Start.cmd, not a file.':
   startProblem(project())||(project().toLowerCase()!==place('tools').toLowerCase()&&(inside(place('tools'),project())||inside(project(),place('tools')))?'Choose a folder for Linux outside the extracted one.':undefined),
  newer:k=>val(k)?startProblem(val(k))||(folder(k).toLowerCase()===place('tools').toLowerCase()?'This is the installed copy. Enter the newly extracted folder.':undefined):'Enter the folder you extracted from the newer ZIP.',
  parent:k=>val(k)?startProblem(val(k)):undefined,
@@ -490,7 +521,11 @@ const rules={
  copyName:k=>!distroName(val(k))?'Enter a name that WSL does not use yet, for example '+distro()+'-copy.':val(k).toLowerCase()===distro().toLowerCase()?'Choose another name. This one belongs to the installed system.':undefined,
  moveTo:k=>!val(k)?'Enter the new folder for Linux.':pathProblem(val(k))||(folder(k).toLowerCase()===place('install').toLowerCase()?'Linux is there already.':undefined),
  copyTo:k=>!val(k)?'Enter a new folder for the restored copy.':pathProblem(val(k))||(inside(folder(k),place('install'))||inside(place('install'),folder(k))?'Choose a folder outside the installed system.':undefined),
- include:k=>!val(k)||val(k).split(',').every(v=>/^[A-Za-z0-9_.][^:"'\\<>|?*\x00-\x1f\u2018-\u201b]*$/.test(v.trim())&&!v.trim().split('/').includes('..'))?undefined:'Enter names inside your home folder, separated by commas, for example projects, .npmrc.'
+ include:k=>!val(k)||insideNames(val(k))?undefined:'Enter names inside your home folder, separated by commas, for example projects, .npmrc.',
+ keyFolder:needPath('Enter the folder on Windows that holds your key.'),
+ tarBase:k=>/^(\/[^/"\\\x00-\x1f\u2018-\u201b]+)+\/*$/.test(val(k))&&!/\/\.{1,2}(\/|$)|^\/(boot|dev|mnt|proc|run|sys)(\/|$)/.test(val(k))?undefined:'Enter the full path of a folder in Linux, for example /home/alex.',
+ tarNames:k=>!val(k)||insideNames(val(k))?undefined:'Enter names inside the folder above, separated by commas, for example projects, .claude.',
+ tarFile:k=>!val(k)?'Enter the path of the file on Windows.':pathProblem(val(k))||(/\.(tar\.gz|tgz)$/i.test(val(k))?undefined:'The file ends in .tar.gz.')
 }
 const firstProblem=keys=>{for(const k of keys){const text=rules[k](k);if(text)return text}}
 const layout=['system','parent','tools','install','image','name','login']
@@ -516,8 +551,11 @@ const fields=(...items)=>'<div class="jsy-stack">'+items.join('')+'</div>'
 const pair=(...items)=>'<div class="jsy-grid">'+items.join('')+'</div>'
 const step=(title,body)=>'<h2 class="jsy-developer__subtitle">'+title+'</h2>'+body
 const steps=(...items)=>'<ol class="jsy-steps jsy-steps--list">'+items.map((body,i)=>'<li><span class="jsy-steps__number">'+(i+1)+'</span><div class="jsy-stack">'+body+'</div></li>').join('')+'</ol>'
+// An explanation that opens when somebody wants it
+const help=(title,body,open=false)=>'<details class="jsy-disclosure" '+(open?'open':'')+'><summary>'+title+'</summary><div class="jsy-disclosure__body jsy-stack">'+body+'</div></details>'
 const expect=(time,items)=>'<section class="jsy-box jsy-box--soft jsy-stack jsy-stack--tight"><strong>'+icon('pending')+' What to expect: '+time+'</strong>'+list(items)+'</section>'
-const field=(k,label,example,note='')=>'<label class="jsy-field"><span class="jsy-field__label">'+label+'</span><input class="jsy-text-input" type="text" autocomplete="off" spellcheck="false" data-key="'+k+'" value="'+esc(typeof raw(k)==='string'?raw(k):'')+'" placeholder="'+(layout.includes(k)?'':'Example: ')+esc(example)+'" aria-describedby="wProblem-'+k+'">'+
+// "Example" stands before a value that only shows the form. Without it the grey text is what an empty field means.
+const field=(k,label,example,note='',used=layout.includes(k))=>'<label class="jsy-field"><span class="jsy-field__label">'+label+'</span><input class="jsy-text-input" type="text" autocomplete="off" spellcheck="false" data-key="'+k+'" value="'+esc(typeof raw(k)==='string'?raw(k):'')+'" placeholder="'+(used?'':'Example: ')+esc(example)+'" aria-describedby="wProblem-'+k+'">'+
  (note?'<span class="jsy-field__hint">'+note+'</span>':'')+'<span class="jsy-field__error" id="wProblem-'+k+'" data-problem="'+k+'"></span></label>'
 const tick=(k,label)=>'<label class="jsy-choice"><input class="jsy-checkbox" type="checkbox" data-key="'+k+'" '+(raw(k)===true?'checked':'')+'><span>'+label+'</span></label>'
 const live=(name,...args)=>'<div data-live="'+name+'" data-args="'+args.join(' ')+'"></div>'
@@ -534,15 +572,31 @@ const lives={
  workspacePath:()=>esc(workspace())
 }
 const command=(name,kind='windows',...keys)=>live('command',name,kind,...keys)
+// The first card is chosen until a person takes another one. Only the system and the tools need a real choice.
+const way=(k,items)=>val(k)||items[0][0]
 const cards=(k,label,items)=>'<fieldset class="jsy-choices jsy-grid jsy-grid--tight"><legend class="jsy-sr-only">'+label+'</legend>'+items.map(([value,title,badge,text,points])=>{
- const chosen=(k==='system'?state.system:val(k))===value
+ const chosen=(k==='system'?state.system:k==='access'?val(k):way(k,items))===value
  return '<label class="jsy-choice jsy-choice--card"><input class="jsy-radio" type="radio" name="'+k+'" data-key="'+k+'" value="'+value+'" '+(chosen?'checked':'')+'><span><strong>'+title+'</strong>'+(badge?' <span class="jsy-badge jsy-badge--subtle">'+badge+'</span>':'')+
   '<br>'+text+'<small class="jsy-points">'+points.map(p=>'<span>'+p+'</span>').join('')+'</small></span></label>'
 }).join('')+'</fieldset>'
-const latest='<a href="https://github.com/24vlh/wsl/releases/latest" target="_blank" rel="noopener noreferrer">latest release</a>'
+const outside=(address,label)=>'<a href="'+address+'" target="_blank" rel="noopener noreferrer">'+label+'</a>'
+const releases=outside('https://github.com/24vlh/wsl/releases','page with all releases')
+const preview=guideVersion.includes('preview')?notice('<strong>This is a preview.</strong> Nobody has tested it from start to end on Windows yet. Use it where nothing depends on it. The '+releases+' has the tested version, <code>v1.0.0-rc.1</code>.'):''
 const openInTools=()=>step('Open Linux in the tools folder','<p>The Linux commands below only work there.</p>'+command('openTools'))
-const extracted=()=>opened()&&!inZip()?'':fields(field('project','Folder with the extracted ZIP','D:\\Downloads\\wsl-'+guideVersion,'Download the ZIP from the '+latest+', right-click it and choose <strong>Extract All</strong>. This is the folder that contains <code>Start.cmd</code>.'))
-const howToRun=()=>'<section class="jsy-stack"><h2 class="jsy-developer__subtitle">How do I run a command?</h2><p>Open the Start menu, type <strong>PowerShell</strong> and open it. Always use the same Windows account. Select <strong>Copy</strong> in this guide, paste with <kbd class="jsy-key">Ctrl</kbd> + <kbd class="jsy-key">V</kbd> and press <kbd class="jsy-key">Enter</kbd>.</p></section>'
+const extracted=()=>{
+ const here=inZip()?'':opened(),example='D:\\Downloads\\wsl-'+guideVersion
+ return fields(field('project','Folder that contains Start.cmd',here||example,here?
+  'Empty means the folder in grey, from which you opened this page. If <code>Start.cmd</code> is somewhere else, enter its folder, for example <code>'+example+'</code>.':
+  'Download the ZIP from the '+releases+', right-click it and choose <strong>Extract All</strong>. Enter the new folder here.',!!here))
+}
+const howToRun=()=>help('How do I run a command?','<p>Select <strong>Copy</strong>, paste with <kbd class="jsy-key">Ctrl</kbd> + <kbd class="jsy-key">V</kbd> and press <kbd class="jsy-key">Enter</kbd>. The line above each command says where it belongs:</p>'+list([
+ '<strong>PowerShell on Windows:</strong> open the Start menu, type <strong>PowerShell</strong> and open it. Always use the same Windows account.',
+ '<strong>Linux terminal:</strong> open Linux first, with <code>wsl -d '+esc(distro())+'</code> in PowerShell or through the Start menu.']))
+const networkHelp=()=>help('WSL says: Failed to configure network, falling back to Consomme','<p>WSL could not set up its usual network, called NAT, and uses another one, called Consomme. It decides this each time it starts. These tools and an update of the packages do not change it.</p>'+list([
+ 'Linux is usually online all the same.',
+ 'A website that runs in Linux may not open in Windows at <code>localhost</code>. We saw this with WSL 3.0.5.',
+ 'Restart Windows. If the message comes back, run <code>wsl --update</code> in PowerShell and restart Windows once more.'])+
+ '<p>The reason is not known in every case. Microsoft has an '+outside('https://github.com/microsoft/WSL/issues/42313','open report about it')+'.</p>')
 
 const about={
  centos:['','Close to Red Hat Enterprise Linux, which many companies use on their servers.',['Packages come through <code>dnf</code>','Chromium for browser tests']],
@@ -552,14 +606,14 @@ const about={
 const install='Installation',after='After installation',care='Look after it'
 const pages={
  access:{group:install,title:'Choose your Linux system',nav:'Choose the system',next:['folders','Continue'],needs:['system','access'],body:()=>
-  lead('This guide installs Linux on Windows and helps you look after it. Every command follows your choices. They stay in this browser, so you can close the page or restart Windows.')+
+  preview+lead('This guide installs Linux on Windows and helps you look after it. Every command follows your choices. They stay in this browser, so you can close the page or restart Windows.')+
   (!asked?'':state.system?hint('Now you can open '+to(asked,'<strong>'+pages[asked].nav+'</strong>')+'.'):notice('<strong>Choose your system first.</strong> The page <strong>'+pages[asked].nav+'</strong> needs it for its commands. This changes nothing on your computer.'))+
   steps(
    step('Which system do you want?',cards('system','Linux system',Object.entries(systems).map(([id,s])=>[id,s.name,...about[id]]))+
     small('You can install more than one. Each has its own name and folder.')),
    step('Which tools?',cards('access','Tools',[
     ['Core','Core','Default','Everything for everyday development.',['Git, OpenSSH, Python 3 and C++ build tools','Node.js with pnpm, TypeScript, the Nest CLI and the Angular CLI. <code>npm</code>, <code>npx</code> and <code>yarn</code> are switched off. Use <code>pnpm</code>, and <code>pnpm dlx</code> in place of <code>npx</code>','PowerShell for Linux and a browser for tests']],
-    ['Full','Full','','Core and four more tools.',['Podman, which runs containers such as a test database','GitHub CLI, the <code>gh</code> command','Codex CLI and its sandbox','Cairo, a graphics library that some Python and Node.js packages need']]
+    ['Full','Full','','Core and five more tools.',['Podman, which runs containers such as a test database','GitHub CLI, the <code>gh</code> command','Codex CLI and its sandbox','Claude CLI, the <code>claude</code> command. If your login has one already, it stays and no second one comes','Cairo, a graphics library that some Python and Node.js packages need']]
    ])+
    notice('<strong>Your Linux login can use <code>sudo</code> without a password.</strong> Every program that runs under it can change the whole Linux system. Use a Windows account that only you control.'))
   )+hint('You need <strong>Windows 11</strong> on a 64-bit Intel or AMD processor. PCs with an ARM processor are not supported yet. Windows 10 may work, but it is not tested.')
@@ -576,14 +630,14 @@ const pages={
    '<section class="jsy-stack jsy-stack--tight"><p><strong>'+icon('folder')+' '+leaves[k]+'</strong><br>'+text+'</p>'+field(k,'Use another folder for this',workspace()+'\\'+leaves[k])+'</section>').join('')+'</div></details>'
  },
  install:{group:install,title:()=>'Install '+sys().name,nav:'Install',needs:[...layout,'project'],body:()=>
-  lead('One command does everything: it installs WSL if it is missing, downloads the official '+sys().name+' image, checks it, sets it up as <strong>'+esc(distro())+'</strong> and checks the result.')+
+  preview+lead('One command does everything: it installs WSL if it is missing, downloads the official '+sys().name+' image, checks it, sets it up as <strong>'+esc(distro())+'</strong> and checks the result.')+
   extracted()+
   steps(
    step('Run this command',tick('keepDefault','I have another distribution and want to keep it as my default')+command('install','windows','project')+
     expect('5 to 30 minutes, depending on your connection',[
      'If <strong>PowerShell 7</strong> is missing, it asks whether to install it.',
      'If <strong>WSL</strong> is missing, Windows asks for your permission. Afterwards restart Windows and run the same command again.',
-     'Then six numbered steps run in Linux. Step 4, the packages, is the longest and can look idle for a few minutes. You are not asked anything.',
+     'Then six numbered steps run in Linux. Step 4, the packages, is the longest. When a command there takes long, the window says every minute that it is still working. You are not asked anything.',
      'At the end '+esc(distro())+' restarts once. Other distributions keep running.'])+
     look('<code>'+esc(distro())+' is ready. All checks passed.</code>')),
    step('Open Linux','<p>Choose <strong>'+esc(distro())+'</strong> in the Start menu or in Windows Terminal, or run this. Type <code>exit</code> to leave. Your Linux files are also in File Explorer under <strong>Linux</strong>.</p>'+command('open')+
@@ -592,48 +646,69 @@ const pages={
   )+(raw('works')===true?message('jsy-notice jsy-notice--success','<strong>'+sys().name+' is ready.</strong> What many people set up next, all optional:','role="status"')+
    '<nav class="jsy-developer__tasks" aria-label="What to set up next">'+[['keys','key','Set up an SSH key','To connect to servers and to GitHub.'],['git','revision','Set up Git','Your name, your email and signed commits.'],['disks','disk','Add an external disk','Keep projects in a file of their own that survives a reinstall.'],['idle','pending','Keep WSL running when idle','For servers and long tasks without an open window.'],['backup','backup','Make a first backup','The whole system in one file.']].map(option).join('')+'</nav>':'')+
   '<h2 class="jsy-developer__subtitle">If it stops</h2><p>Read the first error and fix its reason, for example the network. Then run the same command again. It continues where it stopped.</p>'+list([
-   '<strong>Windows cannot start virtual machines yet:</strong> restart Windows. If it still fails, switch on virtualization in the firmware of your computer (BIOS or UEFI).',
+   '<strong>Windows cannot start Linux yet:</strong> restart Windows and run the same command again. If it still says so, switch on virtualization in the firmware of your computer (BIOS or UEFI).',
    '<strong>WSL already has a distribution with this name</strong> or <strong>the folder already contains files:</strong> choose another name or folder in the '+to('folders','previous step')+'.'])+
-  howToRun()+
+  networkHelp()+
   '<section class="jsy-stack"><h2 class="jsy-developer__subtitle">Install the same on another computer</h2><p>Save your choices as <code>setup.json</code> in the extracted folder there and open <strong>Start</strong>. It shows them, and Enter installs.</p><div class="jsy-cluster">'+btn('download',icon('download')+' Save setup.json')+'</div></section>'
  },
- keys:{group:after,title:'Set up an SSH key',nav:'SSH key',needs:layout,body:()=>
-  lead('With an SSH key you connect to servers and to GitHub without typing a password each time. A copy stays in the tools folder on Windows, so that a new installation can use it again.')+
+ keys:{group:after,title:'Set up an SSH key',nav:'SSH key',needs:layout,body:()=>{
+  const ways=[['new','A. Create a new key','','You have none yet.',['You choose a passphrase for it','A key of the same name that is in Linux already is used and never replaced']],
+   ['have','B. Use a key I already have','','From another computer, a backup or a USB drive.',['It is copied. The original stays where it is','For several keys run the command once for each']]],isNew=way('keyWay',ways)==='new'
+  return lead('With an SSH key you connect to servers and to GitHub without typing a password each time. A copy stays in the tools folder on Windows, so that a new installation can use it again.')+
   steps(
    openInTools(),
-   step('Set up the key','<p>It asks for the key, the server and a short name. Press <kbd class="jsy-key">Enter</kbd> for the suggestion. A key you already have is used and never replaced. At the end it shows the public key to paste on GitHub or on your server.</p>'+command('keySetup','linux')),
+   step('Set up the key',cards('keyWay','New key or existing key',ways)+
+    (isNew?'<p>It asks for the name of the key, the server and a short name. Press <kbd class="jsy-key">Enter</kbd> for the suggestion. At the end it shows the public key to paste on GitHub or on your server.</p>'+command('keySetup','linux'):
+     '<div class="jsy-stack">'+field('keyFolder','Folder on Windows with your key','E:\\Backup\\.ssh','It holds the two files of the key, for example <code>id_ed25519</code> and <code>id_ed25519.pub</code>.')+'</div><p>It lists the private keys in this folder. Then it asks which one you want, for which server, and for a short name. Press <kbd class="jsy-key">Enter</kbd> for the suggestion.</p>'+command('keyBring','linux','keyFolder'))+
+    help('Which files belong to a key, and what are the names?',list([
+     '<strong>Private key:</strong> a file without an ending, for example <code>id_ed25519_work</code>. Its first line has the words <code>BEGIN</code> and <code>PRIVATE KEY</code>. Give it to nobody.',
+     '<strong>Public key:</strong> the same name with <code>.pub</code>. This is what GitHub and your servers get. If this file is missing, the command works it out from the private key and shows it.',
+     '<strong>Name of the files:</strong> letters, digits, dots, hyphens and underscores. You can rename a key, as long as both files keep the same name.',
+     '<strong>Server:</strong> its address, for example <code>github.com</code>.',
+     '<strong>Short name:</strong> what you type in place of the server, for example <code>git@github:owner/project.git</code>. Two keys for the same server need two short names, such as <code>github</code> and <code>github-work</code>.',
+     '<strong>A key from PuTTY</strong> ends in <code>.ppk</code> and does not work here. Open it in PuTTYgen and export it as an OpenSSH key first.']))+
+    help('It asks for a passphrase','<p>The line above the question names the key, for example <code>Key 1 of 2: id_ed25519</code>. Nothing appears while you type. After the right passphrase it says <code>Accepted.</code> and goes on to the next key. After a wrong one it says so and how many tries are left. Linux remembers the passphrase, so you type it only this once.</p>')+
+    help('I have the whole .ssh folder of an earlier installation','<p>If these tools made it, its folder <code>autoadd</code> has the file <code>keys.list</code>. To bring all its keys back at once, copy the folder to <code>'+esc(place('tools'))+'\\.ssh</code>, as long as there is none yet. Then choose A and press <kbd class="jsy-key">Enter</kbd> three times.</p><p>Without that file choose B, or write it yourself. It has one line for each key: the file, the server and the short name.</p>'+code('~/.ssh/id_ed25519|github.com|github\n~/.ssh/id_ed25519_work|server.example.com|work','file'))),
    step('Check','<p>Open a <strong>new</strong> Linux window in the tools folder, then run:</p>'+command('keyVerify','linux')+look('<code>loaded:</code> with the name of every key, then <code>verify OK</code>.'))
-  )+hint('Run it again for another key or server. After a reinstall run it once and press <kbd class="jsy-key">Enter</kbd> three times. Your saved keys come back.')+
+  )+hint('Run it again for another key or server. After a reinstall choose A once and press <kbd class="jsy-key">Enter</kbd> three times. Your saved keys come back.')+
   notice('<strong>Keep the tools folder and your backups private.</strong> The tools folder holds copies of your private keys, and only their passphrase protects them. Linux remembers the passphrase, so whoever has this Linux or a backup of it can use the keys without it.')
- },
+ }},
  git:{group:after,title:'Set up Git',nav:'Git and signing',needs:layout,body:()=>
   lead('Sets your name and email for commits and three common defaults: a new repository starts with the branch <code>main</code>, <code>git pull</code> puts your commits after the new ones without a merge, and it sets unfinished changes aside meanwhile. Signing proves that a commit is yours.')+
   steps(
    openInTools(),
-   step('Name, email and defaults','<div class="jsy-stack"><div class="jsy-grid">'+field('gitName','Name','Alex Example')+field('gitEmail','Email','alex@example.com','Other people see it in every commit you publish. GitHub offers a private address.')+'</div></div>'+command('gitName','linux','gitName','gitEmail')),
+   step('Name, email and defaults','<div class="jsy-stack"><div class="jsy-grid">'+field('gitName','Name','Alex Example','Any name works, also a nickname. Everybody sees it in the commits that you publish.')+field('gitEmail','Email','12345678+alex@users.noreply.github.com','Everybody sees it too. GitHub has a private address for you, see below.')+'</div></div>'+
+    help('How do I keep my name and email private?',list([
+     'Open '+outside('https://github.com/settings/emails','the email settings of GitHub')+' and turn on <strong>Keep my email addresses private</strong>.',
+     'Copy the address that GitHub shows there. It looks like <code>12345678+alex@users.noreply.github.com</code>. Enter it above. GitHub still counts the commits as yours.',
+     'Turn on <strong>Block command line pushes that expose my email</strong> too. GitHub then refuses a push with your real address.',
+     'As the name enter your GitHub name or a nickname.'])+'<p>This counts for new commits. The commits that you made before keep their name and address.</p>')+
+    command('gitName','linux','gitName','gitEmail')),
    step('Sign commits, if you like','<p>Uses an '+to('keys','SSH key')+' that you have.</p><div class="jsy-stack">'+field('keyFile','Private key in ~/.ssh','id_ed25519')+'</div>'+command('gitSign','linux','keyFile')+
     small('On GitHub, add the same public key a second time, as a <strong>Signing Key</strong>.')),
    step('Check',command('gitVerify','linux'))
   )
  },
- disks:{group:after,title:'Use an external disk',nav:'External disks',needs:layout,body:()=>
-  lead('An external disk is one <code>.vhdx</code> file on Windows with its own Linux file system. Your projects on it stay when you reinstall Linux. A backup of the distribution does not include it.')+
-  '<div class="jsy-stack">'+field('disk','Disk file on Windows','D:\\WSL\\disks\\projects.vhdx')+'<div class="jsy-grid">'+field('diskFolder','Folder in Linux','/projects')+field('diskSize','Largest size in GB, for a new disk','50','The file starts small and grows as you use it.')+'</div></div>'+
+ disks:{group:after,title:'Use an external disk',nav:'External disks',needs:layout,body:()=>{
+  const ways=[['new','A. Create a new disk','','You have none yet.',['Makes a new, empty file. An existing one is never touched']],
+   ['have','B. Connect a disk I already have','','A <code>.vhdx</code> file from before, for example after a reinstall.',['What is on it stays as it is']]],isNew=way('diskWay',ways)==='new'
+  return lead('An external disk is one <code>.vhdx</code> file on Windows with its own Linux file system. Your projects on it stay when you reinstall Linux. A backup of the distribution does not include it.')+
+  cards('diskWay','New disk or existing disk',ways)+
+  '<div class="jsy-stack">'+field('disk',isNew?'New disk file on Windows':'Disk file on Windows','D:\\WSL\\disks\\projects.vhdx')+'<div class="jsy-grid">'+field('diskFolder','Folder in Linux','/projects','Your files are there while the disk is connected.')+(isNew?field('diskSize','Largest size in GB','50','The file starts small and grows as you use it.'):'')+'</div></div>'+
   tick('diskAuto','Auto-mount: connect this disk every time '+esc(distro())+' starts')+
-  steps(
-   step('Create a new disk','<p>Makes a new file, never touches an existing one, and connects it.</p>'+command('diskCreate','windows','disk','diskFolder','diskSize')+look('<code>Connected at</code> and the folder in Linux.')+small('Do other people have an account on this computer? Then put the file into your own user folder. In a folder such as <code>D:\\WSL</code>, Windows usually lets every account change it.')),
-   step('Or connect a disk you already have',command('diskConnect','windows','disk','diskFolder')+look('the folder in Linux and that you can write to it.')),
-   step('See which disks are connected','<p>This also says if Linux found errors on a disk, and here is '+to('tool/scripts/disk/wsl-disk.ps1','how to repair it')+'.</p>'+command('diskStatus')),
-   step('Disconnect','<p>Close programs and containers that use the disk first. If one still does, the command names it and leaves the disk connected.</p>'+command('diskDisconnect','windows','disk')+'<p>With Auto-mount the disk is back at the next start of Linux. To stop that, run this too:</p>'+command('diskAutoOff','windows','disk'))
-  )+
-  '<section class="jsy-stack"><h2 class="jsy-developer__subtitle">When does a disk stay connected?</h2><p>Until you disconnect it, restart WSL or restart Windows. With Auto-mount it also comes back after a restart. It stays connected while Linux is idle, with or without the '+to('idle','idle setting')+'.</p></section>'+
+  (isNew?command('diskCreate','windows','disk','diskFolder','diskSize')+look('<code>Connected at</code> and the folder in Linux.')+small('Do other people have an account on this computer? Then put the file into your own user folder. In a folder such as <code>D:\\WSL</code>, Windows usually lets every account change it.'):
+   command('diskConnect','windows','disk','diskFolder')+look('the folder in Linux and that you can write to it.'))+
   notice('<strong>After a reinstall, connect your disks again and turn Auto-mount on again.</strong> The setting is part of the Linux system, not of the disk.')+
-  '<section class="jsy-stack"><h2 class="jsy-developer__subtitle">The name of a folder is still taken</h2><p>While a disk is connected, the empty folder under it is locked, so that nothing is saved in the wrong place. Disconnect removes the folder. If Linux or Windows stopped in the middle, the next start of Linux ends the work by itself. The first command lists what is still there and why, and changes nothing. The second gives back the name that you entered above. It never removes files.</p>'+command('diskNames')+command('diskFree','windows','diskFolder')+'</section>'+
-  '<section class="jsy-stack"><h2 class="jsy-developer__subtitle">The file does not get smaller</h2><p>It grows and keeps its size when you delete files in it. These scripts cannot compact it. The separate app <strong>WSL Disk Manager</strong> can.</p></section>'+
-  '<h2 class="jsy-developer__subtitle">Back up or restore a disk</h2><p>Disconnect the disk first. The copy is compared with the original.</p><div class="jsy-stack">'+field('backupTo','Folder for backups','E:\\Backups')+'</div>'+command('diskBackup','windows','disk','backupTo')+
-  '<div class="jsy-stack"><div class="jsy-grid">'+field('diskCopy','Backup to restore','E:\\Backups\\projects-20270101-120000')+field('diskNew','New disk file','D:\\WSL\\disks\\projects-restored.vhdx')+'</div></div>'+command('diskRestore','windows','diskCopy','diskNew')+
-  hint('The original and a restored copy have the same identity. Never connect both at the same time.')
- },
+  part('Helpers for your disks','<p>They use the disk file and the folder that you entered above.</p>'+
+   help('See which disks are connected','<p>This also says if Linux found errors on a disk, and here is '+to('tool/scripts/disk/wsl-disk.ps1','how to repair it')+'.</p>'+command('diskStatus'))+
+   help('Disconnect a disk','<p>Close programs and containers that use the disk first. If one still does, the command names it and leaves the disk connected.</p>'+command('diskDisconnect','windows','disk')+'<p>With Auto-mount the disk is back at the next start of Linux. To stop that, run this too:</p>'+command('diskAutoOff','windows','disk'))+
+   help('Back up or restore a disk','<p>Disconnect the disk first. The copy is compared with the original.</p><div class="jsy-stack">'+field('backupTo','Folder for backups','E:\\Backups')+'</div>'+command('diskBackup','windows','disk','backupTo')+
+    '<div class="jsy-stack"><div class="jsy-grid">'+field('diskCopy','Backup to restore','E:\\Backups\\projects-20270101-120000')+field('diskNew','New disk file','D:\\WSL\\disks\\projects-restored.vhdx')+'</div></div>'+command('diskRestore','windows','diskCopy','diskNew')+
+    hint('The original and a restored copy have the same identity. Never connect both at the same time.'))+
+   help('When does a disk stay connected?','<p>Until you disconnect it, restart WSL or restart Windows. With Auto-mount it also comes back after a restart. It stays connected while Linux is idle, with or without the '+to('idle','idle setting')+'.</p>')+
+   help('The name of a folder is still taken','<p>While a disk is connected, the empty folder under it is locked, so that nothing is saved in the wrong place. Disconnect removes the folder. If Linux or Windows stopped in the middle, the next start of Linux ends the work by itself. The first command lists what is still there and why, and changes nothing. The second gives back the name that you entered above. It never removes files.</p>'+command('diskNames')+command('diskFree','windows','diskFolder'))+
+   help('The file does not get smaller','<p>It grows and keeps its size when you delete files in it. These scripts cannot compact it. The separate app <strong>WSL Disk Manager</strong> can.</p>'))
+ }},
  idle:{group:after,title:'Keep WSL running when idle',nav:'Keep WSL running',needs:layout,body:()=>
   lead('Normally Linux stops shortly after its last program ends. Turn this on if a server or a long task has to keep running without an open window.')+
   list(['It counts for <strong>every</strong> distribution of your Windows account.','WSL keeps its memory in use until you stop it, sign out or restart Windows.','External disks stay connected without it.'])+
@@ -651,12 +726,13 @@ const pages={
    step('Check','<p>Changes nothing.</p>'+command('verify')),
    step('Update','<p>Installs the newest packages of '+sys().name+' and newer versions of pnpm and the other tools. '+to('backup','Make a backup')+' first.</p>'+command('update')),
    step('Repair','<p>Puts back what is missing or was changed. Your files and extra packages stay. '+esc(distro())+' restarts once, so save your work in it first.</p>'+command('configure')),
-   step('Install a newer version of these tools','<p>Download and extract the ZIP of the '+latest+'. The command shows your saved choices. Press <kbd class="jsy-key">Enter</kbd> to continue. Replaced files are kept in a folder named <code>replaced-</code> and the date.</p>'+
+   step('Install a newer version of these tools','<p>Download the ZIP from the '+releases+' and extract it. The command shows your saved choices. Press <kbd class="jsy-key">Enter</kbd> to continue. Replaced files are kept in a folder named <code>replaced-</code> and the date.</p>'+
     '<div class="jsy-stack">'+field('newer','Newly extracted folder','D:\\Downloads\\wsl-v1.1.0')+'</div>'+command('newer','windows','newer'))
-  )+look('<code>'+esc(distro())+' is ready. All checks passed.</code>')
+  )+look('<code>'+esc(distro())+' is ready. All checks passed.</code>')+
+  networkHelp()
  },
  backup:{group:care,title:'Back up the distribution',nav:'Back up',next:['restore','Restore a backup'],needs:layout,body:()=>
-  lead('Saves the whole Linux system with your home folder in one file. External disks are not included. They have '+to('disks','their own backup')+'.')+
+  lead('Saves the whole Linux system with your home folder in one file. External disks are not included. They have '+to('disks','their own backup')+'. You can also save '+to('files','single folders')+'.')+
   steps(
    step('Make the backup','<div class="jsy-stack">'+field('backupTo','Folder for backups','E:\\Backups','Best on another physical drive.')+'</div>'+command('backup','windows','backupTo')+
     expect('5 to 20 minutes, depending on the size',['The command stops '+esc(distro())+' at once. Save your work and close its programs before.','Every backup gets its own folder with the date and time. Older ones stay.','The finished file is read from the drive and compared with what WSL gave out.'])+look('<code>The backup is complete and checked</code> and the path of the file.')),
@@ -664,6 +740,27 @@ const pages={
   )+notice('<strong>Store the backup where only you can read it.</strong> It holds everything in Linux, including private keys that open without their passphrase.')+
   part('Keep this for a new computer','<p>The ZIP of these tools and your choices. Then '+to('restore','the way back')+' is short.</p><div class="jsy-cluster">'+btn('download',icon('download')+' Save setup.json')+'</div>')
  },
+ files:{group:care,title:'Save single folders or bring them back',nav:'Single folders',needs:layout,body:()=>{
+  const ways=[['save','A. Save folders into a file','','From Linux to a drive of Windows.',['Your folders in Linux stay as they are']],
+   ['back','B. Bring folders back from a file','','Into this Linux, or into a new one on another computer.',['Files that are there already stay, unless you choose to replace them']]],save=way('tarWay',ways)==='save'
+  return lead('Puts folders of Linux into one file, with their owners, rights and links. With it you take your projects or the settings of a program to another computer. For the whole system '+to('backup','make a backup')+'.')+
+  cards('tarWay','Save or bring back',ways)+
+  '<div class="jsy-stack">'+field('tarFile','File on Windows','E:\\Backups\\alex-2027-01-01.tar.gz',save?'Take a new name each time. A file with this name is replaced without a question.':'The file that you saved.')+
+  field('tarBase',save?'Folder in Linux that contains them':'Folder in Linux that gets them',val('login')?'/home/'+val('login'):'/home/alex',save?'':'It has to exist. Usually it is the same as when you saved.')+
+  (save?field('tarNames','Folders and files in it','projects, .gitconfig','Separate them with commas. Empty means everything in that folder. For the chats and settings of Codex and Claude enter <code>.codex, .claude, .claude.json</code>.'):'')+'</div>'+
+  (save?steps(
+   step('Save','<p>Close the programs that use these folders first.</p>'+command('tarSave','windows','tarFile','tarBase','tarNames')+look('no message at all. A line with <code>socket ignored</code> is no error.')),
+   step('Compare the file with the folders','<p>Changes nothing.</p>'+command('tarCompare','windows','tarFile','tarBase')+look('no message at all. A file that is named here changed after you saved it.')),
+   step('Take the file with you','<p>On the other computer install Linux, open this page there and choose B.</p>')
+  ):steps(
+   step('Look into the file','<p>Lists what is in it. Changes nothing.</p>'+command('tarList','windows','tarFile')),
+   step('Bring the folders back','<p>Close the programs that use them first.</p>'+tick('tarReplace','Replace files that are there already')+command('tarBack','windows','tarFile','tarBase')+look('no message at all.')),
+   step('Compare','<p>Changes nothing.</p>'+command('tarCompare','windows','tarFile','tarBase')+look('no message at all. A file that is named here was there before and stayed, or it changed since.'))
+  ))+
+  help('Linux does not find the drive','<p>It says <code>No such file or directory</code>, although the folder exists on Windows. Linux knows the drives that were there when it started. For a drive that you connected later run this once, then repeat the command.</p>'+command('tarDrive','windows','tarFile'))+
+  help('A program may not read its files afterwards','<p>Each file keeps the number of its owner. The first login of a Linux has the number 1000, so it usually fits. Run <code>id -u</code> in both systems. If the numbers differ, give the folder to your login in the new one, for example with <code>sudo chown -R "$(id -u):$(id -g)" ~/projects</code>.</p>')+
+  notice('<strong>Keep the file where only you can read it.</strong> It can hold private keys and the sign-in of a program.')
+ }},
  restore:{group:care,title:'Restore a backup',nav:'Restore',needs:layout,body:()=>
   tick('afresh','This is a new computer or a new Windows, and I want my old Linux back')+
   (raw('afresh')===true?
@@ -697,7 +794,7 @@ const pages={
     '<div class="jsy-stack">'+field('backupTo','Folder for backups','E:\\Backups')+field('include','Bring back too','projects, .npmrc','Separate them with commas.')+'</div>'+
     '<p>Save your work and close all Linux programs. The command first loads and checks what the new installation needs. Then it lists what comes back, stops Linux, makes the backup and checks it. At the end it asks you to type the name. Only that deletes Linux.</p>'+command('rebuild','windows','backupTo','include')+look('<code>'+esc(distro())+' is deleted</code>. Press <kbd class="jsy-key">Enter</kbd> alone to keep it. Then the backup stays too, and you can name more files above and start again.')+
     hint('External disks are not touched, and the connected ones are listed. If a disk file lies in the folder of the distribution, move it elsewhere first.')),
-   step('Install again','<p>Use the same Linux login as before.</p>'+command('install','windows','project')+
+   step('Install again','<p>Use the same Linux login as before.</p>'+extracted()+command('install','windows','project')+
     hint('If this does not get finished, open <code>next steps.txt</code> in the backup folder. Its last commands bring the old Linux back as it was, also without internet.')),
    step('Bring your files back','<div class="jsy-stack">'+field('backup','Backup folder','E:\\Backups\\'+distro()+'-20270101-120000','PowerShell printed it after the backup.')+'</div>'+command('bringBack','windows','backup','include')+
     look('<code>Your files are back</code>. A file that is different now stays, and the saved one goes to a folder named <code>recovered-</code> and the date in your home folder.')),
@@ -714,6 +811,8 @@ const pages={
  }
 }
 const groups=[install,after,care]
+// Every page with commands also says, on demand, how to run one.
+const contentOf=id=>{const html=pages[id].body();return html+(html.includes('data-live="command')?howToRun():'')}
 const titleOf=id=>typeof pages[id].title==='function'?pages[id].title():pages[id].title
 const option=([page,glyph,title,text])=>'<a href="#'+page+'">'+icon(glyph)+'<span><strong>'+title+'</strong><small>'+text+'</small></span>'+icon('arrowRight','jsy-icon--directional')+'</a>'
 
@@ -786,7 +885,7 @@ function render(){
  if(scripts){panel.innerHTML=entry?article(entry):allScripts();actions.innerHTML='';return}
  const all=Object.keys(pages).filter(id=>pages[id].group===p.group),now=all.indexOf(page)+1
  panel.innerHTML=(p.group===install?'<small>'+p.group+', step '+now+' of '+all.length+'</small><progress class="jsy-developer__progress" aria-label="Progress of the installation" value="'+now+'" max="'+all.length+'"></progress>':'<small>'+p.group+', '+esc(sys().name)+' as '+esc(distro())+'</small>')+
-  '<h1 class="jsy-developer__title" tabindex="-1">'+titleOf(page)+'</h1>'+p.body()
+  '<h1 class="jsy-developer__title" tabindex="-1">'+titleOf(page)+'</h1>'+contentOf(page)
  actions.innerHTML='<p class="jsy-field__error" id="wError" role="alert"></p><div class="jsy-cluster jsy-cluster--between">'+(page==='access'?btn('clear','Clear all choices','jsy-button jsy-button--quiet'):btn('back',icon('arrowLeft','jsy-icon--directional')+' Back'))+
   (p.next?btn('next',p.next[1]+' '+icon('arrowRight','jsy-icon--directional'),'jsy-button jsy-button--primary'):'')+'</div>'+
   (saved?'':small('This browser does not let the page save your choices. Keep the tab open until you are done.'))

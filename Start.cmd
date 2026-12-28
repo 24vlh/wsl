@@ -1,6 +1,7 @@
 @echo off
 setlocal
 title Linux on Windows
+echo Linux on Windows. This takes a few seconds to start.
 if not exist "%~dp0setup.ps1" (
   echo.
   echo Extract the ZIP first: right-click it and choose Extract All. Then open Start in the new folder.

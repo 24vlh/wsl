@@ -14,7 +14,7 @@ CORE_PACKAGES=(
   rsync shellcheck ncdu git nodejs powershell
   chromium fonts-liberation
 )
-FULL_PACKAGES=(podman bubblewrap libcairo2 gh)
+FULL_PACKAGES=(podman bubblewrap socat libcairo2 gh)
 declare -A TOOL_PACKAGES=([git]=git [node]=nodejs [python]='python3 python3-pip python3-venv' [podman]=podman [build]='g++ make')
 declare -A TOOL_OPTIONS=([python]=--no-install-recommends) # pip would bring a compiler along.
 
@@ -139,5 +139,7 @@ add_repositories() {
   add_source microsoft-prod https://packages.microsoft.com/debian/13/prod trixie "$here/microsoft.asc"
   if [[ $1 == full ]]; then
     add_source github-cli https://cli.github.com/packages stable https://cli.github.com/packages/githubcli-archive-keyring.gpg
+    # Anthropic's key comes with this folder too.
+    own_claude || add_source claude-code https://downloads.claude.ai/claude-code/apt/stable stable "$here/claude-code.asc"
   fi
 }
