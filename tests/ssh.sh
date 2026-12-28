@@ -78,7 +78,7 @@ ok 'the guided setup creates, registers, loads and shows a key, and never replac
 new_home 'keys from before'
 saved="$work/new tools" old="$work/old keys"
 mkdir -p "$saved" "$old/.ssh/autoadd"
-# shellcheck disable=SC2317 # The setup calls it.
+# shellcheck disable=SC2317,SC2329 # The setup calls it.
 wslpath() { [[ $1 == -u && $2 == 'D:\old keys' ]] && echo "$old"; }
 export -f wslpath; export old
 ssh-keygen -q -t ed25519 -C '' -N 'synthetic native' -f "$old/.ssh/id_first"
